@@ -1,0 +1,21 @@
+PY := python3
+export PYTHONPATH := src
+
+.PHONY: help all normalize readiness frame clean
+
+help:
+	@grep -E '^[a-z-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "};{printf "  \033[36m%-12s\033[0m %s\n",$$1,$$2}'
+
+all: normalize readiness frame ## pipeline completo de ingesta
+
+normalize: ## CSV del Dropbox -> out/hub.sqlite + parquet + geojson
+	$(PY) src/normalize.py
+
+readiness: ## out/READINESS.md — que sirve y que falta
+	$(PY) src/readiness.py
+
+frame: ## marco de muestreo + lista de descarga piloto
+	$(PY) pipeline/sampling_frame.py
+
+clean: ## borra las salidas derivadas (no toca el CSV de entrada)
+	rm -rf out/*.parquet out/*.sqlite out/*.geojson out/*.csv out/READINESS.md out/birdnet .cache

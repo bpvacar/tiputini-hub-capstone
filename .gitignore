@@ -1,0 +1,30 @@
+# Whitelist: this folder holds the whole thesis (data, decks, other repos).
+# Only the three code projects below are versioned; everything else stays out.
+/*
+!/.gitignore
+!/README.md
+!/tiputini-hub/
+!/birdnet-amazon-pilot/
+!/naturecube-benchmark/
+
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.cache/
+.ipynb_checkpoints/
+
+# tiputini-hub: derived outputs and local backups; keep only the readiness report
+/tiputini-hub/.respaldos/
+/tiputini-hub/out/*
+!/tiputini-hub/out/READINESS.md
+
+# birdnet-amazon-pilot: iNaturalist/xeno-canto audio and per-clip predictions
+/birdnet-amazon-pilot/data/raw/
+/birdnet-amazon-pilot/results/predictions/
+
+# naturecube-benchmark: Sound Forest Lab data (not ours to redistribute) and per-clip outputs
+/naturecube-benchmark/data/*
+!/naturecube-benchmark/data/NATURECUBE_README.md
+/naturecube-benchmark/results/birdnet/
+/naturecube-benchmark/results/*/raw.csv

@@ -1,0 +1,63 @@
+{
+  "primary_threshold": 0.25,
+  "sweep_thresholds": [
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9
+  ],
+  "n_recordings": 113,
+  "n_species": 6,
+  "species": [
+    "Cacicus cela",
+    "Cyanocorax violaceus",
+    "Lipaugus vociferans",
+    "Megascops choliba",
+    "Ramphastos tucanus",
+    "Tinamus major"
+  ],
+  "results": {
+    "presence": {
+      "threshold": 0.25,
+      "macro_precision": 0.9907407407407408,
+      "macro_recall": 0.8027777777777777,
+      "macro_f1": 0.8670598911070782,
+      "micro_precision": 0.9891304347826086,
+      "micro_recall": 0.8053097345132744,
+      "micro_f1": 0.8878048780487806,
+      "n_accepted_detections": 1275,
+      "n_recordings": 113
+    },
+    "top1_open": {
+      "accuracy": 0.7433628318584071,
+      "macro_precision": 0.9895833333333334,
+      "macro_recall": 0.7435185185185186,
+      "macro_f1": 0.8253165728797107,
+      "n": 113,
+      "n_abstentions": 10,
+      "n_out_of_vocab": 18,
+      "ci_low": 0.7591660616988163,
+      "ci_high": 0.8833869114331782,
+      "threshold": 0.25
+    },
+    "top1_restricted": {
+      "accuracy": 0.8053097345132744,
+      "macro_precision": 0.9907407407407408,
+      "macro_recall": 0.8027777777777777,
+      "macro_f1": 0.867059891107078,
+      "n": 113,
+      "n_abstentions": 21,
+      "n_out_of_vocab": 0,
+      "ci_low": 0.8106466482674493,
+      "ci_high": 0.9163034707736963,
+      "threshold": 0.25
+    }
+  },
+  "condition_column_used": "condition_auto",
+  "protocol_notes": {
+    "presence": "por (grabacion, especie); detecta S si alguna ventana de 3s tiene S >= tau",
+    "top1_open": "argmax sobre las 6522 clases de BirdNET (uso honesto off-the-shelf)",
+    "top1_restricted": "argmax restringido al vocabulario del pilot (comparable al clasificador local)"
+  }
+}

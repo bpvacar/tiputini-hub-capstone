@@ -1,0 +1,5 @@
+model,macro_f1,ci_low,ci_high,accuracy,macro_precision,macro_recall,n_test_recordings,label_space,n_train_recordings,group_key
+BirdNET embeddings + Logistic Regression,0.9210419210419211,0.7951289682539681,1.0,0.918918918918919,0.9345238095238096,0.9190476190476189,37,cerrado (6 clases),76,recording_id
+BirdNET embeddings + Linear SVM,0.9198556073556073,0.7851736111111112,1.0,0.918918918918919,0.9391534391534391,0.9150793650793649,37,cerrado (6 clases),76,recording_id
+BirdNET off-the-shelf (restricted),0.8573556073556073,0.7124044179075139,0.94252886002886,0.7837837837837838,1.0,0.7801587301587302,37,cerrado (6 clases),0,recording_id
+BirdNET off-the-shelf (open),0.8247215747215747,0.6666351010101009,0.9151997743541861,0.7297297297297297,1.0,0.7325396825396826,37,abierto (6522 clases),0,recording_id

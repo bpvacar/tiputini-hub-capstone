@@ -1,0 +1,25 @@
+species,n,precision,recall,f1,model
+Cacicus cela,6,1.0,0.3333333333333333,0.5,BirdNET off-the-shelf (open)
+Cyanocorax violaceus,5,1.0,0.8,0.8888888888888888,BirdNET off-the-shelf (open)
+Lipaugus vociferans,7,1.0,0.8571428571428571,0.9230769230769231,BirdNET off-the-shelf (open)
+Megascops choliba,6,1.0,1.0,1.0,BirdNET off-the-shelf (open)
+Ramphastos tucanus,6,1.0,0.8333333333333334,0.9090909090909091,BirdNET off-the-shelf (open)
+Tinamus major,7,1.0,0.5714285714285714,0.7272727272727273,BirdNET off-the-shelf (open)
+Cacicus cela,6,1.0,0.3333333333333333,0.5,BirdNET off-the-shelf (restricted)
+Cyanocorax violaceus,5,1.0,0.8,0.8888888888888888,BirdNET off-the-shelf (restricted)
+Lipaugus vociferans,7,1.0,0.8571428571428571,0.9230769230769231,BirdNET off-the-shelf (restricted)
+Megascops choliba,6,1.0,1.0,1.0,BirdNET off-the-shelf (restricted)
+Ramphastos tucanus,6,1.0,0.8333333333333334,0.9090909090909091,BirdNET off-the-shelf (restricted)
+Tinamus major,7,1.0,0.8571428571428571,0.9230769230769231,BirdNET off-the-shelf (restricted)
+Cacicus cela,6,0.75,1.0,0.8571428571428571,BirdNET embeddings + Logistic Regression
+Cyanocorax violaceus,5,1.0,0.8,0.8888888888888888,BirdNET embeddings + Logistic Regression
+Lipaugus vociferans,7,0.8571428571428571,0.8571428571428571,0.8571428571428571,BirdNET embeddings + Logistic Regression
+Megascops choliba,6,1.0,1.0,1.0,BirdNET embeddings + Logistic Regression
+Ramphastos tucanus,6,1.0,1.0,1.0,BirdNET embeddings + Logistic Regression
+Tinamus major,7,1.0,0.8571428571428571,0.9230769230769231,BirdNET embeddings + Logistic Regression
+Cacicus cela,6,0.8571428571428571,1.0,0.9230769230769231,BirdNET embeddings + Linear SVM
+Cyanocorax violaceus,5,1.0,0.8,0.8888888888888888,BirdNET embeddings + Linear SVM
+Lipaugus vociferans,7,0.7777777777777778,1.0,0.875,BirdNET embeddings + Linear SVM
+Megascops choliba,6,1.0,1.0,1.0,BirdNET embeddings + Linear SVM
+Ramphastos tucanus,6,1.0,0.8333333333333334,0.9090909090909091,BirdNET embeddings + Linear SVM
+Tinamus major,7,1.0,0.8571428571428571,0.9230769230769231,BirdNET embeddings + Linear SVM

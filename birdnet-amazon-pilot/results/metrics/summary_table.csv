@@ -1,0 +1,15 @@
+Metrica / experimento,Resultado
+Dataset,"113 grabaciones, 6 especies, 106.4 min de audio"
+Modelo BirdNET,"BirdNET_GLOBAL_6K_V2.4_Model_FP32.tflite (v2.4, 6522 clases)"
+"BirdNET macro F1 (presence, tau=0.25)",0.867
+BirdNET macro F1 (top-1 open),0.825 [IC95 0.76–0.88]
+BirdNET macro F1 (top-1 restricted),0.867 [IC95 0.81–0.92]
+Mejor especie,"Cyanocorax violaceus (F1=0.966, n=15)"
+Peor especie,"Cacicus cela (F1=0.500, recall=0.333, n=18)"
+BirdNET F1 — clean,0.913 (n=41)
+BirdNET F1 — insects,0.691 (n=26)
+BirdNET F1 — rain,0.417 (n=8)
+BirdNET F1 — overlap,0.860 (n=23)
+Mejor clasificador local,Logistic Regression: macro F1 0.921 [IC95 0.80–1.00]
+Ventaja local vs BirdNET (mismo espacio de etiquetas),+0.064 macro F1
+Cruce aprox. (grabaciones/especie),~5 (separado por ±1SD)

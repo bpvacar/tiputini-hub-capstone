@@ -1,0 +1,16 @@
+{
+  "primary_group_key": "recording_id",
+  "split_description": "StratifiedGroupKFold agrupado por **recording_id** (grabacion original), objetivo test_size=30% -> 76 grabaciones de train / 37 de test (33% real). Ninguna ventana de 3 s de una misma grabacion original aparece en train y test a la vez, asi que el clasificador local no puede memorizar la grabacion en lugar de la especie. La fraccion real se desvia del objetivo porque los grupos son de tamano desigual y no se pueden partir.",
+  "robustness_group_key": "observer",
+  "test_size": 0.3,
+  "n_train_recordings": 76,
+  "n_test_recordings": 37,
+  "max_windows_per_recording": 20,
+  "n_train_windows": 476,
+  "n_test_windows": 254,
+  "birdnet_threshold": 0.25,
+  "seed": 42,
+  "embedding_dim": 1024,
+  "hyperparameters": "defaults de scikit-learn, sin tuning (evita seleccionar sobre el test)",
+  "evaluation_unit": "grabacion (media de probabilidades sobre sus ventanas)"
+}

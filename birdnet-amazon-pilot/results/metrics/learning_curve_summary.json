@@ -1,0 +1,45 @@
+{
+  "group_key": "recording_id",
+  "sizes": [
+    2,
+    3,
+    5,
+    8,
+    10
+  ],
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "n_test_recordings": 37,
+  "available_train_per_species": {
+    "Cacicus cela": 12,
+    "Cyanocorax violaceus": 10,
+    "Lipaugus vociferans": 13,
+    "Megascops choliba": 14,
+    "Ramphastos tucanus": 14,
+    "Tinamus major": 13
+  },
+  "birdnet_reference": {
+    "open": 0.8247215747215747,
+    "restricted": 0.8573556073556073
+  },
+  "crossings": {
+    "BirdNET embeddings + Linear SVM": {
+      "n_per_species": 5,
+      "mean_macro_f1": 0.901886261886262,
+      "std": 0.02959995422970202,
+      "separated_by_1sd": true
+    },
+    "BirdNET embeddings + Logistic Regression": {
+      "n_per_species": 5,
+      "mean_macro_f1": 0.8716319845731612,
+      "std": 0.04729742211091439,
+      "separated_by_1sd": false
+    }
+  },
+  "caveat": "Estimacion pilot. Las bandas +-1SD se solapan con la referencia en varios puntos; no afirmar un punto de cruce."
+}

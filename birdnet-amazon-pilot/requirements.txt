@@ -1,0 +1,36 @@
+# birdnet-amazon-pilot
+#
+# Python 3.11 (probado en 3.11.9). NO usar 3.14: a agosto 2026 no hay wheels de
+# TensorFlow ni de LiteRT para esa version. En un Mac con Homebrew:
+#     pyenv install 3.11.9 && pyenv local 3.11.9
+#
+# Instalacion:
+#     python3.11 -m venv .venv && source .venv/bin/activate
+#     pip install -r requirements.txt
+#
+# birdnetlib trae los pesos oficiales de BirdNET-Analyzer V2.4 dentro del
+# paquete (~66 MB), asi que no hace falta descargar el modelo aparte.
+#
+# Nota sobre TensorFlow: se usa solo por su interprete TFLite. En Apple Silicon
+# el wheel estandar de PyPI funciona; no hace falta tensorflow-macos ni
+# tensorflow-metal. Todo corre en CPU y es rapido (106 min de audio en ~43 s).
+
+birdnetlib==0.18.1
+ipykernel==7.3.0
+jupyter==1.1.1
+librosa==0.11.0
+matplotlib==3.11.1
+notebook==7.6.2
+numpy==2.4.6
+pandas==3.0.5
+resampy==0.4.3
+scikit-learn==1.9.0
+scipy==1.17.1
+seaborn==0.13.2
+soundfile==0.14.0
+tensorflow==2.20.0
+tqdm==4.70.0
+
+# Alternativas oficiales de BirdNET, por si se necesitan mas adelante:
+#   birdnet-analyzer==2.4.0   # paquete oficial de Cornell; embeddings via perch-hoplite
+#   birdnet==1.0.0            # paquete ligero del birdnet-team; usa ai-edge-litert
