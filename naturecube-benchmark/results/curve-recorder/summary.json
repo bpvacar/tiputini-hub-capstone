@@ -39,8 +39,10 @@
     "Thamnophilus schistaceus",
     "Willisornis poecilinotus"
   ],
+  "model": "birdnet",
   "birdnet_macro_ap": 0.9648673079565322,
   "birdnet_macro_auc": 0.9942138508944545,
+  "perch_macro_ap": 0.986376051302237,
   "curve": [
     {
       "k": 1,

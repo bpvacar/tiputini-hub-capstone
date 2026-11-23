@@ -35,6 +35,8 @@ make all          # ~3 min on an M-series Mac
 | Focal species | `src/focal_species.py` | `results/focal_species.csv` |
 | Curve | `src/learning_curve.py --split recorder` | `results/curve-recorder/` |
 | Sensitivity | `src/learning_curve.py --split date` | `results/curve-date/` |
+| Perch 2.0 | `src/run_perch.py` | `results/perch/`: logits (clips × 14795), embeddings (clips × 1536), top-5 per clip |
+| Curves on Perch embeddings | `src/learning_curve.py --model perch [--split date]` | `results/curve-<split>-perch/` |
 
 Environment: the venv of `../birdnet-amazon-pilot` (Python 3.11.9, birdnetlib 0.18.1,
 TensorFlow 2.20). `src/run_birdnet.py` calls the TFLite model directly to get
@@ -68,6 +70,27 @@ birdnetlib's `predict()` on the same window (max |diff| = 0 on 30 Sep 2026).
 Macro average precision, mean ± SD over 10 seeds. No crossing up to k = 8. The
 local model beats BirdNET on 4 of 21 species at k = 8 with recorder hold-out, and on
 15 of 49 with date hold-out.
+
+## Perch 2.0 (23 Nov 2026)
+
+Official model `google/bird-vocalization-classifier/tensorFlow2/perch_v2_cpu/1`
+(Kaggle, Apache 2.0), downloaded with `kagglehub` to `~/.cache/kagglehub/`. One 5 s
+clip = one Perch window at 32 kHz; 3.5 min for 2,920 clips. Its top-1 equals the
+NatureCube (Perch) label on 85.5% of clips. Same focal species, folds, seeds and
+draws of k as above; the BirdNET curves reproduce exactly.
+
+| Model | Recorder hold-out (21 sp) | Date hold-out (49 sp) |
+|---|---|---|
+| Factory BirdNET | 0.965 | 0.943 |
+| Factory Perch 2.0 | 0.986 | 0.963 |
+| Local on BirdNET embeddings, k = 8 | 0.895 | 0.932 |
+| Local on Perch embeddings, k = 1 | 0.930 | 0.905 |
+| Local on Perch embeddings, k = 8 | 0.975 | 0.981 |
+
+**Biased in Perch's favour:** every positive is a clip Perch itself selected with a
+high score. The local model on Perch embeddings beats factory BirdNET at k = 8 by
+recorder (10/21 species) and at k = 2 by date, but a fair comparison needs the
+independent test set.
 
 ## Known issues
 

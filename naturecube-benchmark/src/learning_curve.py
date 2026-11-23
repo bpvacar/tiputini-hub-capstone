@@ -29,12 +29,20 @@ The result is how well each model separates confirmed Perch detections of one
 species from those of others, not recall on a soundscape. That needs the test
 set annotated in full, without model predictions.
 
-Outputs in results/curve-<split>/: raw.csv (species x k x seed), curve.csv
-(macro AP), per_species.csv, curve.png, summary.json.
+Factory Perch 2.0 is scored on the same test clips whenever results/perch/
+exists (src/run_perch.py). Its AP is optimistic here: the NatureCube positives
+are Perch 2.0 detections. `--model perch` trains the local classifier on Perch
+embeddings instead of BirdNET ones, with the same focal species, folds, seeds
+and draws of k.
+
+Outputs in results/curve-<split>/ (or curve-<split>-perch with --model perch):
+raw.csv (species x k x seed), curve.csv (macro AP), per_species.csv, curve.png,
+summary.json.
 
 Usage:
     python src/learning_curve.py
     python src/learning_curve.py --split date
+    python src/learning_curve.py --model perch
 """
 from __future__ import annotations
 
@@ -62,6 +70,8 @@ def main() -> None:
     ap.add_argument("--split", choices=["recorder", "date"], default="recorder")
     ap.add_argument("--ks", type=int, nargs="+", default=[1, 2, 4, 8])
     ap.add_argument("--seeds", type=int, default=10)
+    ap.add_argument("--model", choices=["birdnet", "perch"], default="birdnet",
+                    help="whose frozen embeddings the local classifier uses")
     ap.add_argument("--min-test", type=int, default=5,
                     help="minimum test positives over a species' eligible folds")
     args = ap.parse_args()
@@ -72,12 +82,22 @@ def main() -> None:
     clips = clips[clips["status"].isin(["verified", "rejected"])].reset_index(drop=True)
     clips, folds = add_split(clips, args.split)
 
-    emb = np.load(RESULTS / "birdnet" / "embeddings.npz", allow_pickle=False)
+    emb = np.load(RESULTS / args.model / "embeddings.npz", allow_pickle=False)
     sc = np.load(RESULTS / "birdnet" / "scores.npz", allow_pickle=False)
-    pos = {c: i for i, c in enumerate(emb["clip_id"])}
-    rows_idx = np.array([pos[c] for c in clips["clip_id"]])
-    X = emb["X_mean"][rows_idx]
-    S = sc["S"][rows_idx].astype(np.float32)
+
+    def rows(ids):
+        pos = {c: i for i, c in enumerate(ids)}
+        return np.array([pos[c] for c in clips["clip_id"]])
+
+    X = emb["X_mean"][rows(emb["clip_id"])]
+    S = sc["S"][rows(sc["clip_id"])].astype(np.float32)
+    perch_file = RESULTS / "perch" / "scores.npz"
+    if perch_file.exists():
+        pc = np.load(perch_file, allow_pickle=False)
+        P = pc["S"][rows(pc["clip_id"])].astype(np.float32)
+        perch_pos = {str(l): i for i, l in enumerate(pc["labels"])}
+    else:
+        P, perch_pos = None, {}
 
     tab = pd.read_csv(RESULTS / "focal_species.csv")
     bn_col = dict(zip(tab["species"], tab["birdnet_label"]))
@@ -107,6 +127,8 @@ def main() -> None:
         bn_scores = S[test_m, label_pos[bn_col[sp]]]
         bn_ap = average_precision_score(y_test, bn_scores)
         bn_auc = roc_auc_score(y_test, bn_scores)
+        perch_ap = (average_precision_score(y_test, P[test_m, perch_pos[sp]])
+                    if P is not None and sp in perch_pos else np.nan)
         for k in args.ks:
             for seed in range(args.seeds):
                 rng = np.random.default_rng(seed * 1000 + k)
@@ -127,7 +149,7 @@ def main() -> None:
                 raw.append({"species": sp, "k": k, "seed": seed,
                             "ap": average_precision_score(y_test, scores),
                             "auc": roc_auc_score(y_test, scores),
-                            "birdnet_ap": bn_ap, "birdnet_auc": bn_auc,
+                            "birdnet_ap": bn_ap, "birdnet_auc": bn_auc, "perch_ap": perch_ap,
                             "n_test": int(test_m.sum()), "n_test_pos": int(y_test.sum()),
                             "folds": len(elig[sp])})
         print(f"  {sp:<30s} test {int(y_test.sum()):>2d}+/{int(test_m.sum()):>4d}  "
@@ -136,7 +158,7 @@ def main() -> None:
               f"  ({time.time() - t0:.0f} s)", flush=True)
 
     raw = pd.DataFrame(raw)
-    out = RESULTS / f"curve-{args.split}"
+    out = RESULTS / (f"curve-{args.split}" + ("" if args.model == "birdnet" else f"-{args.model}"))
     out.mkdir(parents=True, exist_ok=True)
     raw.to_csv(out / "raw.csv", index=False)
 
@@ -146,18 +168,22 @@ def main() -> None:
                                    macro_auc=("auc", "mean"), sd_auc=("auc", "std")).reset_index()
     bn = raw.drop_duplicates("species")
     bn_macro_ap, bn_macro_auc = float(bn["birdnet_ap"].mean()), float(bn["birdnet_auc"].mean())
+    perch_macro_ap = float(bn["perch_ap"].mean()) if bn["perch_ap"].notna().all() else None
     curve.to_csv(out / "curve.csv", index=False)
 
     per = (raw.groupby(["species", "k"]).agg(ap=("ap", "mean"), birdnet_ap=("birdnet_ap", "first"),
+                                            perch_ap=("perch_ap", "first"),
                                             n_test_pos=("n_test_pos", "first"))
            .reset_index())
     per["local_wins"] = per["ap"] > per["birdnet_ap"]
     per_wide = per.pivot(index="species", columns="k", values="ap").add_prefix("ap_k")
     per_wide = per_wide.join(per.drop_duplicates("species").set_index("species")[
-        ["birdnet_ap", "n_test_pos"]])
+        ["birdnet_ap", "perch_ap", "n_test_pos"]])
     per_wide.round(3).to_csv(out / "per_species.csv")
 
     print(f"\nfactory BirdNET: macro AP {bn_macro_ap:.3f}, macro ROC-AUC {bn_macro_auc:.3f}")
+    if perch_macro_ap is not None:
+        print(f"factory Perch 2.0: macro AP {perch_macro_ap:.3f} (optimistic: it selected the positives)")
     print(curve.round(3).to_string(index=False))
     wins = per.groupby("k")["local_wins"].sum()
     print("species where the local model beats BirdNET (AP):",
@@ -176,10 +202,12 @@ def main() -> None:
     import matplotlib.pyplot as plt
     fig, ax = plt.subplots(figsize=(6, 4))
     ax.plot(curve["k"], curve["macro_ap"], "o-", color="#1f6f8b",
-            label="Logistic regression on BirdNET embeddings")
+            label=f"Logistic regression on {'BirdNET' if args.model == 'birdnet' else 'Perch 2.0'} embeddings")
     ax.fill_between(curve["k"], curve["macro_ap"] - curve["sd_ap"],
                     curve["macro_ap"] + curve["sd_ap"], color="#1f6f8b", alpha=0.2, lw=0)
     ax.axhline(bn_macro_ap, ls="--", color="#b5452c", label="Factory BirdNET V2.4")
+    if perch_macro_ap is not None:
+        ax.axhline(perch_macro_ap, ls=":", color="#5b3f7a", label="Factory Perch 2.0 (selected the positives)")
     ax.set_xscale("log", base=2)
     ax.set_xticks(args.ks, [str(k) for k in args.ks])
     ax.set_xlabel("Training positives per species (k)")
@@ -195,7 +223,8 @@ def main() -> None:
     (out / "summary.json").write_text(json.dumps({
         "split": args.split, "folds": folds, "ks": args.ks, "seeds": args.seeds,
         "n_focal": len(focal), "focal": focal,
-        "birdnet_macro_ap": bn_macro_ap, "birdnet_macro_auc": bn_macro_auc,
+        "model": args.model, "birdnet_macro_ap": bn_macro_ap, "birdnet_macro_auc": bn_macro_auc,
+        "perch_macro_ap": perch_macro_ap,
         "curve": curve.to_dict(orient="records"), "crossing": crossing,
         "caveat": ("Positives are Perch detections with high scores confirmed by a human; "
                    "one label per clip. Not recall on soundscapes."),

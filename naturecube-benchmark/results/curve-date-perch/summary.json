@@ -1,0 +1,108 @@
+{
+  "split": "date",
+  "folds": [
+    "days 0-9",
+    "days 10-19",
+    "days 20-29"
+  ],
+  "ks": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "seeds": 10,
+  "n_focal": 49,
+  "focal": [
+    "Amazona farinosa",
+    "Attila spadiceus",
+    "Automolus infuscatus",
+    "Campephilus melanoleucos",
+    "Ceratopipra erythrocephala",
+    "Chiroxiphia pareola",
+    "Cnipodectes subbrunneus",
+    "Crypturellus bartletti",
+    "Crypturellus cinereus",
+    "Crypturellus variegatus",
+    "Cyanocorax violaceus",
+    "Cyanoloxia rothschildii",
+    "Daptrius ater",
+    "Dendrexetastes rufigula",
+    "Dendrocolaptes certhia",
+    "Dendrocolaptes picumnus",
+    "Geotrygon montana",
+    "Glyphorynchus spirurus",
+    "Hafferia fortis",
+    "Herpsilochmus dugandi",
+    "Ibycter americanus",
+    "Isleria hauxwelli",
+    "Legatus leucophaius",
+    "Lepidocolaptes duidae",
+    "Lophostrix cristata",
+    "Lophotriccus vitiosus",
+    "Machaeropterus striolatus",
+    "Megascops watsonii",
+    "Melanerpes cruentatus",
+    "Micrastur gilvicollis",
+    "Monasa morphoeus",
+    "Myrmelastes leucostigma",
+    "Myrmoborus myotherinus",
+    "Myrmothera campanisona",
+    "Notharchus hyperrhynchus",
+    "Nyctibius grandis",
+    "Patagioenas plumbea",
+    "Patagioenas subvinacea",
+    "Piaya cayana",
+    "Platyrinchus coronatus",
+    "Pyrilia barrabandi",
+    "Querula purpurata",
+    "Thamnophilus murinus",
+    "Thamnophilus schistaceus",
+    "Tinamus major",
+    "Tyranneutes stolzmanni",
+    "Tyrannulus elatus",
+    "Willisornis poecilinotus",
+    "Xiphorhynchus elegans"
+  ],
+  "model": "perch",
+  "birdnet_macro_ap": 0.9431604388224872,
+  "birdnet_macro_auc": 0.995739480500448,
+  "perch_macro_ap": 0.962945413250671,
+  "curve": [
+    {
+      "k": 1,
+      "macro_ap": 0.9047709961606174,
+      "sd_ap": 0.013401964388136055,
+      "macro_auc": 0.9836461781319402,
+      "sd_auc": 0.0037619820553288544
+    },
+    {
+      "k": 2,
+      "macro_ap": 0.9516658061813391,
+      "sd_ap": 0.00472049660564039,
+      "macro_auc": 0.9931046908061848,
+      "sd_auc": 0.0016012291067083611
+    },
+    {
+      "k": 4,
+      "macro_ap": 0.9715242347163093,
+      "sd_ap": 0.0029878168103860186,
+      "macro_auc": 0.9964485449093357,
+      "sd_auc": 0.0009634523197003433
+    },
+    {
+      "k": 8,
+      "macro_ap": 0.981371772968272,
+      "sd_ap": 0.0013608137102403195,
+      "macro_auc": 0.9979447973269803,
+      "sd_auc": 0.0003890287472763103
+    }
+  ],
+  "crossing": {
+    "k": 2,
+    "macro_ap": 0.9516658061813391,
+    "sd": 0.00472049660564039,
+    "separated_by_1sd": true
+  },
+  "caveat": "Positives are Perch detections with high scores confirmed by a human; one label per clip. Not recall on soundscapes."
+}

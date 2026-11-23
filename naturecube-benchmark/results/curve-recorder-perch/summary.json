@@ -1,0 +1,83 @@
+{
+  "split": "recorder",
+  "folds": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6"
+  ],
+  "ks": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "seeds": 10,
+  "n_focal": 21,
+  "focal": [
+    "Ceratopipra erythrocephala",
+    "Chiroxiphia pareola",
+    "Crypturellus variegatus",
+    "Cyanoloxia rothschildii",
+    "Daptrius ater",
+    "Dendrocolaptes certhia",
+    "Dendrocolaptes picumnus",
+    "Geotrygon montana",
+    "Glyphorynchus spirurus",
+    "Hafferia fortis",
+    "Ibycter americanus",
+    "Legatus leucophaius",
+    "Melanerpes cruentatus",
+    "Micrastur gilvicollis",
+    "Myrmoborus myotherinus",
+    "Nyctibius grandis",
+    "Patagioenas subvinacea",
+    "Pteroglossus pluricinctus",
+    "Thamnophilus murinus",
+    "Thamnophilus schistaceus",
+    "Willisornis poecilinotus"
+  ],
+  "model": "perch",
+  "birdnet_macro_ap": 0.9648673079565322,
+  "birdnet_macro_auc": 0.9942138508944545,
+  "perch_macro_ap": 0.986376051302237,
+  "curve": [
+    {
+      "k": 1,
+      "macro_ap": 0.9299229214628436,
+      "sd_ap": 0.01716770699449447,
+      "macro_auc": 0.9903314552101765,
+      "sd_auc": 0.002698746023297337
+    },
+    {
+      "k": 2,
+      "macro_ap": 0.9397159693835706,
+      "sd_ap": 0.013523918984158154,
+      "macro_auc": 0.9926336068691415,
+      "sd_auc": 0.003861461289983941
+    },
+    {
+      "k": 4,
+      "macro_ap": 0.9612421795167799,
+      "sd_ap": 0.007343303150149519,
+      "macro_auc": 0.9940912716906117,
+      "sd_auc": 0.003508689703047983
+    },
+    {
+      "k": 8,
+      "macro_ap": 0.9747161676704483,
+      "sd_ap": 0.004627399253474232,
+      "macro_auc": 0.9966895776967444,
+      "sd_auc": 0.0024663841614933624
+    }
+  ],
+  "crossing": {
+    "k": 8,
+    "macro_ap": 0.9747161676704483,
+    "sd": 0.004627399253474232,
+    "separated_by_1sd": true
+  },
+  "caveat": "Positives are Perch detections with high scores confirmed by a human; one label per clip. Not recall on soundscapes."
+}

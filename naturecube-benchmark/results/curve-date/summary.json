@@ -64,8 +64,10 @@
     "Willisornis poecilinotus",
     "Xiphorhynchus elegans"
   ],
+  "model": "birdnet",
   "birdnet_macro_ap": 0.9431604388224872,
   "birdnet_macro_auc": 0.995739480500448,
+  "perch_macro_ap": 0.962945413250671,
   "curve": [
     {
       "k": 1,
