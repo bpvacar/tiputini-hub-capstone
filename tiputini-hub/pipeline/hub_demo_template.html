@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiputini HUB</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+:root {
+  --bg: #f6f5f1; --panel: #ffffff; --ink: #1d2320; --muted: #5d6662; --line: #dedbd2;
+  --camera: #b5452c; --acoustic: #1f6f8b; --accent: #2f6b4f; --bar: #9cc3b1;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+header { padding: 20px 24px 12px; border-bottom: 1px solid var(--line); background: var(--panel); }
+h1 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+header p { margin: 4px 0 0; color: var(--muted); max-width: 900px; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.stat { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; }
+.stat b { font-variant-numeric: tabular-nums; }
+main { padding: 16px 24px 32px; display: grid; gap: 16px; max-width: 1400px; margin: 0 auto; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+h2 { margin: 0 0 4px; font-size: 16px; }
+.sub { color: var(--muted); margin: 0 0 12px; font-size: 13px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; }
+#map { height: 520px; border-radius: 6px; border: 1px solid var(--line); }
+.legend { display: flex; gap: 16px; margin-top: 8px; color: var(--muted); font-size: 13px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.chip { border: 1px dashed var(--line); border-radius: 12px; padding: 2px 9px; font-size: 12px; color: var(--muted); }
+.chip.sample { border-style: solid; border-color: var(--acoustic); color: var(--acoustic); cursor: pointer; }
+#site h3 { margin: 0; font-size: 15px; }
+#site .meta { color: var(--muted); font-size: 12px; margin: 2px 0 10px; }
+.list { max-height: 430px; overflow: auto; border-top: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; font-weight: 600; color: var(--muted); padding: 6px 4px; border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; background: var(--panel); }
+td { padding: 4px; border-bottom: 1px solid #f0eee8; vertical-align: middle; }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td i { color: var(--muted); font-style: normal; font-size: 12px; }
+.barcell { width: 32%; }
+.bar { height: 8px; background: var(--bar); border-radius: 4px; }
+.bar.corr { background: none; border: 1px solid var(--accent); height: 8px; margin-top: 2px; }
+.controls { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: end; margin-bottom: 14px; }
+.controls label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.controls select, .controls input[type=range] { font: inherit; min-width: 170px; }
+.check { display: flex !important; align-items: center; gap: 6px; color: var(--ink) !important; font-size: 13px !important; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.kpi { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; }
+.kpi .v { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kpi .l { color: var(--muted); font-size: 12px; }
+.note { color: var(--muted); font-size: 12px; margin-top: 10px; }
+.warn { background: #fbf3e6; border: 1px solid #ecd9b5; border-radius: 6px; padding: 8px 10px; font-size: 12px; margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 24px 4px; }
+@media (max-width: 900px) {
+  .grid2 { grid-template-columns: 1fr; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main, header { padding-left: 16px; padding-right: 16px; }
+  #map { height: 380px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tiputini HUB · prototype</h1>
+  <p>Georeferenced biodiversity data from Tiputini Biodiversity Station, Yasuní: what each site has
+  recorded, and a partial acoustic indicator for birds. Built from the HUB's ingestion database.</p>
+  <div class="stats" id="stats"></div>
+</header>
+<main>
+  <section>
+    <h2>Sites and species</h2>
+    <p class="sub">Click a site to see its species. Camera traps count files, not individuals; NatureCube
+    recorders count human-verified clips.</p>
+    <div class="grid2">
+      <div>
+        <div id="map"></div>
+        <div class="legend">
+          <span><span class="dot" style="background:var(--camera)"></span>Camera trap station</span>
+          <span><span class="dot" style="background:var(--acoustic)"></span>Acoustic recorder (NatureCube)</span>
+        </div>
+        <p class="sub" style="margin:12px 0 0">Sites the HUB holds but cannot place on the map yet (no coordinates):</p>
+        <div class="chips" id="unplaced"></div>
+      </div>
+      <div id="site"><p class="empty">Select a site on the map.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Partial indicator · E1 sample</h2>
+    <p class="sub">Four LIFEPLAN AudioMoths, one day (<span id="date"></span>), one 60 s clip every 10 minutes.
+    Observed richness R and relative vocal activity A = minutes with a detection / minutes recorded.</p>
+    <div class="warn">Factory BirdNET V2.4 detections, not validated by a human. A is detection frequency,
+    not abundance: one bird singing often counts as much as many birds.</div>
+    <div class="controls">
+      <label>Recorder<select id="rec"></select></label>
+      <label>Time of day<select id="diel">
+        <option value="">All day</option><option value="amanecer">Dawn</option><option value="dia">Day</option>
+        <option value="atardecer">Dusk</option><option value="noche">Night</option></select></label>
+      <label>BirdNET threshold: <b id="thrv"></b><input type="range" id="thr" min="0.1" max="0.95" step="0.05" value="0.5"></label>
+      <label>Noise correction (illustrative)<select id="noise"></select></label>
+      <label class="check"><input type="checkbox" id="local" checked>Tiputini species list only</label>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="v" id="kR"></div><div class="l">Observed richness R</div></div>
+      <div class="kpi"><div class="v" id="kT"></div><div class="l">Minutes recorded T</div></div>
+      <div class="kpi"><div class="v" id="kD"></div><div class="l">Minutes with any detection</div></div>
+      <div class="kpi"><div class="v" id="kX"></div><div class="l">Species dropped by the list</div></div>
+    </div>
+    <p class="sub" style="margin:0 0 6px">By recorder, same filters: the indicator is meant for comparing sites.</p>
+    <table style="margin-bottom:16px; width:auto; min-width:420px"><thead><tr><th>Recorder</th><th class="num">R</th>
+      <th class="num">Minutes with any detection</th><th class="num">Minutes recorded</th></tr></thead>
+      <tbody id="byrec"></tbody></table>
+    <div class="list" style="max-height:520px">
+      <table><thead><tr><th>Species</th><th class="num">Minutes</th><th class="num">A</th><th class="num">A corrected</th><th class="barcell"></th></tr></thead>
+      <tbody id="tbl"></tbody></table>
+    </div>
+    <p class="note" id="noisenote"></p>
+  </section>
+</main>
+<script>
+const DATA = /*__DATA__*/null;
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("en-US");
+const S = DATA.summary;
+
+$("stats").innerHTML = [
+  ["Unique records", fmt(S.records)], ["Audio files", fmt(S.audio)], ["Images", fmt(S.image)],
+  ["Videos", fmt(S.video)], ["Sites", S.sites], ["Sites with coordinates", S.placed]
+].map(([l, v]) => `<span class="stat">${l}: <b>${v}</b></span>`).join("");
+
+// ---- map --------------------------------------------------------------------
+const map = L.map("map", { scrollWheelZoom: false });
+const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+  { maxZoom: 18, attribution: "Imagery © Esri" });
+const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  { maxZoom: 18, attribution: "© OpenStreetMap contributors" });
+sat.addTo(map);
+L.control.layers({ "Satellite": sat, "Map": osm }).addTo(map);
+const markers = {};
+const bounds = [];
+DATA.sites.forEach(s => {
+  const col = s.kind === "camera" ? "#b5452c" : "#1f6f8b";
+  const m = L.circleMarker([s.lat, s.lon], { radius: s.kind === "camera" ? 6 : 8, color: "#fff",
+    weight: 1.5, fillColor: col, fillOpacity: 0.95 }).addTo(map);
+  m.bindTooltip(`${s.label} · ${s.species.length} species`);
+  m.on("click", () => showSite(s.id));
+  markers[s.id] = m; bounds.push([s.lat, s.lon]);
+});
+const cluster = bounds.filter(b => b[1] < -76.1);       // the station; L1200 lies ~17 km east
+map.fitBounds(cluster.length ? cluster : bounds, { padding: [30, 30] });
+
+function esc(t) { return String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+function showSite(id) {
+  const s = DATA.sites.find(x => x.id === id);
+  Object.entries(markers).forEach(([k, m]) => m.setStyle({ weight: k === id ? 3 : 1.5, color: k === id ? "#111" : "#fff" }));
+  const max = Math.max(1, ...s.species.map(x => x.n));
+  const rows = s.species.map(x => `<tr><td><em>${esc(x.name)}</em>${x.common ? ` <i>${esc(x.common)}</i>` : ""}</td>
+    <td class="num">${fmt(x.n)}</td><td class="barcell"><div class="bar" style="width:${100 * x.n / max}%"></div></td></tr>`).join("");
+  $("site").innerHTML = `<h3>${esc(s.label)}</h3>
+    <div class="meta">${s.kind === "camera" ? "Camera trap station" : "Acoustic recorder"} ·
+      ${s.lat.toFixed(5)}, ${s.lon.toFixed(5)} · ${fmt(s.n_records)} records · ${esc(s.note)}</div>
+    ${s.species.length ? `<div class="list"><table><thead><tr><th>${s.species.length} species</th>
+      <th class="num">${esc(s.unit)}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
+      : `<p class="empty">No identified species yet: the files of this site carry no taxon.</p>`}`;
+}
+
+const sampleSites = [...new Set(DATA.lifeplan.minutes.map(m => m.site))];
+$("unplaced").innerHTML = DATA.unplaced.map(u => {
+  const inSample = sampleSites.includes(u.id);
+  return `<span class="chip${inSample ? " sample" : ""}" title="${esc(u.note)}"
+    ${inSample ? `data-rec="${u.id}"` : ""}>${esc(u.label)}${inSample ? " · in sample" : ""}</span>`;
+}).join("");
+document.querySelectorAll(".chip.sample").forEach(c => c.addEventListener("click", () => {
+  $("rec").value = c.dataset.rec; render(); $("rec").scrollIntoView({ behavior: "smooth", block: "center" });
+}));
+
+// ---- indicator --------------------------------------------------------------
+const LP = DATA.lifeplan;
+const local = new Set(DATA.tiputini_list);
+$("date").textContent = LP.date;
+$("rec").innerHTML = `<option value="">All four recorders</option>` +
+  sampleSites.map(s => `<option value="${s}">${s.replace("LIFEPLAN-", "")}</option>`).join("");
+$("noise").innerHTML = `<option value="1">None</option>` +
+  DATA.noise.map(n => `<option value="${n.ratio}">Recorder at ${n.label} (÷ ${n.ratio.toFixed(2)})</option>`).join("");
+
+function tally(mins, thr, onlyLocal) {
+  const count = new Map(); let anyMin = 0; const dropped = new Set();
+  mins.forEach(m => {
+    let any = false;
+    m.d.forEach(([i, c]) => {
+      if (c < thr) return;
+      if (onlyLocal && !local.has(LP.species[i])) { dropped.add(LP.species[i]); return; }
+      count.set(i, (count.get(i) || 0) + 1); any = true;
+    });
+    if (any) anyMin++;
+  });
+  return { count, anyMin, dropped };
+}
+
+function render() {
+  const rec = $("rec").value, diel = $("diel").value, thr = +$("thr").value;
+  const onlyLocal = $("local").checked, factor = +$("noise").value;
+  $("thrv").textContent = thr.toFixed(2);
+  $("byrec").innerHTML = sampleSites.map(s => {
+    const ms = LP.minutes.filter(m => m.site === s && (!diel || m.diel === diel));
+    const t = tally(ms, thr, onlyLocal);
+    return `<tr${s === rec ? ' style="font-weight:600"' : ""}><td>${s.replace("LIFEPLAN-", "")}</td>
+      <td class="num">${t.count.size}</td><td class="num">${t.anyMin}</td><td class="num">${ms.length}</td></tr>`;
+  }).join("");
+  const mins = LP.minutes.filter(m => (!rec || m.site === rec) && (!diel || m.diel === diel));
+  const { count, anyMin, dropped } = tally(mins, thr, onlyLocal);
+  const T = mins.length;
+  const rows = [...count.entries()].sort((a, b) => b[1] - a[1]);
+  $("kR").textContent = rows.length; $("kT").textContent = T; $("kD").textContent = anyMin;
+  $("kX").textContent = onlyLocal ? dropped.size : "—";
+  const maxA = Math.max(1e-9, ...rows.map(([, n]) => Math.min(1, n / T / factor)));
+  $("tbl").innerHTML = rows.length ? rows.map(([i, n]) => {
+    const A = n / T, Ac = Math.min(1, A / factor);
+    return `<tr><td><em>${esc(LP.species[i])}</em> <i>${esc(LP.common[i])}</i></td><td class="num">${n}</td>
+      <td class="num">${(100 * A).toFixed(1)} %</td><td class="num">${factor === 1 ? "—" : (100 * Ac).toFixed(1) + " %"}</td>
+      <td class="barcell"><div class="bar" style="width:${100 * A / maxA}%"></div>${factor === 1 ? "" :
+        `<div class="bar corr" style="width:${100 * Ac / maxA}%"></div>`}</td></tr>`;
+  }).join("") : `<tr><td colspan="5" class="empty">No detections at this threshold.</td></tr>`;
+  $("noisenote").textContent = factor === 1
+    ? "Noise correction off. The same birds yield fewer detections in a noisier site; pick a noise level to see the size of that effect."
+    : `Corrected A = A ÷ ${factor.toFixed(2)}: on synthetic soundscapes at that SNR, BirdNET's estimated activity was ${(100 * factor).toFixed(0)} % of the true activity (median over 21 focal species; estimated/true activity = recall/precision). The SNR of these recorders is not measured yet, so this is illustrative.`;
+}
+["rec", "diel", "thr", "noise", "local"].forEach(id => $(id).addEventListener("input", render));
+render();
+showSite(DATA.sites.find(s => s.kind === "acoustic").id);
+</script>
+</body>
+</html>

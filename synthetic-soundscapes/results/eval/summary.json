@@ -1,0 +1,58 @@
+{
+  "n_focal": 21,
+  "focal": [
+    "Dendrocolaptes picumnus",
+    "Crypturellus variegatus",
+    "Willisornis poecilinotus",
+    "Ceratopipra erythrocephala",
+    "Thamnophilus schistaceus",
+    "Daptrius ater",
+    "Dendrocolaptes certhia",
+    "Glyphorynchus spirurus",
+    "Nyctibius grandis",
+    "Thamnophilus murinus",
+    "Hafferia fortis",
+    "Melanerpes cruentatus",
+    "Ibycter americanus",
+    "Chiroxiphia pareola",
+    "Geotrygon montana",
+    "Micrastur gilvicollis",
+    "Myrmoborus myotherinus",
+    "Cyanoloxia rothschildii",
+    "Pteroglossus pluricinctus",
+    "Patagioenas subvinacea",
+    "Legatus leucophaius"
+  ],
+  "folds": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6"
+  ],
+  "ks": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "seeds": 10,
+  "rule_seeds": 5,
+  "p_star": 0.9,
+  "conditions": [
+    "clean",
+    "snr+10",
+    "snr+5",
+    "snr+0",
+    "snr-5",
+    "snr-10",
+    "snr-15",
+    "overlap2",
+    "overlap3",
+    "lowpass4k",
+    "lowpass2k",
+    "crop"
+  ],
+  "seconds": 67
+}

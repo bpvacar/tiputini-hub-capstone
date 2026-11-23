@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Figures for the report, from results/eval/ and results/synthetic/examples/.
+
+    results/figures/degradation.pdf   macro AP vs SNR, plus the other conditions
+    results/figures/indicator.pdf     richness and activity error vs SNR
+    results/figures/spectrograms.png  one call under several conditions
+"""
+from __future__ import annotations
+
+import matplotlib
+import numpy as np
+import pandas as pd
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+
+from common import RESULTS, SR  # noqa: E402
+
+EV = RESULTS / "eval"
+OUT = RESULTS / "figures"
+STYLE = {"birdnet": ("BirdNET de fábrica", "#b5452c", "s--"),
+         "local": ("Local, k = 8", "#1f6f8b", "o-"),
+         "local+aug": ("Local + augmentation, k = 8", "#5a9e4b", "^-")}
+SNR = [("clean", None), ("snr+10", 10), ("snr+5", 5), ("snr+0", 0), ("snr-5", -5),
+       ("snr-10", -10), ("snr-15", -15)]
+OTHER = [("overlap2", "2 especies"), ("overlap3", "3 especies"), ("lowpass4k", "Pasa-bajos 4 kHz"),
+         ("lowpass2k", "Pasa-bajos 2 kHz"), ("crop", "Recorte 2.5 s")]
+
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    plt.rcParams.update({"font.size": 8, "axes.grid": True, "grid.alpha": 0.3})
+    ap = pd.read_csv(EV / "ap_macro.csv")
+    ap = ap[ap["k"].isin([0, 8])].set_index(["condition", "model"])
+
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.2, 2.7), gridspec_kw={"width_ratios": [1.3, 1]})
+    xs = [s if s is not None else 20 for _, s in SNR]
+    for m, (lab, col, fmt) in STYLE.items():
+        y = [ap.loc[(c, m), "mean"] for c, _ in SNR]
+        a1.plot(xs, y, fmt, color=col, label=lab, ms=4)
+        if m != "birdnet":
+            sd = np.array([ap.loc[(c, m), "std"] for c, _ in SNR])
+            a1.fill_between(xs, np.array(y) - sd, np.array(y) + sd, color=col, alpha=0.15, lw=0)
+    a1.set_xticks(xs, ["sin\nruido"] + [f"{s:+d}" for _, s in SNR[1:]])
+    a1.invert_xaxis()
+    a1.set_xlabel("SNR del canto frente al ruido del bosque (dB)")
+    a1.set_ylabel("Precisión promedio (macro)")
+    a1.set_ylim(0, 1)
+    a1.legend(fontsize=7, loc="lower left")
+    w = 0.27
+    for i, (m, (lab, col, _)) in enumerate(STYLE.items()):
+        y = [ap.loc[(c, m), "mean"] for c, _ in OTHER]
+        a2.bar(np.arange(len(OTHER)) + (i - 1) * w, y, w, color=col, label=lab)
+    a2.set_xticks(np.arange(len(OTHER)), [l for _, l in OTHER], rotation=30, ha="right")
+    a2.set_ylim(0, 1)
+    a2.set_title("Con ruido a +5 dB", fontsize=8)
+    fig.tight_layout()
+    fig.savefig(OUT / "degradation.pdf")
+    fig.savefig(OUT / "degradation.png", dpi=200)
+
+    ind = pd.read_csv(EV / "indicator_summary.csv").set_index(["condition", "model"])
+    fig, (b1, b2) = plt.subplots(1, 2, figsize=(7.2, 2.5))
+    for m, (lab, col, fmt) in STYLE.items():
+        rt = [ind.loc[(c, m), "richness_true"] for c, _ in SNR]
+        rh = [ind.loc[(c, m), "richness_hat"] for c, _ in SNR]
+        b1.plot(xs, np.array(rh) / np.array(rt), fmt, color=col, label=lab, ms=4)
+        b2.plot(xs, [ind.loc[(c, m), "activity_ratio_median"] for c, _ in SNR], fmt,
+                color=col, ms=4)
+    for b, t in ((b1, "Riqueza observada / real"), (b2, "Actividad vocal estimada / real")):
+        b.set_xticks(xs, ["sin\nruido"] + [f"{s:+d}" for _, s in SNR[1:]])
+        b.invert_xaxis()
+        b.axhline(1, color="k", lw=0.8)
+        b.set_ylabel(t)
+        b.set_xlabel("SNR (dB)")
+    b1.set_ylim(0, 1.1)
+    b1.legend(fontsize=7, loc="lower left")
+    fig.tight_layout()
+    fig.savefig(OUT / "indicator.pdf")
+    fig.savefig(OUT / "indicator.png", dpi=200)
+
+    import soundfile as sf
+    from scipy.signal import spectrogram
+    ex = RESULTS / "synthetic" / "examples"
+    panels = [("clean", "Sin ruido"), ("snr+0", "0 dB"), ("snr-10", "−10 dB"),
+              ("overlap2", "Con otra especie"), ("lowpass2k", "Pasa-bajos 2 kHz"),
+              ("crop", "Recorte 2.5 s")]
+    fig, axs = plt.subplots(1, len(panels), figsize=(7.2, 1.7), sharey=True)
+    for a, (c, t) in zip(axs, panels):
+        y, sr = sf.read(ex / f"{c}_1.wav")
+        f, tt, Sxx = spectrogram(y, fs=sr, nperseg=1024, noverlap=768)
+        keep = f <= 12000
+        a.pcolormesh(tt, f[keep] / 1000, 10 * np.log10(Sxx[keep] + 1e-12), shading="auto",
+                     cmap="magma", vmin=-120, vmax=-50)
+        a.set_title(t, fontsize=7)
+        a.set_xlabel("s")
+        a.grid(False)
+    axs[0].set_ylabel("kHz")
+    fig.tight_layout()
+    fig.savefig(OUT / "spectrograms.png", dpi=200)
+    print(f"-> {OUT}")
+
+
+if __name__ == "__main__":
+    main()

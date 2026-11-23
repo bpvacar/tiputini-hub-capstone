@@ -6,6 +6,7 @@
 !/tiputini-hub/
 !/birdnet-amazon-pilot/
 !/naturecube-benchmark/
+!/synthetic-soundscapes/
 
 .venv/
 __pycache__/
@@ -28,3 +29,7 @@ __pycache__/
 !/naturecube-benchmark/data/NATURECUBE_README.md
 /naturecube-benchmark/results/birdnet/
 /naturecube-benchmark/results/*/raw.csv
+
+# synthetic-soundscapes: clips, scores and example WAVs are built from Sound Forest Lab audio
+/synthetic-soundscapes/results/synthetic/
+/synthetic-soundscapes/*.log

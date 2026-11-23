@@ -137,6 +137,36 @@ Salidas en `out/birdnet/`: `clips.csv` (estado y header de cada clip),
 - **Sin filtro geografico en BirdNET.** No hay coordenadas de grabadora, y el
   meta-model puede suprimir especies amazonicas validas.
 
+## Demo del HUB
+
+```bash
+make demo                                  # -> out/demo/index.html
+python3 -m http.server 8765 -d out/demo    # y abrir http://localhost:8765
+```
+
+Una sola pagina HTML (Leaflet desde cdnjs; hace falta internet para el mapa) con tres
+partes:
+
+- **Mapa** de los sitios con coordenadas: estaciones de camaras trampa de `hub.sqlite` y
+  las seis grabadoras de NatureCube (E1-E6). Los sitios sin coordenadas (LIFEPLAN,
+  Mecheros y camaras que el inventario no ubica) se listan aparte.
+- **Especies por sitio**: en camaras, los taxones de carpetas y nombres de archivo con
+  clave GBIF, contados en archivos y no en individuos; en NatureCube, las especies
+  verificadas por el Sound Forest Lab, contadas en clips. Los registros traen el codigo
+  de camara (`TBS-H1650`) y el sitio los agrupa en su `note`; la demo los une.
+- **Indicador parcial** sobre la muestra del E1: riqueza observada R y actividad vocal
+  A = minutos con deteccion / minutos grabados, con BirdNET de fabrica sin validar, por
+  grabadora, franja del dia y umbral, con filtro opcional por la lista de especies de
+  Tiputini (guia waorani + NatureCube). La **correccion por ruido** divide A por el
+  cociente actividad estimada / real que BirdNET mostro en
+  `../synthetic-soundscapes` a cada SNR; es ilustrativa porque el ruido de estas
+  grabadoras no esta medido.
+
+Necesita `out/hub.sqlite`, `out/birdnet/` y `out/e1_sample.csv` (de los pasos de arriba),
+los clips de `../naturecube-benchmark/data/` y
+`../synthetic-soundscapes/results/eval/indicator_summary.csv`. Sin
+`../guia-waorani/mapping.csv` la lista de Tiputini queda solo con NatureCube.
+
 ## Ver tambien
 
 `../birdnet-amazon-pilot/` — la maquinaria experimental (curva de aprendizaje,

@@ -1,7 +1,7 @@
 PY := python3
 export PYTHONPATH := src
 
-.PHONY: help all normalize readiness frame clean
+.PHONY: help all normalize readiness frame demo clean
 
 help:
 	@grep -E '^[a-z-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "};{printf "  \033[36m%-12s\033[0m %s\n",$$1,$$2}'
@@ -19,3 +19,6 @@ frame: ## marco de muestreo + lista de descarga piloto
 
 clean: ## borra las salidas derivadas (no toca el CSV de entrada)
 	rm -rf out/*.parquet out/*.sqlite out/*.geojson out/*.csv out/READINESS.md out/birdnet .cache
+
+demo: ## out/demo/index.html — mapa, especies por sitio e indicador (python3 -m http.server -d out/demo)
+	../birdnet-amazon-pilot/.venv/bin/python pipeline/hub_demo.py
