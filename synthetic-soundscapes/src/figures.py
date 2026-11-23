@@ -3,7 +3,8 @@
 
     results/figures/degradation.pdf   macro AP vs SNR, plus the other conditions
     results/figures/indicator.pdf     richness and activity error vs SNR
-    results/figures/spectrograms.png  one call under several conditions
+    results/figures/spectrograms.png  one call under several conditions, with a photo of
+                                      the species (assets/, CC BY, see assets/CREDITS.md)
 
 Labels are in Spanish by default (the report is in Spanish); `--lang en` writes the
 same figures with English labels and an `_en` suffix.
@@ -22,6 +23,8 @@ from common import RESULTS, SR  # noqa: E402
 import argparse  # noqa: E402
 
 EV = RESULTS / "eval"
+PHOTO = RESULTS.parent / "assets" / "cyanoloxia_rothschildii_inat_159912803.jpg"
+PHOTO_CROP = (300, 110, 660, 740)   # left, top, right, bottom in the 1022 x 768 original: the bird only
 OUT = RESULTS / "figures"
 TEXT = {
     "es": dict(birdnet="BirdNET de fábrica", noise="sin\nruido",
@@ -112,7 +115,18 @@ def main() -> None:
     panels = [("clean", T["clean"]), ("snr+0", "0 dB"), ("snr-10", "−10 dB"),
               ("overlap2", T["other_sp"]), ("lowpass2k", T["lowpass2k"]),
               ("crop", T["crop"])]
-    fig, axs = plt.subplots(1, len(panels), figsize=(7.2, 1.7), sharey=True)
+    from PIL import Image
+    fig = plt.figure(figsize=(7.2, 1.85))
+    gp = fig.add_gridspec(1, 1, left=0.005, right=0.105, bottom=0.22, top=0.84)
+    gs = fig.add_gridspec(1, len(panels), left=0.165, right=0.995, bottom=0.22, top=0.84, wspace=0.12)
+    ap_photo = fig.add_subplot(gp[0, 0])
+    ap_photo.imshow(Image.open(PHOTO).crop(PHOTO_CROP))
+    ap_photo.set_title("Cyanoloxia\nrothschildii", fontsize=7, style="italic")
+    ap_photo.axis("off")
+    axs = [fig.add_subplot(gs[0, 0])]
+    axs += [fig.add_subplot(gs[0, i], sharey=axs[0]) for i in range(1, len(panels))]
+    for a in axs[1:]:
+        a.tick_params(labelleft=False)
     for a, (c, t) in zip(axs, panels):
         y, sr = sf.read(ex / f"{c}_1.wav")
         f, tt, Sxx = spectrogram(y, fs=sr, nperseg=1024, noverlap=768)
@@ -123,7 +137,7 @@ def main() -> None:
         a.set_xlabel("s")
         a.grid(False)
     axs[0].set_ylabel("kHz")
-    fig.tight_layout()
+    axs[0].set_yticks([0, 5, 10])
     fig.savefig(OUT / f"spectrograms{sfx}.png", dpi=200)
     print(f"-> {OUT}")
 
