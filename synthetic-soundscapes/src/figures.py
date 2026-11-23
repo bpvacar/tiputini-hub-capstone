@@ -4,6 +4,9 @@
     results/figures/degradation.pdf   macro AP vs SNR, plus the other conditions
     results/figures/indicator.pdf     richness and activity error vs SNR
     results/figures/spectrograms.png  one call under several conditions
+
+Labels are in Spanish by default (the report is in Spanish); `--lang en` writes the
+same figures with English labels and an `_en` suffix.
 """
 from __future__ import annotations
 
@@ -16,18 +19,43 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 from common import RESULTS, SR  # noqa: E402
 
+import argparse  # noqa: E402
+
 EV = RESULTS / "eval"
 OUT = RESULTS / "figures"
+TEXT = {
+    "es": dict(birdnet="BirdNET de fábrica", noise="sin\nruido",
+               snr_axis="SNR del canto frente al ruido del bosque (dB)",
+               ap="Precisión promedio (macro)", plus5="Con ruido a +5 dB",
+               rich="Riqueza observada / real", act="Actividad vocal estimada / real",
+               overlap2="2 especies", overlap3="3 especies", lowpass4k="Pasa-bajos 4 kHz",
+               lowpass2k="Pasa-bajos 2 kHz", crop="Recorte 2.5 s", clean="Sin ruido",
+               other_sp="Con otra especie"),
+    "en": dict(birdnet="Factory BirdNET", noise="no\nnoise",
+               snr_axis="SNR of the call against forest noise (dB)",
+               ap="Macro average precision", plus5="With noise at +5 dB",
+               rich="Observed / true richness", act="Estimated / true vocal activity",
+               overlap2="2 species", overlap3="3 species", lowpass4k="Low-pass 4 kHz",
+               lowpass2k="Low-pass 2 kHz", crop="Crop 2.5 s", clean="No noise",
+               other_sp="With another species"),
+}
+T = dict(TEXT["es"])
 STYLE = {"birdnet": ("BirdNET de fábrica", "#b5452c", "s--"),
          "local": ("Local, k = 8", "#1f6f8b", "o-"),
          "local+aug": ("Local + augmentation, k = 8", "#5a9e4b", "^-")}
 SNR = [("clean", None), ("snr+10", 10), ("snr+5", 5), ("snr+0", 0), ("snr-5", -5),
        ("snr-10", -10), ("snr-15", -15)]
-OTHER = [("overlap2", "2 especies"), ("overlap3", "3 especies"), ("lowpass4k", "Pasa-bajos 4 kHz"),
-         ("lowpass2k", "Pasa-bajos 2 kHz"), ("crop", "Recorte 2.5 s")]
+OTHER_KEYS = ["overlap2", "overlap3", "lowpass4k", "lowpass2k", "crop"]
 
 
 def main() -> None:
+    ap_ = argparse.ArgumentParser()
+    ap_.add_argument("--lang", choices=sorted(TEXT), default="es")
+    lang = ap_.parse_args().lang
+    T.update(TEXT[lang])
+    STYLE["birdnet"] = (T["birdnet"],) + STYLE["birdnet"][1:]
+    OTHER = [(k, T[k]) for k in OTHER_KEYS]
+    sfx = "" if lang == "es" else f"_{lang}"
     OUT.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({"font.size": 8, "axes.grid": True, "grid.alpha": 0.3})
     ap = pd.read_csv(EV / "ap_macro.csv")
@@ -41,10 +69,10 @@ def main() -> None:
         if m != "birdnet":
             sd = np.array([ap.loc[(c, m), "std"] for c, _ in SNR])
             a1.fill_between(xs, np.array(y) - sd, np.array(y) + sd, color=col, alpha=0.15, lw=0)
-    a1.set_xticks(xs, ["sin\nruido"] + [f"{s:+d}" for _, s in SNR[1:]])
+    a1.set_xticks(xs, [T["noise"]] + [f"{s:+d}" for _, s in SNR[1:]])
     a1.invert_xaxis()
-    a1.set_xlabel("SNR del canto frente al ruido del bosque (dB)")
-    a1.set_ylabel("Precisión promedio (macro)")
+    a1.set_xlabel(T["snr_axis"])
+    a1.set_ylabel(T["ap"])
     a1.set_ylim(0, 1)
     a1.legend(fontsize=7, loc="lower left")
     w = 0.27
@@ -53,10 +81,10 @@ def main() -> None:
         a2.bar(np.arange(len(OTHER)) + (i - 1) * w, y, w, color=col, label=lab)
     a2.set_xticks(np.arange(len(OTHER)), [l for _, l in OTHER], rotation=30, ha="right")
     a2.set_ylim(0, 1)
-    a2.set_title("Con ruido a +5 dB", fontsize=8)
+    a2.set_title(T["plus5"], fontsize=8)
     fig.tight_layout()
-    fig.savefig(OUT / "degradation.pdf")
-    fig.savefig(OUT / "degradation.png", dpi=200)
+    fig.savefig(OUT / f"degradation{sfx}.pdf")
+    fig.savefig(OUT / f"degradation{sfx}.png", dpi=200)
 
     ind = pd.read_csv(EV / "indicator_summary.csv").set_index(["condition", "model"])
     fig, (b1, b2) = plt.subplots(1, 2, figsize=(7.2, 2.5))
@@ -66,8 +94,8 @@ def main() -> None:
         b1.plot(xs, np.array(rh) / np.array(rt), fmt, color=col, label=lab, ms=4)
         b2.plot(xs, [ind.loc[(c, m), "activity_ratio_median"] for c, _ in SNR], fmt,
                 color=col, ms=4)
-    for b, t in ((b1, "Riqueza observada / real"), (b2, "Actividad vocal estimada / real")):
-        b.set_xticks(xs, ["sin\nruido"] + [f"{s:+d}" for _, s in SNR[1:]])
+    for b, t in ((b1, T["rich"]), (b2, T["act"])):
+        b.set_xticks(xs, [T["noise"]] + [f"{s:+d}" for _, s in SNR[1:]])
         b.invert_xaxis()
         b.axhline(1, color="k", lw=0.8)
         b.set_ylabel(t)
@@ -75,15 +103,15 @@ def main() -> None:
     b1.set_ylim(0, 1.1)
     b1.legend(fontsize=7, loc="lower left")
     fig.tight_layout()
-    fig.savefig(OUT / "indicator.pdf")
-    fig.savefig(OUT / "indicator.png", dpi=200)
+    fig.savefig(OUT / f"indicator{sfx}.pdf")
+    fig.savefig(OUT / f"indicator{sfx}.png", dpi=200)
 
     import soundfile as sf
     from scipy.signal import spectrogram
     ex = RESULTS / "synthetic" / "examples"
-    panels = [("clean", "Sin ruido"), ("snr+0", "0 dB"), ("snr-10", "−10 dB"),
-              ("overlap2", "Con otra especie"), ("lowpass2k", "Pasa-bajos 2 kHz"),
-              ("crop", "Recorte 2.5 s")]
+    panels = [("clean", T["clean"]), ("snr+0", "0 dB"), ("snr-10", "−10 dB"),
+              ("overlap2", T["other_sp"]), ("lowpass2k", T["lowpass2k"]),
+              ("crop", T["crop"])]
     fig, axs = plt.subplots(1, len(panels), figsize=(7.2, 1.7), sharey=True)
     for a, (c, t) in zip(axs, panels):
         y, sr = sf.read(ex / f"{c}_1.wav")
@@ -96,7 +124,7 @@ def main() -> None:
         a.grid(False)
     axs[0].set_ylabel("kHz")
     fig.tight_layout()
-    fig.savefig(OUT / "spectrograms.png", dpi=200)
+    fig.savefig(OUT / f"spectrograms{sfx}.png", dpi=200)
     print(f"-> {OUT}")
 
 
