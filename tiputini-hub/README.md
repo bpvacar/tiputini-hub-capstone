@@ -137,6 +137,22 @@ Salidas en `out/birdnet/`: `clips.csv` (estado y header de cada clip),
 - **Sin filtro geografico en BirdNET.** No hay coordenadas de grabadora, y el
   meta-model puede suprimir especies amazonicas validas.
 
+## Tabla IV: detecciones de la muestra por franja
+
+```bash
+make table      # -> out/birdnet/table_by_band.csv (umbral 0.5; --threshold para otro)
+```
+
+Lee `out/birdnet/clips.csv` y `out/birdnet/detections.csv`, que estan versionados (salen
+de `pipeline/run_birdnet_tbs.py` sobre los 576 clips; los embeddings no se versionan). Las
+franjas son las de `sampling_frame.py`, en hora local (UTC-5).
+
+## Rutas
+
+Nada apunta a una carpeta personal. Por defecto, el inventario de 242 MB (no versionado) se
+busca junto a la raiz del repositorio, y las hojas de coordenadas de sitios estan en
+`data/sites/`. Para cambiarlas: `TBS_INVENTORY_CSV`, `HUB_SITES_DIR` y `PILOT_SRC`.
+
 ## Demo del HUB
 
 ```bash

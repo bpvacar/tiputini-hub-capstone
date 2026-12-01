@@ -48,7 +48,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "out"
-PILOT_SRC = Path.home() / "USFQ/tesis/birdnet-amazon-pilot/src"
+# the pilot is a sibling project in the same repository
+PILOT_SRC = Path(os.environ.get("PILOT_SRC", ROOT.parent / "birdnet-amazon-pilot" / "src"))
 sys.path.insert(0, str(ROOT / "src"))
 
 import lifeplan_dat  # noqa: E402

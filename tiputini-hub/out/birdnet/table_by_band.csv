@@ -1,0 +1,6 @@
+time_of_day,clips,detections,species
+Dawn,72,44,25
+Day,192,19,11
+Dusk,72,62,15
+Night,240,882,9
+Total,576,1007,49

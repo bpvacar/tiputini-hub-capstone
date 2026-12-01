@@ -1,7 +1,7 @@
 PY := python3
 export PYTHONPATH := src
 
-.PHONY: help all normalize readiness frame demo clean
+.PHONY: help all normalize readiness frame demo table clean
 
 help:
 	@grep -E '^[a-z-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "};{printf "  \033[36m%-12s\033[0m %s\n",$$1,$$2}'
@@ -22,3 +22,6 @@ clean: ## borra las salidas derivadas (no toca el CSV de entrada)
 
 demo: ## out/demo/index.html — mapa, especies por sitio e indicador (python3 -m http.server -d out/demo)
 	../birdnet-amazon-pilot/.venv/bin/python pipeline/hub_demo.py
+
+table: ## out/birdnet/table_by_band.csv — Table IV (detections by time of day, 576 clips)
+	../birdnet-amazon-pilot/.venv/bin/python pipeline/table_by_band.py

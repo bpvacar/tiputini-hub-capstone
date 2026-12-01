@@ -1,0 +1,34 @@
+eventID	isAbsenceReported	protocolNames	samplingEffortValue	samplingEffortUnit	isSamplingEffortReported
+EPF-001_2024	false	passive acoustic monitoring	3.33	recording hours	true
+EPF-002_2024	false	passive acoustic monitoring	3.33	recording hours	true
+EPF-003_2024	false	passive acoustic monitoring	3.33	recording hours	true
+EPF-004_2024	false	passive acoustic monitoring	3.33	recording hours	true
+EPF-005_2024	false	passive acoustic monitoring	3.33	recording hours	true
+EPF-006_2024	false	passive acoustic monitoring	3.33	recording hours	true
+EPF-007_2024	false	passive acoustic monitoring	5.0	recording hours	true
+EPF-008_2024	false	passive acoustic monitoring	3.33	recording hours	true
+EPF-009_2024	false	passive acoustic monitoring	3.33	recording hours	true
+LOMA-001_2024	false	passive acoustic monitoring	3.33	recording hours	true
+LOMA-002_2024	false	passive acoustic monitoring	3.33	recording hours	true
+LOMA-003_2024	false	passive acoustic monitoring	3.33	recording hours	true
+LOMA-004_2024	false	passive acoustic monitoring	3.33	recording hours	true
+LOMA-005_2024	false	passive acoustic monitoring	3.33	recording hours	true
+LOMA-006_2024	false	passive acoustic monitoring	3.33	recording hours	true
+LOMA-007_2024	false	passive acoustic monitoring	3.33	recording hours	true
+LOMA-008_2024	false	passive acoustic monitoring	3.33	recording hours	true
+LOMA-009_2024	false	passive acoustic monitoring	3.33	recording hours	true
+HAR-001_2024	false	passive acoustic monitoring	3.33	recording hours	true
+HAR-002_2024	false	passive acoustic monitoring	3.33	recording hours	true
+HAR-003_2024	false	passive acoustic monitoring	3.33	recording hours	true
+HAR-004_2024	false	passive acoustic monitoring	3.33	recording hours	true
+HAR-005_2024	false	passive acoustic monitoring	3.33	recording hours	true
+HAR-006_2024	false	passive acoustic monitoring	3.33	recording hours	true
+HAR-007_2024	false	passive acoustic monitoring	3.33	recording hours	true
+HAR-008_2024	false	passive acoustic monitoring	3.33	recording hours	true
+HAR-009_2024	false	passive acoustic monitoring	3.33	recording hours	true
+101E1ARU1_2023	false	passive acoustic monitoring			false
+101E2ARU2_2023	false	passive acoustic monitoring			false
+101E3ARU3_2023	false	passive acoustic monitoring			false
+101E4ARU4_2023	false	passive acoustic monitoring			false
+101E5ARU5_2023	false	passive acoustic monitoring			false
+101E6ARU6_2023	false	passive acoustic monitoring			false

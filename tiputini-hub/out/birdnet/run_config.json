@@ -1,0 +1,10 @@
+{
+  "model": "BirdNET-Analyzer V2.4",
+  "min_conf": 0.03,
+  "root": "/Users/benjaminvaca/tbs-muestra",
+  "frame": "out/e1_sample.csv",
+  "n_clips_this_run": 3,
+  "embeddings": true,
+  "lifeplan_decoder": "src/lifeplan_dat.py (header 432 B, XOR 0x55)",
+  "note": "sin filtro geografico: las grabadoras no tienen coordenadas todavia"
+}

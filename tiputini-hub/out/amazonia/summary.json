@@ -1,0 +1,45 @@
+{
+  "generated": "2026-11-23T16:34:27",
+  "camera_traps": {
+    "photos_in_scope": 284825,
+    "duplicates_left_out": 280,
+    "standard": 105703,
+    "pending": 178842,
+    "deployments": 164,
+    "stations": 25,
+    "observations": 10114,
+    "observations_by_method": {
+      "human": 9624,
+      "machine": 490
+    },
+    "pending_by_reason": {
+      "camera without coordinates (LIFEPLAN)": 90735,
+      "camera clock error (date is an interval)": 1638,
+      "station not identifiable from the path": 70159,
+      "station without coordinates": 15179,
+      "timestamp not precise to the minute": 1131
+    },
+    "standard_by_group": {
+      "TBS camera-trap monitoring": 11869,
+      "Jaguar project (Blake & Mosquera)": 60859,
+      "TBS camera-trap backups": 984,
+      "Soundscape Baselines Project (SBP)": 31287,
+      "Soundscape Baselines Project (NatureCube)": 704
+    }
+  },
+  "acoustics": {
+    "files_in_scope": 76084,
+    "standard": 3470,
+    "deployments": 33,
+    "occurrences": 2815,
+    "occurrences_verified": 1322,
+    "pending": 72614,
+    "pending_by_reason": {
+      "not a passive acoustic monitoring deployment": 52,
+      "recorder without coordinates (LIFEPLAN)": 71978,
+      "recorder without coordinates": 535,
+      "no timestamp": 49
+    }
+  },
+  "links": 360629
+}

@@ -1,0 +1,79 @@
+ubicacion,codigo,lat,lon,estado,origen
+Harpía,H700,-0.63242,-76.1451,Activo,John Blake
+Harpía,H1650,-0.62563,-76.1457,Activo,John Blake
+Harpía,H3000,-0.62616,-76.1561,Inactivo,John Blake
+Maquisapa,M1400,-0.6194,-76.1631,Inactivo,John Blake
+Maquisapa,M2200,-0.62245,-76.1682,Inactivo,John Blake
+Maquisapa,M3350,-0.62782,-76.1697,Activo,John Blake
+Maquisapa,M4200,-0.63274,-76.1652,Activo,John Blake
+Maquisapa,M4400,-0.63426,-76.1646,Inactivo,TBS
+Parahuaco,P150,-0.64107,-76.1436,Inactivo,John Blake
+Parahuaco,P975,-0.64533,-76.1385,Inactivo,John Blake
+Parahuaco,P2450,-0.64986,-76.1421,Inactivo,John Blake
+Puma,Pu860,-0.63234,-76.1559,Inactivo,John Blake
+Parque Yasuní,PY300,-0.64104,-76.1541,Inactivo,
+Parque Yasuní,PY680,-0.64131,-76.1544,Inactivo,
+Parque Yasuní,PY1200,-0.64159,-76.1545,Inactivo,
+Saladero Harpía,SH1800,-0.62456,-76.1483,Inactivo,
+Saladero Chorongo,SCh500,-0.63402,-76.1491,Inactivo,
+Saladero Parahuaco,SP2000,-0.65051,-76.1389,Inactivo,
+Saladero Guacamayo-Puma,SGP,-0.63296,-76.1536,Inactivo,
+Saladero Parcela Puma,SPP,,,Inactivo,
+PPu,E1,-0.62635,-76.1585,Inactivo,Soundscapes Baselines Project
+Maquisapa,E2 / M2200,-0.62262,-76.168,Inactivo,Soundscapes Baselines Project
+Lago,E3,-0.6375,-76.1614,Inactivo,Soundscapes Baselines Project
+Otro Lado 1,E4,-0.64534,-76.1525,Inactivo,Soundscapes Baselines Project
+Otro Lado 2,E5,-0.65444,-76.1512,Inactivo,Soundscapes Baselines Project
+Parahuaco,E6,-0.64777,-76.1419,Inactivo,Soundscapes Baselines Project
+Parcela Harpía,B01,-0.63307,-76.1368,Inactivo,J. Ballantyne
+Parcela Harpía,B02,-0.63053,-76.1434,Inactivo,J. Ballantyne
+Parcela Harpía,B03,-0.62606,-76.1407,Inactivo,J. Ballantyne
+Parcela Harpía,B04,-0.62612,-76.1401,Inactivo,J. Ballantyne
+Parcela Harpía,B05,-0.62785,-76.1424,Inactivo,J. Ballantyne
+Parcela Puma,B06,-0.62846,-76.1572,Inactivo,J. Ballantyne
+Parcela Puma,B07,-0.62517,-76.1578,Inactivo,J. Ballantyne
+Parcela Puma,B08,-0.62538,-76.1605,Inactivo,J. Ballantyne
+Parcela Puma,B09,-0.62625,-76.1592,Inactivo,J. Ballantyne
+Parcela Puma,B10,-0.62647,-76.1618,Inactivo,J. Ballantyne
+Parcela Harpía,B11,-0.63138,-76.1389,Inactivo,J. Ballantyne
+Parcela Harpía,B12,-0.63034,-76.1406,Inactivo,J. Ballantyne
+Parcela Puma,B13,-0.62384,-76.1648,Inactivo,J. Ballantyne
+Parcela Puma,B14,-0.62635,-76.1608,Inactivo,J. Ballantyne
+Parcela Harpía,B15,-0.63027,-76.1369,Inactivo,J. Ballantyne
+Parcela Puma,B16,-0.62543,-76.1588,Inactivo,J. Ballantyne
+Parcela Harpía,B17,-0.63139,-76.1404,Inactivo,J. Ballantyne
+Parcela Harpía,B18,-0.63145,-76.1425,Inactivo,J. Ballantyne
+Parcela Harpía,B19,-0.62766,-76.1414,Inactivo,J. Ballantyne
+Parcela Puma,B20,-0.6247,-76.1645,Inactivo,J. Ballantyne
+Parcela Puma,B21,-0.6256,-76.1612,Inactivo,J. Ballantyne
+Parcela Puma,B22,-0.62734,-76.1578,Inactivo,J. Ballantyne
+Otro lado - Yaguati,B23,-0.64774,-76.153,Inactivo,J. Ballantyne
+Otro lado - Yaguati,B24,-0.64796,-76.1522,Inactivo,J. Ballantyne
+Otro lado - Yaguati,B25,-0.64565,-76.1508,Inactivo,J. Ballantyne
+Otro lado - Yaguati,B26,-0.64597,-76.1524,Inactivo,J. Ballantyne
+Otro lado - Yaguati,B27,-0.64648,-76.1536,Inactivo,J. Ballantyne
+Parcela Harpía,B28,-0.62954,-76.1404,Inactivo,J. Ballantyne
+Parcela Harpía,B29,-0.62582,-76.1392,Inactivo,J. Ballantyne
+Parcela Harpía,B30,-0.63144,-76.1396,Inactivo,J. Ballantyne
+Parcela Harpía,B31,-0.63027,-76.1428,Inactivo,J. Ballantyne
+Parcela Puma,B32,-0.62471,-76.1626,Inactivo,J. Ballantyne
+Parcela Puma,B33,-0.62461,-76.1617,Inactivo,J. Ballantyne
+Otro lado - Yaguati,B34,-0.64561,-76.1543,Inactivo,J. Ballantyne
+Parcela Harpía,B35,-0.62866,-76.141,Inactivo,J. Ballantyne
+Parcela Puma,B36,-0.62714,-76.1601,Inactivo,J. Ballantyne
+Parcela Puma,B37,-0.62466,-76.1636,Inactivo,J. Ballantyne
+Parcela Harpía,B38,-0.62596,-76.1376,Inactivo,J. Ballantyne
+Parcela Puma,B39,-0.62433,-76.1596,Inactivo,J. Ballantyne
+Parcela Puma,B40,-0.62616,-76.1604,Inactivo,J. Ballantyne
+Parcela Puma,B41,-0.62566,-76.1632,Inactivo,J. Ballantyne
+Otro lado - Yaguati,B42,-0.64655,-76.1521,Inactivo,J. Ballantyne
+Parcela Harpía,B43,-0.62884,-76.1426,Inactivo,J. Ballantyne
+Parcela Harpía,B44,-0.62866,-76.1434,Inactivo,J. Ballantyne
+Parcela Harpía,B45,-0.62794,-76.1438,Inactivo,J. Ballantyne
+Parcela Harpía,B46,-0.62794,-76.1431,Inactivo,J. Ballantyne
+Parcela Harpía,B47,-0.62693,-76.1438,Inactivo,J. Ballantyne
+Parcela Harpía,B48,-0.62781,-76.1441,Inactivo,J. Ballantyne
+Parcela Puma,B49,-0.62441,-76.159,Inactivo,J. Ballantyne
+Parcela Puma,B50,-0.62685,-76.1588,Inactivo,J. Ballantyne
+Parcela Puma,B51,-0.62682,-76.1588,Inactivo,J. Ballantyne
+Parcela Puma,B52,-0.62484,-76.1575,Inactivo,J. Ballantyne

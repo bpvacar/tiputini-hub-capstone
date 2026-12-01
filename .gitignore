@@ -19,6 +19,28 @@ __pycache__/
 /tiputini-hub/.respaldos/
 /tiputini-hub/out/*
 !/tiputini-hub/out/READINESS.md
+# BirdNET on the 576-clip E1 sample (Table IV); the embeddings stay out (35 MB)
+!/tiputini-hub/out/birdnet/
+/tiputini-hub/out/birdnet/*
+!/tiputini-hub/out/birdnet/clips.csv
+!/tiputini-hub/out/birdnet/detections.csv
+!/tiputini-hub/out/birdnet/run_config.json
+!/tiputini-hub/out/birdnet/species_conf05.csv
+!/tiputini-hub/out/birdnet/table_by_band.csv
+# HUB demo page (A7)
+!/tiputini-hub/out/demo/
+# Amazon.ia standard view: metadata and reports only; media.csv (29 MB), manifest.tsv
+# (88 MB) and the hard links themselves live on /NAS
+!/tiputini-hub/out/amazonia/
+/tiputini-hub/out/amazonia/*
+!/tiputini-hub/out/amazonia/README.md
+!/tiputini-hub/out/amazonia/summary.json
+!/tiputini-hub/out/amazonia/duplicates.csv
+!/tiputini-hub/out/amazonia/pending.csv.gz
+!/tiputini-hub/out/amazonia/validation_camtrap.json
+!/tiputini-hub/out/amazonia/acoustics/
+!/tiputini-hub/out/amazonia/camera-traps/
+/tiputini-hub/out/amazonia/camera-traps/media.csv
 
 # birdnet-amazon-pilot: iNaturalist/xeno-canto audio and per-clip predictions
 /birdnet-amazon-pilot/data/raw/
@@ -27,8 +49,11 @@ __pycache__/
 # naturecube-benchmark: Sound Forest Lab data (not ours to redistribute) and per-clip outputs
 /naturecube-benchmark/data/*
 !/naturecube-benchmark/data/NATURECUBE_README.md
-/naturecube-benchmark/results/birdnet/
-/naturecube-benchmark/results/*/raw.csv
+# per-clip scores and embeddings stay out; the run configs are versioned
+/naturecube-benchmark/results/birdnet/*
+!/naturecube-benchmark/results/birdnet/run_config.json
+/naturecube-benchmark/results/perch/*
+!/naturecube-benchmark/results/perch/run_config.json
 
 # synthetic-soundscapes: clips, scores and example WAVs are built from Sound Forest Lab audio
 /synthetic-soundscapes/results/synthetic/

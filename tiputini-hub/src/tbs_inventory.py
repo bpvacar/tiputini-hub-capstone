@@ -9,12 +9,17 @@ El CSV lo produjo un tercero (`tbs-dropbox-full-inventory-enriched-2026-09-02.cs
 """
 from __future__ import annotations
 
+import os
 import re
 from pathlib import Path
 
 import pandas as pd
 
-DEFAULT_CSV = Path.home() / "USFQ/tesis/tbs-dropbox-full-inventory-enriched-2026-09-02.csv"
+# The 242 MB inventory is not versioned; by default it sits next to the repository
+# root. Set TBS_INVENTORY_CSV to read it from somewhere else.
+DEFAULT_CSV = Path(os.environ.get(
+    "TBS_INVENTORY_CSV",
+    Path(__file__).resolve().parents[2] / "tbs-dropbox-full-inventory-enriched-2026-09-02.csv"))
 
 # ---------------------------------------------------------------- audio specs
 # Deducido de la aritmetica exacta de los tamanos: PCM 16-bit mono @ 48 kHz.

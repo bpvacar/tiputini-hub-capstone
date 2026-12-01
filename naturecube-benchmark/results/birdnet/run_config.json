@@ -1,0 +1,16 @@
+{
+  "model": "BirdNET 2.4",
+  "model_file": "BirdNET_GLOBAL_6K_V2.4_Model_FP32.tflite",
+  "n_labels": 6522,
+  "n_clips": 2920,
+  "window_s": 3.0,
+  "window_starts_s": [
+    0.0,
+    1.0,
+    2.0
+  ],
+  "clip_score": "max over windows of sigmoid(logit), sensitivity 1.0",
+  "clip_embedding": "mean over windows (per-window vectors also saved)",
+  "location_filter": null,
+  "seconds": 124.4
+}

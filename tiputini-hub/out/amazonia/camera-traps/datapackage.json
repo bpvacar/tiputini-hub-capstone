@@ -1,0 +1,325 @@
+{
+  "profile": "https://raw.githubusercontent.com/tdwg/camtrap-dp/1.0.2/camtrap-dp-profile.json",
+  "name": "tbs-camera-traps",
+  "id": "tbs-camera-traps-amazonia",
+  "created": "2026-11-23T16:34:29-05:00",
+  "title": "Tiputini Biodiversity Station camera traps (Amazon.ia standard view of the TBS workspace)",
+  "contributors": [
+    {
+      "title": "Tiputini Biodiversity Station, Universidad San Francisco de Quito",
+      "role": "publisher",
+      "organization": "Universidad San Francisco de Quito"
+    }
+  ],
+  "description": "Camera-trap photos from the TBS workspace (/NAS), as hard links. Built by tiputini-hub/pipeline/amazonia_standard.py. Not for publication: licence, rights holder and contributors are still to be confirmed with TBS.",
+  "version": "0.1",
+  "project": {
+    "id": "tbs-camera-traps",
+    "title": "TBS camera traps (all projects)",
+    "samplingDesign": "targeted",
+    "captureMethod": [
+      "activityDetection"
+    ],
+    "individualAnimals": false,
+    "observationLevel": [
+      "media"
+    ]
+  },
+  "coordinatePrecision": 0.0001,
+  "spatial": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -76.1697,
+          -0.65444
+        ],
+        [
+          -76.1385,
+          -0.65444
+        ],
+        [
+          -76.1385,
+          -0.6194
+        ],
+        [
+          -76.1697,
+          -0.6194
+        ],
+        [
+          -76.1697,
+          -0.65444
+        ]
+      ]
+    ]
+  },
+  "temporal": {
+    "start": "2004-12-25",
+    "end": "2026-08-20"
+  },
+  "taxonomic": [
+    {
+      "scientificName": "Alouatta seniculus"
+    },
+    {
+      "scientificName": "Anatidae"
+    },
+    {
+      "scientificName": "Artibeus phaeotis"
+    },
+    {
+      "scientificName": "Ateles belzebuth"
+    },
+    {
+      "scientificName": "Atelocynus microtis"
+    },
+    {
+      "scientificName": "Aves"
+    },
+    {
+      "scientificName": "Bovidae"
+    },
+    {
+      "scientificName": "Capricornis"
+    },
+    {
+      "scientificName": "Cebidae"
+    },
+    {
+      "scientificName": "Cebus albifrons"
+    },
+    {
+      "scientificName": "Cercopithecidae"
+    },
+    {
+      "scientificName": "Cervidae"
+    },
+    {
+      "scientificName": "Chiroptera"
+    },
+    {
+      "scientificName": "Choloepus hoffmanni"
+    },
+    {
+      "scientificName": "Columbina"
+    },
+    {
+      "scientificName": "Cracidae"
+    },
+    {
+      "scientificName": "Crypturellus cinereus"
+    },
+    {
+      "scientificName": "Cuniculus paca"
+    },
+    {
+      "scientificName": "Dasyprocta fuliginosa"
+    },
+    {
+      "scientificName": "Dasyprocta punctata"
+    },
+    {
+      "scientificName": "Dasyproctidae"
+    },
+    {
+      "scientificName": "Dasypus kappleri"
+    },
+    {
+      "scientificName": "Dasypus novemcinctus"
+    },
+    {
+      "scientificName": "Dasyuridae"
+    },
+    {
+      "scientificName": "Desmodus rotundus"
+    },
+    {
+      "scientificName": "Didelphis marsupialis"
+    },
+    {
+      "scientificName": "Diprotodontia"
+    },
+    {
+      "scientificName": "Eira barbara"
+    },
+    {
+      "scientificName": "Eurypyga helias"
+    },
+    {
+      "scientificName": "Felis catus"
+    },
+    {
+      "scientificName": "Geotrygon montana"
+    },
+    {
+      "scientificName": "Herpailurus yagouaroundi"
+    },
+    {
+      "scientificName": "Leopardus pardalis"
+    },
+    {
+      "scientificName": "Leopardus wiedii"
+    },
+    {
+      "scientificName": "Leucopternis albicollis"
+    },
+    {
+      "scientificName": "Mammalia"
+    },
+    {
+      "scientificName": "Mazama americana"
+    },
+    {
+      "scientificName": "Mazama gouazoubira"
+    },
+    {
+      "scientificName": "Mazama nemorivaga"
+    },
+    {
+      "scientificName": "Megapodiidae"
+    },
+    {
+      "scientificName": "Mitu salvini"
+    },
+    {
+      "scientificName": "Muntiacus"
+    },
+    {
+      "scientificName": "Muscicapidae"
+    },
+    {
+      "scientificName": "Myoprocta acouchy"
+    },
+    {
+      "scientificName": "Myoprocta pratti"
+    },
+    {
+      "scientificName": "Myrmecophaga tridactyla"
+    },
+    {
+      "scientificName": "Nasua nasua"
+    },
+    {
+      "scientificName": "Odocoileus virginianus"
+    },
+    {
+      "scientificName": "Ortalis guttata"
+    },
+    {
+      "scientificName": "Paleosuchus palpebrosus"
+    },
+    {
+      "scientificName": "Panthera onca"
+    },
+    {
+      "scientificName": "Pecari tajacu"
+    },
+    {
+      "scientificName": "Penelope jacquacu"
+    },
+    {
+      "scientificName": "Phasianidae"
+    },
+    {
+      "scientificName": "Pipile cumanensis"
+    },
+    {
+      "scientificName": "Pittidae"
+    },
+    {
+      "scientificName": "Priodontes maximus"
+    },
+    {
+      "scientificName": "Procyon cancrivorus"
+    },
+    {
+      "scientificName": "Proechimys quadruplicatus"
+    },
+    {
+      "scientificName": "Psophia crepitans"
+    },
+    {
+      "scientificName": "Psophiidae"
+    },
+    {
+      "scientificName": "Puma concolor"
+    },
+    {
+      "scientificName": "Rattus"
+    },
+    {
+      "scientificName": "Rodentia"
+    },
+    {
+      "scientificName": "Saimiri sciureus"
+    },
+    {
+      "scientificName": "Sciuridae"
+    },
+    {
+      "scientificName": "Sciurus igniventris"
+    },
+    {
+      "scientificName": "Sturnira erythromos"
+    },
+    {
+      "scientificName": "Suidae"
+    },
+    {
+      "scientificName": "Sylvilagus brasiliensis"
+    },
+    {
+      "scientificName": "Tamandua tetradactyla"
+    },
+    {
+      "scientificName": "Tapirus terrestris"
+    },
+    {
+      "scientificName": "Tayassu pecari"
+    },
+    {
+      "scientificName": "Tigrisoma lineatum"
+    },
+    {
+      "scientificName": "Tinamus major"
+    },
+    {
+      "scientificName": "Tinamus tao"
+    },
+    {
+      "scientificName": "Turdidae"
+    },
+    {
+      "scientificName": "Vampyrum spectrum"
+    }
+  ],
+  "resources": [
+    {
+      "name": "deployments",
+      "path": "deployments.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": "https://raw.githubusercontent.com/tdwg/camtrap-dp/1.0.2/deployments-table-schema.json"
+    },
+    {
+      "name": "media",
+      "path": "media.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": "https://raw.githubusercontent.com/tdwg/camtrap-dp/1.0.2/media-table-schema.json"
+    },
+    {
+      "name": "observations",
+      "path": "observations.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": "https://raw.githubusercontent.com/tdwg/camtrap-dp/1.0.2/observations-table-schema.json"
+    }
+  ]
+}

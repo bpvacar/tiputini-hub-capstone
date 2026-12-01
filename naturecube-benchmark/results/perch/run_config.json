@@ -1,0 +1,9 @@
+{
+  "model": "Perch 2.0, google/bird-vocalization-classifier/tensorFlow2/perch_v2_cpu/1",
+  "tensorflow": "2.20.0",
+  "sample_rate": 32000,
+  "window_s": 5,
+  "n_clips": 2920,
+  "top1_equals_naturecube_label": 0.8547945205479452,
+  "seconds": 218.8
+}

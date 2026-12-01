@@ -36,7 +36,8 @@ from pathlib import Path
 
 HUB = Path(__file__).resolve().parents[1]
 OUT = HUB / "out" / "amazonia"
-ASSETS = Path.home() / "Documents/Obsidian Vault/fuentes/assets"
+# site coordinate sheets (camera traps and Mecheros ARUs), versioned in data/sites
+SITES = Path(os.environ.get("HUB_SITES_DIR", HUB / "data" / "sites"))
 DATA = "/NAS/INVESTIGACIÓN TBS/DATA/"
 NC = DATA + "Soundscape Baselines - Sound Forest Lab/NatureCube_2023/"
 TZ = "-05:00"
@@ -84,7 +85,7 @@ def write_csv(path: Path, rows: list[dict], fields: list[str], sep=","):
 
 def load_sites(db) -> dict[str, tuple[float, float, str]]:
     sites = {}
-    for r in csv.DictReader(open(ASSETS / "TBS - sitios de camaras trampa.csv", encoding="utf-8")):
+    for r in csv.DictReader(open(SITES / "tbs_camera_trap_sites.csv", encoding="utf-8")):
         code = r["codigo"].split("/")[0].strip()
         if r["lat"] and r["lon"]:
             sites[code] = (float(r["lat"]), float(r["lon"]), "TBS site sheet (Inventario, Sitios de estudio y Metadatos.xlsx)")
@@ -93,7 +94,7 @@ def load_sites(db) -> dict[str, tuple[float, float, str]]:
         code = ALIASES.get(code, code)
         if not code.startswith("WPT_") and code not in sites:
             sites[code] = (lat, lon, f"tiputini-hub sites: {src}")
-    for r in csv.DictReader(open(ASSETS / "TBS - puntos ARU Mecheros.csv", encoding="utf-8")):
+    for r in csv.DictReader(open(SITES / "tbs_aru_points_mecheros.csv", encoding="utf-8")):
         if r["aru_id"] != "SAN_JAC-00":  # nine points share one id: ambiguous
             sites[r["aru_id"]] = (float(r["lat"]), float(r["lon"]), "ARU_ID_Database.xlsx (Mecheros)")
     return sites
