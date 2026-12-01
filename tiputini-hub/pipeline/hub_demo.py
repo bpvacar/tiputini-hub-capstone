@@ -29,6 +29,7 @@ Usage:
 from __future__ import annotations
 
 import json
+import math
 import sqlite3
 import sys
 from pathlib import Path
@@ -111,11 +112,13 @@ def lifeplan_sample() -> dict:
     names = sorted(best["scientific_name"].unique())
     idx = {n: i for i, n in enumerate(names)}
     common = dict(zip(best["scientific_name"], best["common_name"]))
+    # confidences are truncated, not rounded, to 3 decimals: rounding would lift 0.4998
+    # to 0.5 and the page would count it at the 0.5 threshold (Table IV does not)
     minutes = []
     for c in clips.sort_values(["site_id", "event_time"]).itertuples():
         b = best[best["record_id"] == c.record_id]
         minutes.append({"site": c.site_id, "t": str(c.event_time_local)[11:16], "diel": c.diel,
-                        "d": [[idx[r.scientific_name], round(float(r.confidence), 3)]
+                        "d": [[idx[r.scientific_name], math.floor(float(r.confidence) * 1000) / 1000]
                               for r in b.itertuples()]})
     return {"species": names, "common": [common[n] for n in names], "minutes": minutes,
             "date": "2022-10-05"}

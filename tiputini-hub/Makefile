@@ -1,7 +1,7 @@
 PY := python3
 export PYTHONPATH := src
 
-.PHONY: help all normalize readiness frame demo table clean
+.PHONY: help all normalize readiness frame demo table screenshot clean
 
 help:
 	@grep -E '^[a-z-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "};{printf "  \033[36m%-12s\033[0m %s\n",$$1,$$2}'
@@ -25,3 +25,6 @@ demo: ## out/demo/index.html — mapa, especies por sitio e indicador (python3 -
 
 table: ## out/birdnet/table_by_band.csv — Table IV (detections by time of day, 576 clips)
 	../birdnet-amazon-pilot/.venv/bin/python pipeline/table_by_band.py
+
+screenshot: ## out/demo/hub_demo.png — Fig. 7 of the report (Playwright + headless Chromium; after make demo)
+	../birdnet-amazon-pilot/.venv/bin/python pipeline/demo_screenshot.py
