@@ -87,7 +87,11 @@ Macro AP over 21 focal species, k = 8, mean over 10 seeds:
 
 - BirdNET stays ahead; the gap closes in heavy noise and low-pass with
   augmentation. Under the P* = 0.9 rule no condition shows the local model
-  ahead with a 95 % CI that excludes zero.
+  ahead with a 95 % CI that excludes zero. The CI bootstraps the source
+  recordings (the 30-min NatureCube WAV of each positive clip, 291 WAVs), not
+  single clips; `rule_macro.csv` keeps the clip-level interval of the E3 run as
+  `diff_lo_clip` / `diff_hi_clip` for comparison (2 kHz low-pass with
+  augmentation: 0.0003 to 0.079 by clip, -0.006 to 0.081 by WAV).
 - Augmentation is worth most at small k: at k = 1 it lifts the local model from
   0.755 to 0.828 without added noise.
 - Indicator: estimated activity / true activity equals recall / precision for

@@ -294,9 +294,26 @@ def main() -> None:
     rule.to_csv(OUT / "rule_raw.csv", index=False)
     pd.DataFrame(thr_rows).to_csv(OUT / "thresholds.csv", index=False)
 
-    # bootstrap of the macro recall difference (local+aug - birdnet and local - birdnet),
-    # resampling test clips within each species' test set, seed 0
-    rng = np.random.default_rng(0)
+    # bootstrap of the macro recall difference (local+aug - birdnet and local - birdnet).
+    # Unit = the source recording: the 30-min NatureCube WAV that a positive clip was cut
+    # from. Several clips can come from one WAV, and in the overlap conditions one source
+    # clip is a positive in more than one synthetic clip, so resampling clips would treat
+    # dependent rows as independent. Each draw resamples the WAVs of the condition with
+    # replacement and weights every positive by the number of times its WAV was drawn;
+    # a species with no drawn WAV is left out of that draw's macro mean.
+    # The clip-level interval of the E3 report is kept as diff_lo_clip/diff_hi_clip.
+    wav_arr = clips["wav_name"].to_numpy()
+    src_lists = ([[int(s) for s in v.split("|")] for v in test["sources"].astype(str)]
+                 + [[] for _ in range(len(noise))])
+
+    def pos_wav(row: int, sp: str) -> str:
+        for s in src_lists[row]:
+            if species_arr[s] == sp:
+                return wav_arr[s]
+        raise ValueError(f"pool row {row} is labelled {sp} but has no source of it")
+
+    rng_clip = np.random.default_rng(0)     # same stream as the E3 run
+    rng = np.random.default_rng(1)
     boot_rows = []
     hit = {m: np.mean([P[(m, s)] for s in range(args.rule_seeds)], axis=0) for m in models}
     for c in conditions:
@@ -304,13 +321,25 @@ def main() -> None:
         for sp in focal_eval:
             j = focal.index(sp)
             sel = np.flatnonzero(np.isin(pool_fold, elig[sp]) & ((pool_cond == c) | is_bg))
-            pos_sets.append((j, sel[Y_pool[sel, j]]))
+            pos = sel[Y_pool[sel, j]]
+            pos_sets.append((j, pos, np.array([pos_wav(r, sp) for r in pos])))
+        wavs = np.unique(np.concatenate([w for _, _, w in pos_sets]))
+        w_idx = [np.searchsorted(wavs, w) for _, _, w in pos_sets]
         for m in ("local", "local+aug"):
-            d_sp = [hit[m][pos, j] - hit["birdnet"][pos, j] for j, pos in pos_sets]
-            diffs = [np.mean([rng.choice(d, size=len(d)).mean() for d in d_sp])
-                     for _ in range(args.boot)]
+            d_sp = [hit[m][pos, j] - hit["birdnet"][pos, j] for j, pos, _ in pos_sets]
+            clip_diffs = [np.mean([rng_clip.choice(d, size=len(d)).mean() for d in d_sp])
+                          for _ in range(args.boot)]
+            diffs = np.empty(args.boot)
+            for b in range(args.boot):
+                cnt = np.bincount(rng.integers(0, len(wavs), len(wavs)), minlength=len(wavs))
+                per_sp = [(cnt[wi] * d).sum() / cnt[wi].sum()
+                          for d, wi in zip(d_sp, w_idx) if cnt[wi].sum()]
+                diffs[b] = np.mean(per_sp)
             lo, hi = np.percentile(diffs, [2.5, 97.5])
-            boot_rows.append({"condition": c, "model": m, "diff_lo": lo, "diff_hi": hi})
+            lo_c, hi_c = np.percentile(clip_diffs, [2.5, 97.5])
+            boot_rows.append({"condition": c, "model": m, "diff": float(np.mean([d.mean() for d in d_sp])),
+                              "diff_lo": lo, "diff_hi": hi, "n_wavs": len(wavs),
+                              "diff_lo_clip": lo_c, "diff_hi_clip": hi_c})
     boot = pd.DataFrame(boot_rows)
     print(f"part 2 done ({time.time() - t0:.0f} s)", flush=True)
 
