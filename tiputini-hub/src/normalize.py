@@ -1,6 +1,7 @@
 """Inventario crudo -> tablas canonicas del hub.
 
-Produce cuatro tablas que respetan el contrato de ingesta (`schema/ingest_contract.md`):
+Produce cinco tablas que respetan el contrato de ingesta (`schema/ingest_contract.md`),
+con las claves y los valores permitidos de `schema/hub.sql`:
 
     sites          gazetteer: un lugar, sus coordenadas y de donde salieron
     deployments    una grabadora/camara en un sitio durante un intervalo
@@ -24,6 +25,8 @@ import pandas as pd
 
 import capture_time as ct
 import tbs_inventory as inv
+
+SCHEMA = Path(__file__).resolve().parents[1] / "schema" / "hub.sql"
 
 # --------------------------------------------------------------------- modalidad
 MODALITY = {
@@ -293,6 +296,70 @@ def build_record_camtrap(f: pd.DataFrame) -> pd.DataFrame:
     }).reset_index(drop=True)
 
 
+# ------------------------------------------------------------- claves de sitio
+def fix_site_keys(tables: dict[str, pd.DataFrame]) -> None:
+    """Que todo `site_id` de `records` y `deployments` exista en `sites`.
+
+    Tres casos, los tres vistos al imponer las claves foraneas (30 nov 2026):
+    - una camara que `build_sites` ya agrupo en un sitio por compartir coordenadas
+      (la nota "camaras: H1600, H1650, ...") apunta a ese sitio, no a uno propio;
+    - un waypoint que llega de dos fuentes con coordenadas que difieren en el sexto
+      decimal es un solo sitio;
+    - una estacion de camara sin coordenadas en el inventario sigue siendo un sitio,
+      con `coord_status = MISSING`, como las grabadoras LIFEPLAN.
+    """
+    sites = tables["sites"]
+    alias = {}
+    for s in sites.itertuples():
+        if isinstance(s.note, str) and s.note.startswith("camaras:"):
+            for cam in s.note.removeprefix("camaras:").split(","):
+                code = f"TBS-{cam.strip().split('-')[0]}"
+                if code != s.site_id:
+                    alias[code] = s.site_id
+    for name in ("records", "deployments"):
+        tables[name]["site_id"] = tables[name]["site_id"].map(lambda x: alias.get(x, x))
+
+    dup = sites["site_id"].duplicated(keep=False)
+    if dup.any():
+        merged = (sites[dup].groupby("site_id", as_index=False)
+                  .agg({"site_label": "first", "lat": "first", "lon": "first",
+                        "coord_source": lambda s: "; ".join(s.dropna().unique()),
+                        "coord_status": "first", "modalities": "first",
+                        "n_records": "sum", "note": "first"}))
+        sites = pd.concat([sites[~dup], merged])
+
+    rec = tables["records"]
+    used = pd.concat([rec["site_id"], tables["deployments"]["site_id"]]).dropna().unique()
+    missing = sorted(set(used) - set(sites["site_id"]))
+    rows = []
+    for sid in missing:
+        r = rec[rec["site_id"] == sid]
+        rows.append({"site_id": sid, "site_label": sid.removeprefix("TBS-"), "lat": None,
+                     "lon": None, "coord_source": None, "coord_status": "MISSING",
+                     "modalities": ",".join(sorted(r["modality"].unique())),
+                     "n_records": len(r),
+                     "note": "estacion de camara sin coordenadas en el inventario"})
+    tables["sites"] = (pd.concat([sites, pd.DataFrame(rows)])
+                       .sort_values("site_id").reset_index(drop=True))
+    print(f"  claves de sitio: {len(alias)} camaras al sitio de su grupo, "
+          f"{int(dup.sum())} filas duplicadas fusionadas, {len(missing)} sitios sin coordenadas")
+
+
+def write_db(tables: dict[str, pd.DataFrame], db: Path) -> None:
+    """Crea `hub.sqlite` desde `schema/hub.sql` y falla si alguna clave no resuelve."""
+    if db.exists():
+        db.unlink()
+    con = sqlite3.connect(db)
+    con.executescript(SCHEMA.read_text())
+    for name, t in tables.items():
+        t.astype({c: str for c in t.columns if str(t[c].dtype).startswith("datetime")}) \
+         .to_sql(name, con, index=False, if_exists="append")
+    bad = con.execute("PRAGMA foreign_key_check").fetchall()
+    con.commit(); con.close()
+    if bad:
+        raise SystemExit(f"{len(bad)} claves foraneas sin resolver, p. ej. {bad[:5]}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", default=str(inv.DEFAULT_CSV))
@@ -319,24 +386,12 @@ def main() -> None:
     }
     tables["record_audio"] = build_record_audio(f, tables["records"])
     tables["record_camtrap"] = build_record_camtrap(f)
+    fix_site_keys(tables)
 
-    db = out / "hub.sqlite"
-    if db.exists():
-        db.unlink()
-    con = sqlite3.connect(db)
     for name, t in tables.items():
         t.to_parquet(out / f"{name}.parquet", index=False)
-        t.astype({c: str for c in t.columns if str(t[c].dtype).startswith("datetime")}) \
-         .to_sql(name, con, index=False)
         print(f"  {name:16s} {len(t):>8,} filas")
-    con.executescript("""
-        CREATE INDEX idx_rec_site ON records(site_id);
-        CREATE INDEX idx_rec_dep  ON records(deployment_id);
-        CREATE INDEX idx_rec_mod  ON records(modality);
-        CREATE INDEX idx_rec_time ON records(event_time);
-        CREATE INDEX idx_rec_hash ON records(content_hash);
-    """)
-    con.commit(); con.close()
+    write_db(tables, out / "hub.sqlite")
 
     sites = tables["sites"]
     geo = sites[sites["lat"].notna()]

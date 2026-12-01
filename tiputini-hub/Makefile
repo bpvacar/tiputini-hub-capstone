@@ -1,15 +1,18 @@
-PY := python3
+PY ?= ../birdnet-amazon-pilot/.venv/bin/python
 export PYTHONPATH := src
 
-.PHONY: help all normalize readiness frame demo table screenshot clean
+.PHONY: help all normalize observations readiness frame demo table screenshot clean
 
 help:
 	@grep -E '^[a-z-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "};{printf "  \033[36m%-12s\033[0m %s\n",$$1,$$2}'
 
-all: normalize readiness frame ## pipeline completo de ingesta
+all: normalize observations readiness frame ## pipeline completo de ingesta
 
-normalize: ## CSV del Dropbox -> out/hub.sqlite + parquet + geojson
+normalize: ## CSV del Dropbox -> out/hub.sqlite (schema/hub.sql) + parquet + geojson
 	$(PY) src/normalize.py
+
+observations: ## detections + annotations: BirdNET (E1 sample) and NatureCube (Perch 2.0 + review)
+	$(PY) pipeline/load_observations.py
 
 readiness: ## out/READINESS.md — que sirve y que falta
 	$(PY) src/readiness.py

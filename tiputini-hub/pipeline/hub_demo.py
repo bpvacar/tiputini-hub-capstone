@@ -48,7 +48,9 @@ SNR_LABELS = {"clean": "no added noise", "snr+10": "+10 dB", "snr+5": "+5 dB", "
 
 
 def camera_sites(con) -> tuple[list[dict], list[dict]]:
-    sites = pd.read_sql("select * from sites", con).drop_duplicates("site_id")
+    # NatureCube recorders are in `sites` since load_observations.py; naturecube_sites()
+    # adds them from the export with their verified species, so they are skipped here
+    sites = pd.read_sql("select * from sites where site_id not like 'NATURECUBE-%'", con)
     taxa = pd.read_sql("""
         select r.site_id, r.taxon, count(*) as n
         from records r
