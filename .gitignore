@@ -7,6 +7,7 @@
 !/birdnet-amazon-pilot/
 !/naturecube-benchmark/
 !/synthetic-soundscapes/
+!/guia-waorani/
 
 .venv/
 __pycache__/
@@ -58,3 +59,9 @@ __pycache__/
 # synthetic-soundscapes: clips, scores and example WAVs are built from Sound Forest Lab audio
 /synthetic-soundscapes/results/synthetic/
 /synthetic-soundscapes/*.log
+
+# guia-waorani: the guide's audio has undocumented provenance and licence (see its README):
+# no audio, no embeddings or spectrograms derived from it; code, metadata and metrics only
+/guia-waorani/audio/
+/guia-waorani/results/embeddings*.npz
+/guia-waorani/results/spectrograms/

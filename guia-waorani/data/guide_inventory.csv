@@ -1,0 +1,607 @@
+number,common_name,scientific_name_in_filenames,n_files,formats,modified_dates
+1,"Great Tinamou",Tinamus major,3,mp3,2014-03-16
+2,"White-throated Tinamou",Tinamus guttatus,3,mp3,2014-03-16
+3,"Cinereous Tinamou",,3,mp3,2013-06-12
+4,"Variegated Tinamou",Crypturellus variegatus,3,mp3,2014-03-16
+5,"Bartlett's Tinamou",Crypturellus bartletti,4,mp3,2014-03-16
+6,"Undulated Tinamou",Crypturellus undulatus,3,mp3,2014-03-16
+7,"Little Tinamou",Crypturellus soui,4,mp3,2014-03-16
+8,"Marbled Wood-Quail",,7,mp3,2013-06-12
+9,"Salvin's Curassow",,3,mp3,2013-06-12
+10,"Nocturnal Curassow",,3,mp3,2013-06-12
+11,"Common Piping Guan",,2,mp3,2013-06-12
+12,"Spix's Guan",,5,mp3,2013-06-12
+13,"Speckled Chacalaca",,3,mp3,2013-06-12
+14,"Horned Screamer",,6,mp3,2013-06-12
+15,"Hoatzin",,4,mp3,2013-06-12
+16,"Gray-winged Trumpeter",,4,mp3,2013-06-12
+17,"Amazonian Umbrellabird",,2,mp3|m4a,2014-03-16
+18,"Crested Oropendola",,1,mp3,2014-03-16
+19,"Russet-backed Oropendola",Psarocolius angustifrons,10,mp3,2014-03-16
+20,"Casqued Oropendola",,1,mp3,2014-03-16
+21,"Olive Oropendola",,1,mp3,2014-03-16
+22,"Green Oropendola",,1,mp3,2014-03-16
+23,"Red-rumped Cacique",Cacicus haemorrhous,5,mp3,2014-03-16
+24,"Solitary Cacique",Cacicus solitarius,12,mp3,2014-03-16
+25,"Yellow-rumped Cacique",Cacicus cela,11,mp3,2014-03-16
+26,"Scarlet Macaw",,2,mp3,2013-06-12
+27,"Red-and-green Macaw",,2,mp3,2013-06-12
+28,"Blue-and-yellow Macaw",,4,mp3,2013-06-12
+29,"Chestnut-fronted Macaw",,7,mp3,2013-06-12
+30,"Red-bellied Macaw",,5,mp3,2013-06-12
+31,"Mealy Amazon",,14,mp3,2013-06-12
+32,"Orange-winged Amazon",,5,mp3,2013-06-12
+33,"Yellow-crowned Amazon",,3,mp3,2013-06-12
+34,"Blue-headed Parrot",,13,mp3,2013-06-12
+35,"Black-headed Parrot",,5,mp3,2013-06-12
+36,"Orange-cheeked Parrot",,4,mp3,2013-06-12
+37,"White-eyed Parakeet",,4,mp3,2013-06-12
+38,"Maroon-tailed Parakeet",,19,mp3,2013-06-12
+39,"Dusky-headed Parakeet",,3,mp3,2013-06-12
+40,"Cobalt-winged Parakeet",,5,mp3,2013-06-12
+41,"Dusky-billed Parrotlet",,4,mp3,2013-06-12
+42,"Scarlet-shouldered Parrotlet",,3,mp3,2013-06-12
+43,"Blue-winged Parrotlet",,5,mp3,2013-06-12
+44,"Ivory-billed Aracari",,1,mp3,2014-03-16
+45,"Many-banded Aracari",Pteroglossus pluricinctus,4,mp3,2014-03-16
+46,"Chestnut-eared Aracari",Pteroglossus castanotis,4,mp3,2014-03-16
+47,"Lettered Aracari",Pteroglossus inscriptus,4,mp3,2014-03-16
+48,"Golden-collared Toucanet",Selenidera reinwardtii,6,mp3,2014-03-16
+49,"White-throated Toucan",Ramphastos tucanus,4,mp3,2014-03-16
+50,"Chanel-billed Toucan",Ramphastos vitellinus,6,mp3,2014-03-16
+51,"Paradise Jacamar",Galbula dea,5,mp3,2014-03-16
+52,"Yellow-billed Jacamar",Galbula albirostris,6,mp3,2014-03-16
+53,"White-eared Jacamar",Galbalcyrhynchus leucotis,7,mp3,2014-03-16
+54,"Great Jacamar",Jacamerops aureus,7,mp3,2014-03-16
+55,"Brown Jacamar",Brachygalba lugubris,3,mp3,2014-03-16
+56,"White-chinned Jacamar",Galbula tombacea,6,mp3,2014-03-16
+57,"Purplish Jacamar",Galbula chalcothorax,7,mp3,2014-03-16
+58,"Wire-tailed Manakin",Pipra filicauda,4,mp3,2014-03-16
+60,"Blue-crowned Manakin",Lepidothrix coronata,5,mp3,2014-03-16
+61,"Golden-headed Manakin",Pipra erythrocephala,6,mp3,2014-03-16
+62,"Blue-backed Manakin",Chiroxiphia pareola,9,mp3,2014-03-16
+63,"White-Crowned Manakin",Dixiphia pipra,5,m4a|mp3,2014-03-16
+64,"Blue-Rumped Manakin",,1,m4a,2014-03-16
+65,"White-bearded Manakin",Manacus manacus,7,mp3,2014-03-16
+66,"Green Manakin",,1,m4a,2014-03-16
+67,"Dwarf Tyrant-Manakin",Tyranneutes stolzmanni,7,mp3,2014-03-16
+68,"Green Honeycreeper",Chlorophanes spiza,4,mp3,2014-03-16
+69,"Purple Honeycreeper",Cyanerpes caeruleus,8,mp3,2014-03-16|2015-06-02
+70,"Andean Cock-of-the-rock",,8,mp3,2013-06-12
+72,"Screaming Piha",Lipaugus vociferans,6,mp3,2014-03-16
+73,"Black-necked Red Cotinga",Phoenicircus nigricollis,4,mp3,2014-03-16
+74,"Spangled Cotinga",Cotinga cayana,2,mp3,2014-03-16
+75,"Purple-throated Fruitcrow",Querula purpurata,5,mp3,2014-03-16
+76,"Amazonian White-tailed Trogon",Trogon viridis,10,mp3,2014-03-16
+77,"Violaceous Trogon",,7,mp3,2013-06-12
+78,"Black-throated Trogon",,12,mp3,2013-06-12
+79,"Blue-crowned Trogon",Trogon curucui,9,mp3,2014-03-16
+80,"Collared Trogon",Trogon collaris,8,mp3,2014-03-16
+81,"Black-tailed Trogon",Trogon melanurus,7,mp3,2014-03-16
+82,"Pavonine Quetzal",Pharomachrus pavoninus,3,mp3,2014-03-16
+83,"Black-throated Brilliant",Heliodoxa schreibersii,5,mp3,2014-03-16
+84,"Napo Sabrewing",,3,mp3,2013-06-12
+85,"Brown Violetear",,8,mp3,2013-06-12
+86,"Reddish Hermit",Phaethornis ruber,2,mp3,2014-03-16
+87,"Black-throated Hermit",Phaethornis atrimentalis,4,mp3,2014-03-16
+88,"Long-billed Starthroat",Heliomaster longirostris,3,mp3,2014-03-16
+89,"WIre-crested Thorntail",,1,mp3,2013-06-12
+90,"Black-eared Fairy",Heliothryx auritus,3,mp3,2014-03-16
+91,"Blue-tufted Starthroat (Heliomaster furcifer)",,6,mp3,2017-05-01
+92,"Fiery Topaz",Topaza pyra,5,mp3,2014-03-16
+93,"White-necked Jacobin",Florisuga mellivora,4,mp3,2014-03-16
+94,"Buff-tailed Sicklebill",,3,mp3,2013-06-12
+95,"Great-billed Hermit",Phaethornis malaris,4,mp3,2014-03-16
+96,"Olive-spotted Hummingbird",Leucippus chlorocercus,5,mp3,2014-03-16
+97,"Straight-billed Hermit",Phaethornis bourcieri,7,mp3,2014-03-16
+98,"Rufous-breasted Hermit",,2,mp3,2013-06-12
+99,"White-bearded Hermit",Phaethornis hispidus,3,mp3,2014-03-16
+100,"Pale-tailed Barbthroat",Threnetes niger,3,mp3,2014-03-16
+101,"Amazilia_lactea",,2,mp3,2017-05-01
+102,"Spangled Coquette",,1,mp3,2013-06-12
+103,"Rufous-crested Coquette",,2,mp3,2013-06-12
+104,"Festive Coquette",,1,mp3,2013-06-12
+105,"Black-bellied Thorntail",,1,mp3,2013-06-12
+106,"Purple-throated Woodstar",,2,mp3,2013-06-12
+107,"Gray-breasted Sabrewing",Campylopterus largipennis,4,mp3,2014-03-16
+108,"Glittering-throated Emerald",Amazilia fimbriata,6,mp3,2014-03-16
+109,"Black-throated Mango",Anthracothorax nigricollis,2,mp3,2014-03-16
+110,"Gould's Jewelfront",Heliodoxa aurescens,4,mp3,2014-03-16
+112,"Many-spotted Hummingbird",,4,mp3,2013-06-12
+113,"Golden-tailed Sapphire",,8,mp3,2013-06-12
+114,"Rufous-throated Sapphire",Hylocharis sapphirina,2,mp3,2014-03-16
+115,"White-chinned Sapphire",Hylocharis cyanus,3,mp3,2014-03-16
+116,"Blue-tailed Emerald",Chlorostilbon mellisugus,3,mp3,2014-03-16
+117,"Magpie Tanager",Cissopis leverianus,6,mp3,2014-03-16
+118,"Bay-headed Tanager",,14,mp3,2013-06-12
+119,"Gray-headed Tanager",,3,mp3,2013-06-12
+120,"Scarlet-browed Tanager",,9,mp3,2013-06-12
+121,"Flame-crested Tanager",Tachyphonus cristatus,3,mp3,2014-03-16
+122,"Fulvous-crested Tanager",Tachyphonus surinamus,2,mp3,2014-03-16
+123,"Swallow Tanager",Tersina viridis,5,mp3,2014-03-16
+124,"Opal-crowned Tanager",Tangara callophrys,4,mp3,2014-03-16
+125,"Turquoise Tanager",Tangara mexicana,4,mp3,2014-03-16
+126,"Masked Tanager",Tangara nigrocincta,4,mp3,2014-03-16
+127,"Opal-rumped Tanager",Tangara velia,3,mp3,2014-03-16
+128,"Yellow-bellied Tanager",Tangara xanthogastra,3,mp3,2014-03-16
+129,"Paradise Tanager",Tangara chilensis,5,mp3,2014-03-16
+130,"Palm Tanager",Thraupis palmarum,5,mp3,2014-03-16
+131,"Blue-gray Tanager",Thraupis episcopus,7,mp3,2014-03-16
+132,"Silver-beaked Tanager",Ramphocelus carbo,7,mp3,2014-03-16
+133,"Masked Crimson Tanager",Ramphocelus nigrogularis,8,mp3,2014-03-16
+134,"Orange-backed Troupial",Icterus croconotus,7,mp3,2014-03-16
+135,"Red-capped Cardinal",Paroaria gularis,6,mp3,2014-03-16
+136,"Violaceous Jay",Cyanocorax violaceus,2,mp3,2014-03-16
+137,"Gilded Barbet",Capito auratus,6,mp3,2014-03-16
+138,"Five-colored Barbet",,5,mp3,2013-06-12
+139,"Lemon-throated Barbet",Eubucco richardsoni,5,mp3,2014-03-16
+140,"Yellow Warbler",,2,mp3,2013-06-12
+141,"Blackpoll Warbler",Dendroica striata,3,mp3,2014-03-16
+142,"Cerulean Warbler",,1,mp3,2013-06-12
+143,"Mourning Warbler",,2,mp3,2017-05-01
+144,"Giant Cowbird",Molothrus oryzivorus,8,mp3,2014-03-16
+145,"Smooth-billed Ani",,13,mp3,2013-06-12
+146,"Greater Ani",,4,mp3,2013-06-12
+147,"Black-capped Donacobius",,9,mp3,2013-06-12
+148,"Squirrel Cuckoo",,15,mp3,2013-06-12
+149,"Gray-capped Cuckoo",,5,mp3,2013-06-12
+150,"Yellow-billed Cuckoo",,3,mp3,2017-05-01
+151,"Black-bellied Cuckoo",,7,mp3,2013-06-12
+152,"Rufous-vented Ground-Cuckoo",,1,mp3,2013-06-12
+153,"Caqueta Seedeater",Sporophila murallae,3,mp3,2014-03-16
+154,"Lined Seedeater",Sporophila lineola,4,mp3,2014-03-16
+155,"Lesson's Seedeater",Sporophila bouvronides,2,mp3,2014-03-16
+156,"Black-and-white Seedeater",,9,mp3,2013-06-12
+157,"Lesser Seed-Finch",Oryzoborus angolensis,5,mp3,2014-03-16
+158,"Chestnut-bellied Seedeater",Sporophila castaneiventris,7,mp3,2014-03-16
+159,"Blue Grosbeak",,1,mp3,2013-06-12
+160,"Black-Billed Seed-Finch",,1,m4a,2014-03-16
+161,"Large-billed Seed-Finch",Oryzoborus crassirostris,3,mp3,2014-03-16
+162,"Slate-colored Seedeater",,8,mp3,2013-06-12
+163,"Yellow-Bellied Seedeater",,1,m4a,2014-03-16
+164,"Black-backed Grosbeak",,3,mp3,2013-06-12
+165,"Yellow-shouldered Grosbeak",,5,mp3,2013-06-12
+166,"Slate-colored Grosbeak",Saltator grossus,10,mp3,2014-03-16
+167,"Orange-billed Sparrow",,12,mp3,2013-06-12
+168,"Yellow-browed Sparrow",Ammodramus aurifrons,4,mp3,2014-03-16
+169,"Blue-black Grassquit",Volatinia jacarina,5,mp3,2014-03-16
+170,"Yellow-faced Grassquit",,3,mp3,2013-06-12
+171,"Bobolink",Dolichonyx oryzivorus,3,mp3,2014-03-16
+172,"Red-breasted Blackbird",Sturnella militaris,5,mp3,2014-03-16
+173,"Chestnut-vented Conebill",,4,mp3,2013-06-12
+174,"Grayish Saltator",,1,m4a,2014-03-16
+175,"Buff-throated Saltator",Saltator maximus,7,mp3,2014-03-16
+176,"Ruddy Pigeon",,11,mp3,2013-06-12
+177,"Plumbeous Pigeon",,11,mp3,2013-06-12
+178,"Pale-vented Pigeon",,8,mp3,2013-06-12
+179,"White-tipped Dove",,8,mp3,2013-06-12
+180,"Blue Ground-Dove",,7,mp3,2013-06-12
+181,"Ruddy Quail-Dove",,3,mp3,2013-06-12
+182,"Sapphire Quail-Dove",,4,mp3,2013-06-12
+183,"Black-tailed Titya",Tityra cayana,4,mp3,2014-03-16
+184,"Masked Tityra",Tityra semifasciata,4,mp3,2014-03-16
+185,"Blue-crowned Trogon",Trogon curucui,9,mp3,2015-02-01|2014-03-16
+186,"White-chested Puffbird",Malacoptila fusca,4,mp3,2014-03-16
+187,"Collared Puffbird",Bucco capensis,5,mp3,2014-03-16
+188,"Lanceolated Monklet",Micromonacha lanceolata,4,mp3,2014-03-16
+189,"White-necked Puffbird",Notharchus hyperrhynchus,5,mp3,2014-03-16
+190,"Yellow-billed Nunbird",Monasa flavirostris,6,mp3,2014-03-16
+191,"Black-fronted Nunbird",Monasa nigrifrons,10,mp3,2014-03-16
+192,"Swallow-winged Puffbird",Chelidoptera tenebrosa,5,mp3,2014-03-16
+193,"Rufous Motmot",Baryphthengus martii,5,mp3,2014-03-16
+194,"Broad-billed Motmot",Electron platyrhynchum,5,mp3,2014-03-16
+195,"Blue-crowned Motmot",Momotus momota,6,mp3,2014-03-16
+196,"Eastern Wood-Pewee",Contopus virens,2,mp3,2014-03-16
+197,"White-lored Tyrannulet",Ornithion inerme,6,mp3,2014-03-16
+198,"Olive-sided Flycatcher",,6,mp3,2013-06-12
+199,"Eastern Sirystes",Sirystes sibilator,5,mp3,2014-03-16
+200,"Crowned Slaty-Flycatcher",,2,mp3,2013-06-12
+201,"Amazonian Scrub-Flycatcher",Sublegatus obscurior,4,mp3,2014-03-16
+202,"White-Fronted Tyrannulet",,1,m4a,2014-03-16
+203,"Sooty-Headed Tyrannulet",,1,m4a,2014-03-16
+204,"Olive-Sided Flycatcher",,1,m4a,2014-03-16
+205,"Yellow-crowned Tyrannulet",Tyrannulus elatus,4,mp3,2014-03-16
+206,"Slender-footed Tyrannulet",Zimmerius gracilipes,6,mp3,2014-03-16
+207,"White-chested Puffbird",Malacoptila fusca,4,mp3,2015-02-01
+208,"Golden-Faced Tyrannulet",,1,m4a,2014-03-16
+209,"Yellow-browed Tody-Flycatcher",Todirostrum chrysocrotaphum,5,mp3,2014-03-16
+211,"Black-fronted Nunbird",Monasa nigrifrons,10,mp3,2015-02-01
+212,"White-fronted Nunbird",Monasa morphoeus,7,mp3,2015-02-01
+213,"Fuscous Flycatcher",Cnemotriccus fuscatus,4,mp3,2014-03-16
+214,"Ruddy-tailed Flycatcher",Terenotriccus erythrurus,3,mp3,2014-03-16
+215,"Bran-colored Flycatcher",,8,mp3,2013-06-12
+216,"Dusky-capped Flycatcher",Myiarchus tuberculifer,6,mp3,2014-03-16
+217,"Sepia-capped Flycatcher",Leptopogon amaurocephalus,3,mp3,2014-03-16
+218,"Dusky-chested Flycatcher",Myiozetetes luteiventris,4,mp3,2014-03-16
+219,"Gray-capped Flycatcher",Myiozetetes granadensis,8,mp3,2014-03-16
+220,"Sulphury Flycatcher",Tyrannopsis sulphurea,9,mp3,2014-03-16
+221,"Black-tailed Flycatcher",Myiobius atricaudus,4,mp3,2014-03-16
+222,"Whiskered Flycatcher",Myiobius barbatus,5,mp3,2014-03-16
+223,"Tropical Kingbird",Tyrannus melancholicus,6,mp3,2014-03-16
+224,"Lesser Kiskadee",Philohydor lictor,7,mp3,2014-03-16
+225,"Yellow-throated Flycatcher",Conopias parvus,7,mp3,2014-03-16
+226,"Social Flycatcher",Myiozetetes similis,9,mp3,2014-03-16
+227,"Variegated Flycatcher",Empidonomus varius,5,mp3,2014-03-16
+228,"Piratic Flycatcher",Legatus leucophaius,7,mp3,2014-03-16
+229,"Sulphur-bellied Flycatcher",Myiodynastes luteiventris,3,mp3,2014-03-16
+230,"Streaked Flycatcher",Myiodynastes maculatus,3,mp3,2014-03-16
+231,"Fork-tailed Flycatcher",Tyrannus savana,3,mp3,2014-03-16
+232,"Amazonian Royal-Flycatcher",Onychorhynchus coronatus,3,mp3,2014-03-16
+233,"Lafresnaye's Piculet",Picumnus lafresnayi,5,mp3,2014-03-16
+234,"Plain-breasted Piculet",,2,mp3,2017-05-01
+235,"Little Woodpecker",Veniliornis passerinus,5,mp3,2014-03-16
+236,"Golden-olive Woodpecker",,8,mp3,2013-06-12
+237,"Yellow-vented Woodpecker",,10,mp3,2013-06-12
+238,"White-throated Woodpecker",Piculus leucolaemus,4,mp3,2014-03-16
+239,"Red-stained Woodpecker",,6,mp3,2013-06-12
+240,"Yellow-throated Woodpecker",Piculus flavigula,5,mp3,2014-03-16
+241,"Yellow-tufted Woodpecker",Melanerpes cruentatus,4,mp3,2014-03-16
+242,"Scale-breasted Woodpecker",Celeus grammicus,7,mp3,2014-03-16
+243,"Rufous-headed Woodpecker",Celeus spectabilis,4,mp3,2014-03-16
+244,"Chestnut Woodpecker",Celeus elegans,8,mp3,2014-03-16
+245,"Cream-colored Woodpecker",Celeus flavus,6,mp3,2014-03-16
+246,"Ringed Woodpecker",Celeus torquatus,6,mp3,2014-03-16|2015-02-01
+247,"Powerful Woodpecker",,16,mp3,2013-06-12
+248,"Crimson-crested Woodpecker",Campephilus melanoleucos,5,mp3,2014-03-16
+249,"Lineated Woodpecker",Dryocopus lineatus,6,mp3,2014-03-16
+250,"Red-necked Woodpecker",Campephilus rubricollis,4,mp3,2014-03-16
+251,"Blackish Nightjar",,3,mp3,2013-06-12
+252,"Short-tailed Nighthawk",,8,mp3,2013-06-12
+253,"Ocellated Poorwill",,3,mp3,2013-06-12
+254,"Pauraque",,14,mp3,2013-06-12
+255,"Nacunda Nighthawk",,3,mp3,2017-05-01
+256,"Ladder-tailed Nightjar",,4,mp3,2013-06-12
+257,"Sand-colored Nighthawk",,3,mp3,2013-06-12
+258,"Common Nighthawk",,1,mp3,2013-06-12
+259,"Striped Owl",,5,mp3,2013-06-12
+260,"Crested Owl",,4,mp3,2013-06-12
+261,"Tropical Screech-Owl",,8,mp3,2013-06-12
+262,"Tawny-bellied Screech-Owl",,12,mp3,2013-06-12
+263,"Spectacled Owl",,9,mp3,2013-06-12
+264,"Mottled Owl",,10,mp3,2013-06-12
+265,"Ferruginous Pygmy-Owl",,5,mp3,2013-06-12
+266,"Black-banded Owl",,3,mp3,2013-06-12
+267,"Great Potoo",,4,mp3,2013-06-12
+268,"Common Potoo",,7,mp3,2013-06-12
+269,"Long-tailed Potoo",,4,mp3,2013-06-12
+270,"Harpy Eagle",,4,mp3,2013-06-12
+271,"Crested Eagle",,3,mp3,2013-06-12
+272,"Ornate Hawk-Eagle",,5,mp3,2013-06-12
+273,"Gray-bellied Hawk",,1,mp3,2013-06-12
+274,"Black Hawk-Eagle",,5,mp3,2013-06-12
+275,"Great Black-Hawk",,3,mp3,2013-06-12
+276,"Slate-colored Hawk",,4,mp3,2013-06-12
+277,"Black Caracara",,7,mp3,2013-06-12
+278,"Red-throated Caracara",,7,mp3,2013-06-12
+279,"Osprey",,2,mp3,2013-06-12
+280,"Crane Hawk",,1,mp3,2013-06-12
+281,"Plumbeous Kite",,2,mp3,2013-06-12
+282,"Swallow-tailed Kite",,7,mp3,2013-06-12
+283,"Slender-billed Kite",,2,mp3,2013-06-12
+284,"Hook-billed Kite",,3,mp3,2013-06-12
+285,"Black-and-white Hawk-Eagle",,2,mp3,2013-06-12
+286,"Gray-headed Kite",,5,mp3,2013-06-12
+287,"Black-faced Hawk",,3,mp3,2013-06-12
+288,"White Hawk",,3,mp3,2013-06-12
+289,"Short-tailed Hawk",,1,mp3,2013-06-12
+290,"Bat Falcon",,5,mp3,2013-06-12
+291,"Bicolored Hawk",,3,mp3,2013-06-12
+292,"Roadside Hawk",,8,mp3,2013-06-12
+293,"Double-toothed Kite",,7,mp3,2013-06-12
+294,"Tiny Hawk",,4,mp3,2013-06-12
+295,"Collared Forest-Falcon",,9,mp3,2013-06-12
+296,"Buckley's Forest-Falcon",,4,mp3,2013-06-12
+297,"Barred Forest-Falcon",,12,mp3,2013-06-12
+298,"Lined Forest-Falcon",,7,mp3,2013-06-12
+299,"Slaty-backed Forest-Falcon",,7,mp3,2013-06-12
+300,"Laughing Falcon",,10,mp3,2013-06-12
+302,"Turkey Vulture",,1,mp3,2013-06-12
+304,"Black Vulture",,3,mp3,2013-06-12
+305,"White-banded Swallow",,5,mp3,2013-06-12
+306,"White-winged Swallow",,3,mp3,2013-06-12
+307,"Chimney Swift",,2,mp3,2013-06-12
+308,"Pale-rumped Swift",,2,mp3,2013-06-12
+309,"White-chinned Swift",,2,mp3,2013-06-12
+310,"White-chested Swift",,2,mp3,2013-06-12
+311,"Gray-rumped Swift",,2,mp3,2013-06-12
+312,"Chapman's Swift",,2,mp3,2013-06-12
+313,"Chestnut-collared Swift",,4,mp3,2013-06-12
+314,"White-collared Swift",,3,mp3,2013-06-12
+315,"Lesser Swallow-tailed Swift",,3,mp3,2013-06-12
+316,"Neotropical Palm-Swift",,3,mp3,2013-06-12
+317,"Black-crowned Night-Heron",,3,mp3,2013-06-12
+318,"Capped Heron",,1,mp3,2017-05-01
+319,"Cocoi Heron",,3,mp3,2013-06-12
+320,"Great Egret",,4,mp3,2013-06-12
+321,"Snowy Egret",,4,mp3,2013-06-12
+322,"Cattle Egret",,3,mp3,2013-06-12
+323,"Striated Heron",,8,mp3,2013-06-12
+324,"Least Bittern",,4,mp3,2013-06-12
+325,"Rufescent Tiger-Heron",,9,mp3,2013-06-12
+326,"Zigzag Heron",,4,mp3,2013-06-12
+327,"Agami Heron",,2,mp3,2013-06-12
+328,"Little Blue Heron",,2,mp3,2013-06-12
+329,"Boat-billed Heron",,2,mp3,2013-06-12
+330,"Roseate Spoonbill",,1,mp3,2013-06-12
+331,"Wood Stork",,3,mp3,2013-06-12
+332,"Jabiru",Jabiru mycteria,3,mp3,2017-05-02
+333,"Green Ibis",,2,mp3,2013-06-12
+334,"Limpkin",,10,mp3,2013-06-12
+335,"Muscovy Duck",,3,mp3,2013-06-12
+336,"Orinoco Goose",,3,mp3,2013-06-12
+337,"Blue-winged Teal",,2,mp3,2013-06-12
+338,"Least Grebe",,3,mp3,2013-06-12
+339,"Black-bellied Whistling-Duck",,6,mp3,2013-06-12
+340,"Sungrebe",,7,mp3,2013-06-12
+341,"Silvery Grebe",,3,mp3,2013-06-12
+342,"Pied-billed Grebe",,2,mp3,2013-06-12
+343,"Anhinga",,2,mp3,2013-06-12
+344,"Neotropical Cormorant",,4,mp3,2013-06-12
+345,"Sunbittern",,5,mp3,2013-06-12
+346,"Large-billed Tern",,2,mp3,2013-06-12
+347,"Ringed Kingfisher",Megaceryle torquata,6,mp3,2014-03-16
+348,"Amazon Kingfisher",Chloroceryle amazona,7,mp3,2014-03-16
+349,"Green Kingfisher",Chloroceryle americana,3,mp3,2014-03-16
+350,"Green-and-rufous Kingfisher",,5,mp3,2013-06-12
+351,"Collared Plover",,4,mp3,2013-06-12
+352,"Pied Plover",,3,mp3,2013-06-12
+353,"Pectoral Sandpiper",,4,mp3,2013-06-12
+354,"Solitary Sandpiper",,5,mp3,2013-06-12
+355,"Black-and-white Antbird",,8,mp3,2013-06-12
+356,"Greater Yellowlegs",,6,mp3,2013-06-12
+357,"Least Sandpiper",,4,mp3,2013-06-12
+358,"Sanderling",,2,mp3,2013-06-12
+359,"Spotted Sandpiper",,5,mp3,2013-06-12
+360,"Wandering Tattler",,1,mp3,2013-06-12
+361,"Upland Sandpiper",,3,mp3,2013-06-12
+362,"Southern Lapwing",,2,mp3,2013-06-12
+363,"Azure Gallinule",,3,mp3,2013-06-12
+364,"Purple Gallinule",,8,mp3,2013-06-12
+365,"Wattled Jacana",,10,mp3,2013-06-12
+366,"Chestnut-headed Crake",,4,mp3,2013-06-12
+367,"Uniform Crake",,7,mp3,2013-06-12
+368,"Black-banded Crake",,2,mp3,2013-06-12
+369,"Gray-breasted Crake",,8,mp3,2013-06-12
+370,"Gray-necked Wood-Rail",,4,mp3,2013-06-12
+371,"Red-winged Wood-Rail",,3,mp3,2013-06-12
+372,"Buff-throated Woodcreeper",Xiphorhynchus guttatus,8,mp3,2014-03-16
+373,"Curve-billed Scythebill",Campylorhamphus procurvoides,9,mp3,2014-03-16
+374,"Black-tailed Leaftosser",Sclerurus caudacutus,7,mp3,2014-03-16
+375,"Scaly-throated Leaftosser",,9,mp3,2013-06-12
+376,"Red-billed Scythebill",Campylorhamphus trochilirostris,6,mp3,2014-03-16
+377,"Wedge-billed Woodcreeper",Glyphorynchus spirurus,7,mp3,2014-03-16
+378,"Slender-billed Xenops",Xenops tenuirostris,2,mp3,2014-03-16
+379,"Plain Xenops",Xenops minutus,4,mp3,2014-03-16
+380,"Ruddy Foliage-Gleaner",,1,m4a,2014-03-16
+381,"Ruddy Spinetail",Synallaxis rutilans,4,mp3,2014-03-16
+382,"Buff-throated Foliage-gleaner",Automolus ochrolaemus,6,mp3,2014-03-16
+383,"Rufous-Rumped Foliage-Gleaner",Philydor erythrocercum,6,m4a|mp3,2014-03-16
+384,"Chestnut-winged Foliage-gleaner",Philydor erythropterum,6,mp3,2014-03-16
+385,"Rufous-Tailed Foliage-Gleaner",,1,m4a,2014-03-16
+386,"Rufous-tailed Xenops",Xenops milleri,4,mp3,2014-03-16
+387,"Speckled Spinetail",Cranioleuca gutturata,2,mp3,2014-03-16
+388,"Plain Softail",Thripophaga fusciceps,4,mp3,2014-03-16
+389,"Parker's Spinetail",Cranioleuca vulpecula,5,mp3,2014-03-16
+390,"Olive-backed Foliage-gleaner",Automolus infuscatus,10,mp3,2014-03-16
+391,"Chestnut-winged Hookbill",Ancistrops strigilatus,5,mp3,2014-03-16
+392,"Bamboo Foliage-Gleaner (Dusky-c",,1,m4a,2014-03-16
+393,"Russet Antshrike",,1,m4a,2014-03-16
+394,"Cinnamon-rumped Foliage-gleaner",Philydor pyrrhodes,6,mp3,2014-03-16
+395,"Dusky Spinetail",,1,m4a,2014-03-16
+396,"Plain-crowned Spinetail",Synallaxis gujanensis,4,mp3,2014-03-16
+397,"White-bellied Spinetail",Synallaxis propinqua,9,mp3,2014-03-16
+398,"Eastern Woodhaunter",Hyloctistes subulatus,6,mp3,2014-03-16
+399,"Dark-breasted Spinetail",Synallaxis albigularis,8,mp3,2014-03-16
+400,"Thrush-like Wren",,9,mp3,2013-06-12
+401,"Rusty-belted Tapaculo",Liosceles thoracicus,7,mp3,2014-03-16
+402,"White-breasted Wood-Wren",Henicorhina leucosticta,13,mp3,2014-03-16
+403,"Striated Antthrush",Chamaeza nobilis,7,mp3,2014-03-16
+404,"Plain-winged Antshrike",Thamnophilus schistaceus,7,mp3,2014-03-16
+405,"Cinereous Antshrike",Thamnomanes caesius,6,mp3,2014-03-16
+406,"Dusky-throated Antshrike",Thamnomanes ardesiacus,8,mp3,2014-03-16
+407,"White-shouldered Antshrike",Thamnophilus aethiops,8,mp3,2014-03-16
+408,"Gray Antbird",Cercomacra cinerascens,9,mp3,2014-03-16
+409,"Black-throated Antbird",Myrmeciza atrothorax,7,mp3,2014-03-16
+410,"Silvered Antbird",Sclateria naevia,9,mp3,2014-03-16
+411,"White-flanked Antwren",Myrmotherula axillaris,6,mp3,2014-03-16
+412,"Black-chinned Antbird",Hypocnemoides melanopogon,6,mp3,2014-03-16
+413,"Warbling Antbird",Hypocnemis peruvianus,7,mp3,2014-03-16
+414,"Spot-backed Antbird (varzea)",Hylophylax naevius,7,mp3,2014-03-16
+415,"Ornate Antwren",Epinecrophylla ornata,6,mp3,2014-03-16
+416,"Scale-backed Antbird",Hylophylax poecilinotus,7,mp3,2014-03-16
+417,"Black Antbird",Cercomacra serva,10,mp3,2014-03-16
+418,"Blackish Antbird",Cercomacra nigrescens,4,mp3,2014-03-16
+419,"Black-faced Antbird",Myrmoborus myotherinus,13,mp3,2014-03-16
+420,"Lunulated Antbird",Gymnopithys lunulatus,5,mp3,2014-03-16
+421,"Black-headed Antthrush",,7,mp3,2013-06-12
+422,"Sooty Antbird",Myrmeciza fortis,6,mp3,2014-03-16
+423,"Plumbeous Antbird",Myrmeciza hyperythra,7,mp3,2014-03-16
+424,"Rufous-capped Antthrush",Formicarius colma,5,mp3,2014-03-16
+425,"Hairy-crested Antbird",Rhegmatorhina melanosticta,6,mp3,2014-03-16
+426,"Bicolored Antbird",Gymnopithys leucaspis,7,mp3,2014-03-16
+427,"Cocha Antshrike",Thamnophilus praecox,10,mp3,2014-03-16
+428,"White-shouldered Antbird",Myrmeciza melanoceps,8,mp3,2014-03-16
+429,"Great Antshrike",Taraba major,8,mp3,2014-03-16
+430,"Castelnau's Antshrike",Thamnophilus cryptoleucus,8,mp3,2014-03-16
+431,"Giant Antpitta",,9,mp3,2013-06-12
+432,"White-bellied Antpitta",,1,mp3,2013-06-12
+433,"Barred Antshrike",Thamnophilus doliatus,7,mp3,2014-03-16
+434,"Fasciated Antshrike",Cymbilaimus lineatus,6,mp3,2014-03-16
+435,"Undulated Antshrike",Frederickena unduligera,10,mp3,2014-03-16
+436,"White-plumed Antbird",Pithys albifrons,7,mp3,2014-03-16
+437,"White-browed Antbird",Myrmoborus leucophrys,8,mp3,2014-03-16
+438,"Zimmer's Antbird - Northern Chestnut-tailed Antbird",Myrmeciza castanea,5,mp3,2014-03-16
+439,"Yellow-browed Antbird",Hypocnemis hypoxantha,7,mp3,2014-03-16
+440,"Pygmy Antwren",Myrmotherula brachyura,4,mp3,2014-03-16
+441,"Rufous-tailed Antwren",Epinecrophylla erythrura,7,mp3,2014-03-16
+442,"Alder Flycatcher",,2,mp3,2013-06-12
+443,"Amazonian Barred-Woodcreeper",,8,mp3,2013-06-12
+444,"Amazonian Streaked-Antwren",,10,mp3,2013-06-12
+445,"Andean Laniisoma",,5,mp3,2013-06-12
+446,"Ash-throated Gnateater",,3,mp3,2013-06-12
+447,"Ash-winged Antwren",,5,mp3,2013-06-12
+448,"Baltimore Oriole",,2,mp3,2017-05-02
+449,"Banded Antbird",,6,mp3,2013-06-12
+450,"Band-tailed Oropendola",,3,mp3,2013-06-12
+451,"Bananaquit",,14,mp3,2013-06-12
+452,"Barn Swallow",,1,mp3,2013-06-12
+453,"Bicolored Conebill",,1,mp3,2013-06-12
+454,"Black Bushbird",,6,mp3,2013-06-12
+455,"Black-and-white Antbird",,5,mp3,2013-06-12
+456,"Black-and-white Tody-Tyrant",,8,mp3,2013-06-12
+457,"Black-banded Woodcreeper",,6,mp3,2013-06-12
+458,"Black-capped Becard",,7,mp3,2013-06-12
+459,"Black-faced Antthrush",,6,mp3,2013-06-12
+460,"Black-faced Dacnis",,5,mp3,2013-06-12
+461,"Black-spotted Bare-eye",,5,mp3,2013-06-12
+462,"Blue Dacnis",,4,mp3,2013-06-12
+463,"Blue-and-white Swallow",,10,mp3,2013-06-12
+464,"Blue-black Grosbeak",,11,mp3,2013-06-12
+465,"Blue-naped Chlorophonia",,4,mp3,2013-06-12
+466,"Bright-rumped Attila",,15,mp3,2013-06-12
+467,"Brown Nunlet",,5,mp3,2013-06-12
+468,"Brown-chested Martin",,2,mp3,2013-06-12
+469,"Brownish Twistwing",,10,mp3,2013-06-12
+470,"Brown-rumped Foliage-gleaner",,6,mp3,2013-06-12
+471,"Buff-breasted Wren",,7,mp3,2013-06-12
+472,"Buff-rumped Warbler",,12,mp3,2013-06-12
+473,"Canada Warbler",,3,mp3,2013-06-12
+474,"Chestnut-belted Gnateater",,6,mp3,2013-06-12
+475,"Chestnut-capped Puffbird",,4,mp3,2013-06-12
+476,"Chestnut-crowned Becard",,3,mp3,2013-06-12
+477,"Chestnut-crowned Foliage-gleaner",,7,mp3,2013-06-12
+478,"Chestnut-shouldered Antwren",,4,mp3,2013-06-12
+479,"Cinereous Mourner",,3,mp3,2013-06-12
+480,"Cinnamon Attila",,6,mp3,2013-06-12
+481,"Cinnamon Neopipo",,5,mp3,2013-06-12
+482,"Cinnamon-thraoted Woodcreeper",,6,mp3,2013-06-12
+483,"Citron-bellied Attila",,4,mp3,2013-06-12
+484,"Cliff Swallow",,2,mp3,2013-06-12
+485,"Coraya Wren",,11,mp3,2013-06-12
+486,"Crowned Slaty Flycatcher",,2,mp3,2013-06-12
+487,"Dark-billed Cuckoo",,6,mp3,2013-06-12
+488,"Southern Nightingale-Wren",Microcerculus marginatus,5,mp3,2015-02-01
+489,"Dot-winged Antwren",,19,mp3,2013-06-12
+490,"Double-banded Pygmy-Tyrant",,7,mp3,2013-06-12
+491,"Drab Water-Tyrant",,5,mp3,2013-06-12
+492,"Dugand's Antwren",,5,mp3,2013-06-12
+493,"Dusky-capped Greenlet",,5,mp3,2013-06-12
+494,"Ecuadorian Cacique",,4,mp3,2013-06-12
+495,"Elegant Woodcreeper",,5,mp3,2013-06-12
+496,"Forest Elaenia",,2,mp3,2013-06-12
+497,"Fulvous Shrike-Tanager",,6,mp3,2013-06-12
+498,"Golden-green Woodpecker",,5,mp3,2013-06-12
+499,"Golden-crowned Spadebill",,11,mp3,2013-06-12
+500,"Golden-winged Tody-Flycatcher",,5,mp3,2013-06-12
+501,"Gray Antwren",,6,mp3,2013-06-12
+502,"Gray Elaenia",,7,mp3,2013-06-12
+503,"Gray Tinamou",,4,mp3,2013-06-12
+504,"Gray-breasted Martin",,6,mp3,2013-06-12
+505,"Gray-crowned Flatbill",,3,mp3,2013-06-12
+506,"Grayish Mourner",,5,mp3,2013-06-12
+507,"Great Crested Flycatcher",,3,mp3,2013-06-12
+508,"Gray-cheeked Thrush",,2,mp3,2013-06-12
+509,"Guira Tanager",,5,mp3,2013-06-12
+510,"Hauxwell's Thrush",,5,mp3,2013-06-12
+512,"House Wren",,24,mp3,2013-06-12
+513,"Large Elaenia",,2,mp3,2013-06-12
+514,"Lemon-chested Greenlet",,5,mp3,2013-06-12
+515,"Lesser Hornero",,4,mp3,2013-06-12
+516,"Lesser Wagtail-Tyrant",,4,mp3,2013-06-12
+517,"Lineated Woodcreeper",,5,mp3,2013-06-12
+519,"Long-billed Gnatwren",,13,mp3,2013-06-12
+520,"Long-billed Woodcreeper",,11,mp3,2013-06-12
+521,"Long-tailed Tyrant",,8,mp3,2013-06-12
+522,"Long-tailed Woodcreeper",,7,mp3,2013-06-12
+523,"Long-winged Antwren",,10,mp3,2013-06-12
+525,"Mottle-backed Elaenia",,6,mp3,2013-06-12
+526,"Moustached Antwren",,11,mp3,2013-06-12
+527,"Musician Wren",,7,mp3,2013-06-12
+528,"Ocellated Woodcreeper",,9,mp3,2013-06-12
+529,"Ochre-striped Antpitta",,6,mp3,2013-06-12
+530,"Olivaceous Flatbill",,6,mp3,2013-06-12
+531,"Olivaceous Greenlet",,8,mp3,2013-06-12
+532,"Olivaceous Woodcreeper",,10,mp3,2013-06-12
+533,"Olive-faced Flatbill",,8,mp3,2013-06-12
+534,"Orange-bellied Euphonia",,10,mp3,2013-06-12
+535,"Orange-breasted Falcon",,5,mp3,2013-06-12
+536,"Orange-crested Manakin",,5,mp3,2013-06-12
+537,"Orange-fronted Plushcrown",,6,mp3,2013-06-12
+538,"Orange-headed Tanager",,6,mp3,2013-06-12
+539,"Oriole Blackbird",,4,mp3,2013-06-12
+540,"Pale-eyed Blackbird",,4,mp3,2013-06-12
+541,"Pied Puffbird",,8,mp3,2013-06-12
+543,"Pink-throated Becard",,2,mp3,2013-06-12
+544,"Plain-brown Woodcreeper",,10,mp3,2013-06-12
+545,"Plain-throated Antwren",,8,mp3,2013-06-12
+546,"Plum-throated Cotinga",,2,mp3,2013-06-12
+547,"Point-tailed Palmcreeper",,4,mp3,2013-06-12
+548,"Purple-throated Cotinga",,3,mp3,2013-06-12
+549,"Red-capped Manakin",,10,mp3,2013-06-12
+550,"Red-crowned Ant-Tanager",,6,mp3,2013-06-12
+551,"Reddish-winged Bare-eye",,5,mp3,2013-06-12
+552,"Red-eyed Vireo",,13,mp3,2013-06-12
+553,"Rio Suno Antwren",,6,mp3,2013-06-12
+554,"River Tyrannulet",,4,mp3,2013-06-12
+555,"Riverside Tyrant",,2,mp3,2013-06-12
+556,"Rufous-bellied Euphonia",,7,mp3,2013-06-12
+558,"Rufous-sided Crake",,7,mp3,2013-06-12
+559,"Rufous-tailed Flatbill",,3,mp3,2013-06-12
+560,"Rusty-fronted Tody-Flycatcher",,3,mp3,2013-06-12
+561,"Sand Martin",,1,mp3,2013-06-12
+562,"Scaled Antpitta",,5,mp3,2013-06-12
+563,"Scarlet Tanager",,2,mp3,2013-06-12
+564,"Scarlet-crowned Barbet",,3,mp3,2013-06-12
+565,"Shiny Cowbird",,13,mp3,2013-06-12
+566,"Short-crested Flycatcher",,7,mp3,2013-06-12
+567,"Short-tailed Pygmy-Tyrant",,4,mp3,2013-06-12
+568,"Slaty-capped Shrike-Vireo",,10,mp3,2013-06-12
+569,"Small-billed Elaenia",,1,mp3,2013-06-12
+570,"Southern Beardless-Tyrannulet",,10,mp3,2013-06-12
+571,"Southern Martin",,2,mp3,2013-06-12
+572,"Southern Nightingale-Wren",,10,mp3,2013-06-12
+573,"Southern Rough-winged Swallow",,8,mp3,2013-06-12
+574,"Spot-breasted Woodpecker",Chrysoptilus punctigula,5,mp3,2013-06-12|2014-03-16
+575,"Spotted Tody-Flycatcher",,3,mp3,2013-06-12
+576,"Spot-throated Woodcreeper",,2,mp3,2013-06-12
+577,"Spot-winged Antbird",,10,mp3,2013-06-12
+578,"Stipple-throated Antwren",,2,mp3,2013-06-12
+579,"Straight-billed Woodcreeper",,8,mp3,2013-06-12
+580,"Striolated Puffbird",,5,mp3,2013-06-12
+581,"Striped Woodcreeper",,8,mp3,2013-06-12
+582,"Strong-billed Woodcreeper",,9,mp3,2013-06-12
+583,"Summer Tanager",,5,mp3,2013-06-12
+584,"Swainson's Flycatcher",,3,mp3,2013-06-12
+585,"Swainson's Thrush",,7,mp3,2013-06-12
+586,"Tawny-crowned Greenlet",,11,mp3,2013-06-12
+587,"Tawny-faced Gnatwren",,5,mp3,2013-06-12
+588,"Thick-billed Euphonia",,5,mp3,2013-06-12
+590,"Tropical Gnatcatcher",,6,mp3,2013-06-12
+591,"Varzea Schiffornis",,4,mp3,2013-06-12
+592,"Velvet-fronted Grackle",,3,mp3,2013-06-12
+593,"White-fronted Nunbird",,6,mp3,2013-06-12
+594,"White-bellied Dacnis",,4,mp3,2013-06-12
+595,"White-browed Purpletuft",,4,mp3,2013-06-12
+596,"White-chinned Woodcreeper",,5,mp3,2013-06-12
+597,"White-crested Spadebill",,3,mp3,2013-06-12
+598,"White-eyed Attila",,3,mp3|MP3,2017-05-02
+599,"White-eyed Tody-Tyrant",,6,mp3,2013-06-12
+600,"White-headed Marsh-Tyrant",,1,mp3,2013-06-12
+601,"White-lined Tanager",,1,mp3,2013-06-12
+602,"White-lored Antpitta",,1,mp3,2013-06-12
+603,"White-lored Euphonia",,1,mp3,2013-06-12
+604,"White-necked Thrush",,1,mp3,2013-06-12
+605,"White-shouldered Tanager",,1,mp3,2013-06-12
+606,"White-thighed Swallow",,1,mp3,2013-06-12
+607,"White-throated Kingbird",,1,mp3,2013-06-12
+608,"White-winged Becard",,1,mp3,2013-06-12
+609,"Wing-banded Antbird",,3,mp3,2013-06-12
+610,"Wing-banded Wren",,2,mp3,2013-06-12
+611,"Wing-barred Piprites",,2,mp3,2013-06-12
+612,"Yasuni Antwren",,3,mp3,2013-06-12
+613,"Yellow Tyrannulet",,4,mp3,2013-06-12
+614,"Yellow-backed Tanager",,2,mp3,2013-06-12
+615,"Yellow-bellied Dacnis",,3,mp3,2013-06-12
+616,"Yellow-crowned Elaenia",,3,mp3,2013-06-12
+617,"Yellow-green Vireo",,3,mp3,2013-06-12
+618,"Zimmer's Flatbill",,2,mp3,2013-06-12

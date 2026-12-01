@@ -1,0 +1,105 @@
+split=date selection=energy curated=positives: 49 focal species, 46 with guide files; guide segments 3,049
+  without guide: ['Machaeropterus striolatus', 'Myrmothera campanisona', 'Thamnophilus murinus']
+  Amazona farinosa             guide 13  k=0 +guide 0.90  k=8 local 0.97 +guide 0.96 +guide± 0.96  (3 s)
+  Attila spadiceus             guide 15  k=0 +guide 0.84  k=8 local 0.90 +guide 0.91 +guide± 0.99  (4 s)
+  Automolus infuscatus         guide  5  k=0 +guide 0.68  k=8 local 0.97 +guide 0.99 +guide± 1.00  (6 s)
+  Campephilus melanoleucos     guide  5  k=0 +guide 0.81  k=8 local 0.97 +guide 0.97 +guide± 0.99  (8 s)
+  Ceratopipra erythrocephala   guide  2  k=0 +guide 0.69  k=8 local 0.92 +guide 0.93 +guide± 0.94  (11 s)
+  Chiroxiphia pareola          guide  6  k=0 +guide 0.82  k=8 local 0.95 +guide 0.97 +guide± 0.98  (13 s)
+  Cnipodectes subbrunneus      guide 10  k=0 +guide 0.93  k=8 local 0.98 +guide 0.96 +guide± 1.00  (15 s)
+  Crypturellus bartletti       guide  1  k=0 +guide 0.49  k=8 local 0.94 +guide 0.93 +guide± 0.93  (18 s)
+  Crypturellus cinereus        guide  2  k=0 +guide 0.83  k=8 local 0.92 +guide 0.92 +guide± 0.97  (20 s)
+  Crypturellus variegatus      guide  3  k=0 +guide 0.92  k=8 local 0.98 +guide 0.97 +guide± 0.98  (22 s)
+  Cyanocorax violaceus         guide  2  k=0 +guide 0.57  k=8 local 0.96 +guide 0.95 +guide± 0.95  (25 s)
+  Cyanoloxia rothschildii      guide  5  k=0 +guide 0.86  k=8 local 1.00 +guide 1.00 +guide± 1.00  (27 s)
+  Daptrius ater                guide  6  k=0 +guide 0.77  k=8 local 0.95 +guide 0.96 +guide± 0.98  (29 s)
+  Dendrexetastes rufigula      guide  4  k=0 +guide 0.94  k=8 local 0.99 +guide 0.99 +guide± 0.98  (31 s)
+  Dendrocolaptes certhia       guide  8  k=0 +guide 0.76  k=8 local 0.91 +guide 0.90 +guide± 0.91  (34 s)
+  Dendrocolaptes picumnus      guide  5  k=0 +guide 0.72  k=8 local 0.91 +guide 0.91 +guide± 0.93  (37 s)
+  Geotrygon montana            guide  3  k=0 +guide 0.75  k=8 local 0.88 +guide 0.91 +guide± 0.91  (38 s)
+  Glyphorynchus spirurus       guide  5  k=0 +guide 0.75  k=8 local 0.96 +guide 0.95 +guide± 0.95  (41 s)
+  Hafferia fortis              guide  3  k=0 +guide 0.72  k=8 local 0.74 +guide 0.75 +guide± 0.77  (43 s)
+  Herpsilochmus dugandi        guide  5  k=0 +guide 0.75  k=8 local 0.84 +guide 0.84 +guide± 0.84  (45 s)
+  Ibycter americanus           guide  7  k=0 +guide 0.99  k=8 local 0.97 +guide 0.99 +guide± 0.99  (48 s)
+  Isleria hauxwelli            guide  8  k=0 +guide 0.96  k=8 local 0.99 +guide 0.99 +guide± 0.99  (50 s)
+  Legatus leucophaius          guide  6  k=0 +guide 0.24  k=8 local 0.57 +guide 0.54 +guide± 0.54  (52 s)
+  Lepidocolaptes duidae        guide  5  k=0 +guide 0.54  k=8 local 0.88 +guide 0.89 +guide± 0.93  (54 s)
+  Lophostrix cristata          guide  4  k=0 +guide 0.38  k=8 local 0.93 +guide 0.94 +guide± 0.96  (57 s)
+  Lophotriccus vitiosus        guide  5  k=0 +guide 0.53  k=8 local 0.86 +guide 0.89 +guide± 0.91  (59 s)
+  Megascops watsonii           guide 10  k=0 +guide 1.00  k=8 local 1.00 +guide 1.00 +guide± 1.00  (62 s)
+  Melanerpes cruentatus        guide  4  k=0 +guide 0.85  k=8 local 0.99 +guide 0.99 +guide± 0.99  (64 s)
+  Micrastur gilvicollis        guide  5  k=0 +guide 0.92  k=8 local 0.95 +guide 0.95 +guide± 0.94  (67 s)
+  Monasa morphoeus             guide  7  k=0 +guide 0.81  k=8 local 1.00 +guide 1.00 +guide± 1.00  (68 s)
+  Myrmelastes leucostigma      guide  7  k=0 +guide 0.97  k=8 local 1.00 +guide 1.00 +guide± 1.00  (71 s)
+  Myrmoborus myotherinus       guide  7  k=0 +guide 0.44  k=8 local 0.53 +guide 0.59 +guide± 0.64  (73 s)
+  Notharchus hyperrhynchus     guide  4  k=0 +guide 0.99  k=8 local 1.00 +guide 1.00 +guide± 1.00  (76 s)
+  Nyctibius grandis            guide  4  k=0 +guide 1.00  k=8 local 1.00 +guide 1.00 +guide± 1.00  (78 s)
+  Patagioenas plumbea          guide 11  k=0 +guide 0.70  k=8 local 0.98 +guide 0.98 +guide± 0.97  (81 s)
+  Patagioenas subvinacea       guide 10  k=0 +guide 0.89  k=8 local 1.00 +guide 1.00 +guide± 1.00  (82 s)
+  Piaya cayana                 guide 12  k=0 +guide 0.87  k=8 local 0.93 +guide 0.94 +guide± 0.92  (85 s)
+  Platyrinchus coronatus       guide 10  k=0 +guide 0.56  k=8 local 0.80 +guide 0.76 +guide± 0.64  (87 s)
+  Pyrilia barrabandi           guide  4  k=0 +guide 0.97  k=8 local 1.00 +guide 1.00 +guide± 1.00  (88 s)
+  Querula purpurata            guide  5  k=0 +guide 0.90  k=8 local 0.98 +guide 0.98 +guide± 0.96  (91 s)
+  Thamnophilus schistaceus     guide  4  k=0 +guide 0.73  k=8 local 0.92 +guide 0.93 +guide± 0.93  (93 s)
+  Tinamus major                guide  3  k=0 +guide 0.82  k=8 local 1.00 +guide 1.00 +guide± 1.00  (96 s)
+  Tyranneutes stolzmanni       guide  2  k=0 +guide 0.67  k=8 local 1.00 +guide 1.00 +guide± 1.00  (98 s)
+  Tyrannulus elatus            guide  4  k=0 +guide 0.74  k=8 local 0.98 +guide 0.99 +guide± 0.99  (100 s)
+  Willisornis poecilinotus     guide  4  k=0 +guide 0.84  k=8 local 0.92 +guide 0.92 +guide± 0.85  (103 s)
+  Xiphorhynchus elegans        guide  5  k=0 +guide 0.93  k=8 local 0.96 +guide 0.96 +guide± 0.95  (105 s)
+reproduces learning_curve.py: max |AP diff| = 1.11e-16 over 1840 rows
+
+factory BirdNET on these 46 species: macro AP 0.941
+variant  +guide  +guide±  local
+k                              
+0         0.777    0.876    NaN
+1         0.848    0.899  0.773
+2         0.879    0.911  0.843
+4         0.911    0.925  0.902
+8         0.932    0.936  0.930
+paired AP difference vs local (species better/worse): {
+ "+guide": {
+  "1": {
+   "mean": 0.07541789007894743,
+   "better": 41,
+   "worse": 5
+  },
+  "2": {
+   "mean": 0.03581654749206514,
+   "better": 36,
+   "worse": 10
+  },
+  "4": {
+   "mean": 0.009023123744551852,
+   "better": 29,
+   "worse": 17
+  },
+  "8": {
+   "mean": 0.0021224644682312824,
+   "better": 24,
+   "worse": 16
+  }
+ },
+ "+guide\u00b1": {
+  "1": {
+   "mean": 0.12630363215739046,
+   "better": 45,
+   "worse": 1
+  },
+  "2": {
+   "mean": 0.0676085040670808,
+   "better": 43,
+   "worse": 3
+  },
+  "4": {
+   "mean": 0.023196705560807086,
+   "better": 36,
+   "worse": 9
+  },
+  "8": {
+   "mean": 0.005811712034020157,
+   "better": 22,
+   "worse": 19
+  }
+ }
+}
+-> /Users/benjaminvaca/USFQ/tesis/guia-waorani/results/curve-date-energy-curated-positives  (105 s)

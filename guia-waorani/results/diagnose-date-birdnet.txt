@@ -1,0 +1,59 @@
+
+=== Platyrinchus coronatus  (11 guide files, 5 test positives, folds ['days 10-19', 'days 20-29'])
+  all files: k=0 0.504   k=8 0.731   (local k=8 0.797)
+  drop 499-1 Golden-crowned Spadebill.mp3             score 1.00  k=0 -0.046  k=8 +0.015
+  drop 499-10 Golden-crowned Spadebill.mp3            score 1.00  k=0 -0.034  k=8 +0.029
+  drop 499-11 Golden-crowned Spadebill.mp3            score 0.99  k=0 -0.062  k=8 +0.018
+  drop 499-2 Golden-crowned Spadebill.mp3             score 1.00  k=0 -0.026  k=8 +0.023
+  drop 499-3 Golden-crowned Spadebill.mp3             score 0.98  k=0 -0.054  k=8 +0.028
+  drop 499-4 Golden-crowned Spadebill.mp3             score 1.00  k=0 -0.022  k=8 +0.005
+  drop 499-5 Golden-crowned Spadebill.mp3             score 0.99  k=0 +0.001  k=8 +0.022
+  drop 499-6 Golden-crowned Spadebill.mp3             score 0.85  k=0 -0.063  k=8 +0.023
+  drop 499-7 Golden-crowned Spadebill.mp3             score 0.94  k=0 -0.027  k=8 +0.022
+  drop 499-8 Golden-crowned Spadebill.mp3             score 1.00  k=0 -0.013  k=8 +0.028
+  drop 499-9 Golden-crowned Spadebill.mp3             score 0.57  k=0 -0.022  k=8 +0.038
+  k=0 top-40 test clips: 3 positives; negatives by species:
+        2  Hylophylax naevius
+        2  Terenotriccus erythrurus
+        2  Myrmelastes leucostigma
+        1  Rhytipterna simplex
+        1  Pteroglossus azara
+        1  Isleria hauxwelli
+
+=== Willisornis poecilinotus  (7 guide files, 24 test positives, folds ['days 0-9', 'days 10-19', 'days 20-29'])
+  all files: k=0 0.716   k=8 0.901   (local k=8 0.920)
+  drop 416-1 Scale-backed Antbird.mp3                 score 0.99  k=0 -0.002  k=8 +0.004
+  drop 416-2 Hylophylax poecilinotus, song.mp3        score 0.99  k=0 +0.028  k=8 +0.006
+  drop 416-3 Hylophylax poecilinotus, duet.mp3        score 0.78  k=0 +0.011  k=8 +0.008
+  drop 416-4 Hylophylax poecilinotus, song.mp3        score 0.99  k=0 -0.019  k=8 +0.008
+  drop 416-5 Hylophylax poecilinotus, calls pair.mp3  score 0.73  k=0 +0.038  k=8 -0.001
+  drop 416-6 Hylophylax poecilinotus, calls pb.mp3    score 0.96  k=0 +0.024  k=8 +0.006
+  drop 416-7 Hylophylax poecilinotus, alarm call.mp3  score 0.05  k=0 +0.061  k=8 +0.023
+  k=0 top-40 test clips: 19 positives; negatives by species:
+        3  Rhegmatorhina melanosticta
+        2  Dichrozona cincta
+        2  Hylophylax naevius
+        2  Myrmelastes leucostigma
+        1  Megascops watsonii
+        1  Pachysylvia hypoxantha
+
+=== Cyanoloxia rothschildii  (11 guide files, 6 test positives, folds ['days 0-9', 'days 20-29'])
+  all files: k=0 0.578   k=8 0.982   (local k=8 1.000)
+  drop 464-1 Blue-black Grosbeak.mp3                  score 0.99  k=0 +0.062  k=8 +0.004
+  drop 464-10 Blue-black Grosbeak.mp3                 score 0.00  k=0 +0.010  k=8 +0.002
+  drop 464-2 Blue-black Grosbeak.mp3                  score 1.00  k=0 -0.079  k=8 +0.002
+  drop 464-3 Blue-black Grosbeak.mp3                  score 0.99  k=0 +0.237  k=8 +0.002
+  drop 464-4 Blue-black Grosbeak.mp3                  score 0.19  k=0 +0.021  k=8 +0.007
+  drop 464-5 Blue-black Grosbeak.mp3                  score 1.00  k=0 +0.004  k=8 +0.002
+  drop 464-5 Blue-naped Chlorophonia.mp3              score 0.00  k=0 +0.011  k=8 +0.009
+  drop 464-6 Blue-black Grosbeak.mp3                  score 0.09  k=0 -0.034  k=8 +0.002
+  drop 464-7 Blue-black Grosbeak.mp3                  score 0.61  k=0 -0.006  k=8 +0.002
+  drop 464-8 Blue-black Grosbeak.mp3                  score 0.08  k=0 +0.021  k=8 +0.004
+  drop 464-9 Blue-black Grosbeak.mp3                  score 0.75  k=0 -0.110  k=8 +0.004
+  k=0 top-40 test clips: 5 positives; negatives by species:
+        2  Myrmelastes leucostigma
+        2  Hafferia fortis
+        2  Formicarius colma
+        2  Pteroglossus pluricinctus
+        1  Lepidocolaptes duidae
+        1  Myrmornis torquata

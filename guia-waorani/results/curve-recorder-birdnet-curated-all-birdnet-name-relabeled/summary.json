@@ -1,0 +1,172 @@
+{
+  "split": "recorder",
+  "selection": "birdnet",
+  "ks": [
+    0,
+    1,
+    2,
+    4,
+    8
+  ],
+  "seeds": 10,
+  "n_species": 20,
+  "species": [
+    "Ceratopipra erythrocephala",
+    "Chiroxiphia pareola",
+    "Crypturellus variegatus",
+    "Cyanoloxia rothschildii",
+    "Daptrius ater",
+    "Dendrocolaptes certhia",
+    "Dendrocolaptes picumnus",
+    "Geotrygon montana",
+    "Glyphorynchus spirurus",
+    "Hafferia fortis",
+    "Ibycter americanus",
+    "Legatus leucophaius",
+    "Melanerpes cruentatus",
+    "Micrastur gilvicollis",
+    "Myrmoborus myotherinus",
+    "Nyctibius grandis",
+    "Patagioenas subvinacea",
+    "Pteroglossus pluricinctus",
+    "Thamnophilus schistaceus",
+    "Willisornis poecilinotus"
+  ],
+  "excluded_no_guide": [
+    "Thamnophilus murinus"
+  ],
+  "birdnet_macro_ap": 0.963469525029,
+  "curve": [
+    {
+      "variant": "+guide",
+      "k": 0,
+      "macro_ap": 0.8307823507959082,
+      "sd": 0.0
+    },
+    {
+      "variant": "+guide",
+      "k": 1,
+      "macro_ap": 0.8503789871133305,
+      "sd": 0.017124880214379447
+    },
+    {
+      "variant": "+guide",
+      "k": 2,
+      "macro_ap": 0.8659680175325608,
+      "sd": 0.01386417008980959
+    },
+    {
+      "variant": "+guide",
+      "k": 4,
+      "macro_ap": 0.8795516393067924,
+      "sd": 0.01096997467965893
+    },
+    {
+      "variant": "+guide",
+      "k": 8,
+      "macro_ap": 0.8950354947148451,
+      "sd": 0.0071990888781819085
+    },
+    {
+      "variant": "+guide\u00b1",
+      "k": 0,
+      "macro_ap": 0.9055832570860721,
+      "sd": 0.0
+    },
+    {
+      "variant": "+guide\u00b1",
+      "k": 1,
+      "macro_ap": 0.9022235708309211,
+      "sd": 0.010295283320023569
+    },
+    {
+      "variant": "+guide\u00b1",
+      "k": 2,
+      "macro_ap": 0.9120110252595408,
+      "sd": 0.006651895489150878
+    },
+    {
+      "variant": "+guide\u00b1",
+      "k": 4,
+      "macro_ap": 0.9164805758499479,
+      "sd": 0.009170062070721194
+    },
+    {
+      "variant": "+guide\u00b1",
+      "k": 8,
+      "macro_ap": 0.9244816060808706,
+      "sd": 0.004956727035884637
+    },
+    {
+      "variant": "local",
+      "k": 1,
+      "macro_ap": 0.7928962867492688,
+      "sd": 0.026167942055606457
+    },
+    {
+      "variant": "local",
+      "k": 2,
+      "macro_ap": 0.8247556291247969,
+      "sd": 0.029546244451598962
+    },
+    {
+      "variant": "local",
+      "k": 4,
+      "macro_ap": 0.8622914882082515,
+      "sd": 0.01879897554945577
+    },
+    {
+      "variant": "local",
+      "k": 8,
+      "macro_ap": 0.8899898353019274,
+      "sd": 0.011302601220637283
+    }
+  ],
+  "paired_vs_local": {
+    "+guide": {
+      "1": {
+        "mean": 0.0574827003640617,
+        "better": 15,
+        "worse": 4
+      },
+      "2": {
+        "mean": 0.04121238840776382,
+        "better": 16,
+        "worse": 2
+      },
+      "4": {
+        "mean": 0.01726015109854093,
+        "better": 14,
+        "worse": 3
+      },
+      "8": {
+        "mean": 0.005045659412917766,
+        "better": 10,
+        "worse": 8
+      }
+    },
+    "+guide\u00b1": {
+      "1": {
+        "mean": 0.10932728408165208,
+        "better": 18,
+        "worse": 1
+      },
+      "2": {
+        "mean": 0.08725539613474373,
+        "better": 17,
+        "worse": 1
+      },
+      "4": {
+        "mean": 0.05418908764169648,
+        "better": 15,
+        "worse": 2
+      },
+      "8": {
+        "mean": 0.03449177077894325,
+        "better": 14,
+        "worse": 3
+      }
+    }
+  },
+  "reproduction_max_abs_diff": 1.1102230246251565e-16
+}

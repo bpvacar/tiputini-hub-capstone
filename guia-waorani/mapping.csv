@@ -1,0 +1,607 @@
+number,common_name,birdnet_label,match
+1,Great Tinamou,Tinamus major_Great Tinamou,common
+2,White-throated Tinamou,Tinamus guttatus_White-throated Tinamou,common
+3,Cinereous Tinamou,Crypturellus cinereus_Cinereous Tinamou,common
+4,Variegated Tinamou,Crypturellus variegatus_Variegated Tinamou,common
+5,Bartlett's Tinamou,Crypturellus bartletti_Bartlett's Tinamou,common
+6,Undulated Tinamou,Crypturellus undulatus_Undulated Tinamou,common
+7,Little Tinamou,Crypturellus soui_Little Tinamou,common
+8,Marbled Wood-Quail,Odontophorus gujanensis_Marbled Wood-Quail,common
+9,Salvin's Curassow,Mitu salvini_Salvin's Curassow,common
+10,Nocturnal Curassow,Nothocrax urumutum_Nocturnal Curassow,common
+11,Common Piping Guan,Pipile cumanensis_Blue-throated Piping-Guan,alias
+12,Spix's Guan,Penelope jacquacu_Spix's Guan,common
+13,Speckled Chacalaca,Ortalis guttata_Speckled Chachalaca,alias
+14,Horned Screamer,Anhima cornuta_Horned Screamer,common
+15,Hoatzin,Opisthocomus hoazin_Hoatzin,common
+16,Gray-winged Trumpeter,Psophia crepitans_Gray-winged Trumpeter,common
+17,Amazonian Umbrellabird,,none
+18,Crested Oropendola,Psarocolius decumanus_Crested Oropendola,common
+19,Russet-backed Oropendola,Psarocolius angustifrons_Russet-backed Oropendola,common
+20,Casqued Oropendola,Cacicus oseryi_Casqued Cacique,alias
+21,Olive Oropendola,Psarocolius bifasciatus_Olive Oropendola,common
+22,Green Oropendola,Psarocolius viridis_Green Oropendola,common
+23,Red-rumped Cacique,Cacicus haemorrhous_Red-rumped Cacique,common
+24,Solitary Cacique,Cacicus solitarius_Solitary Black Cacique,scientific
+25,Yellow-rumped Cacique,Cacicus cela_Yellow-rumped Cacique,common
+26,Scarlet Macaw,Ara macao_Scarlet Macaw,common
+27,Red-and-green Macaw,Ara chloropterus_Red-and-green Macaw,common
+28,Blue-and-yellow Macaw,Ara ararauna_Blue-and-yellow Macaw,common
+29,Chestnut-fronted Macaw,Ara severus_Chestnut-fronted Macaw,common
+30,Red-bellied Macaw,Orthopsittaca manilatus_Red-bellied Macaw,common
+31,Mealy Amazon,Amazona farinosa_Mealy Parrot,alias
+32,Orange-winged Amazon,Amazona amazonica_Orange-winged Parrot,alias
+33,Yellow-crowned Amazon,Amazona ochrocephala_Yellow-crowned Parrot,alias
+34,Blue-headed Parrot,Pionus menstruus_Blue-headed Parrot,common
+35,Black-headed Parrot,Pionites melanocephalus_Black-headed Parrot,common
+36,Orange-cheeked Parrot,Pyrilia barrabandi_Orange-cheeked Parrot,common
+37,White-eyed Parakeet,Psittacara leucophthalmus_White-eyed Parakeet,common
+38,Maroon-tailed Parakeet,Pyrrhura melanura_Maroon-tailed Parakeet,common
+39,Dusky-headed Parakeet,Aratinga weddellii_Dusky-headed Parakeet,common
+40,Cobalt-winged Parakeet,Brotogeris cyanoptera_Cobalt-winged Parakeet,common
+41,Dusky-billed Parrotlet,Forpus modestus_Dusky-billed Parrotlet,common
+42,Scarlet-shouldered Parrotlet,Touit huetii_Scarlet-shouldered Parrotlet,common
+43,Blue-winged Parrotlet,Forpus xanthopterygius_Cobalt-rumped Parrotlet,alias
+44,Ivory-billed Aracari,Pteroglossus azara_Ivory-billed Aracari,common
+45,Many-banded Aracari,Pteroglossus pluricinctus_Many-banded Aracari,common
+46,Chestnut-eared Aracari,Pteroglossus castanotis_Chestnut-eared Aracari,common
+47,Lettered Aracari,Pteroglossus inscriptus_Lettered Aracari,common
+48,Golden-collared Toucanet,Selenidera reinwardtii_Golden-collared Toucanet,common
+49,White-throated Toucan,Ramphastos tucanus_White-throated Toucan,common
+50,Chanel-billed Toucan,Ramphastos vitellinus_Channel-billed Toucan,scientific
+51,Paradise Jacamar,Galbula dea_Paradise Jacamar,common
+52,Yellow-billed Jacamar,Galbula albirostris_Yellow-billed Jacamar,common
+53,White-eared Jacamar,Galbalcyrhynchus leucotis_White-eared Jacamar,common
+54,Great Jacamar,Jacamerops aureus_Great Jacamar,common
+55,Brown Jacamar,Brachygalba lugubris_Brown Jacamar,common
+56,White-chinned Jacamar,Galbula tombacea_White-chinned Jacamar,common
+57,Purplish Jacamar,Galbula chalcothorax_Purplish Jacamar,common
+58,Wire-tailed Manakin,Pipra filicauda_Wire-tailed Manakin,common
+60,Blue-crowned Manakin,Lepidothrix coronata_Blue-crowned Manakin,common
+61,Golden-headed Manakin,Ceratopipra erythrocephala_Golden-headed Manakin,common
+62,Blue-backed Manakin,Chiroxiphia pareola_Blue-backed Manakin,common
+63,White-Crowned Manakin,Pseudopipra pipra_White-crowned Manakin,common
+64,Blue-Rumped Manakin,Lepidothrix isidorei_Blue-rumped Manakin,common
+65,White-bearded Manakin,Manacus manacus_White-bearded Manakin,common
+66,Green Manakin,Cryptopipo holochlora_Green Manakin,common
+67,Dwarf Tyrant-Manakin,Tyranneutes stolzmanni_Dwarf Tyrant-Manakin,common
+68,Green Honeycreeper,Chlorophanes spiza_Green Honeycreeper,common
+69,Purple Honeycreeper,Cyanerpes caeruleus_Purple Honeycreeper,common
+70,Andean Cock-of-the-rock,Rupicola peruvianus_Andean Cock-of-the-rock,common
+72,Screaming Piha,Lipaugus vociferans_Screaming Piha,common
+73,Black-necked Red Cotinga,Phoenicircus nigricollis_Black-necked Red-Cotinga,common
+74,Spangled Cotinga,,none
+75,Purple-throated Fruitcrow,Querula purpurata_Purple-throated Fruitcrow,common
+76,Amazonian White-tailed Trogon,Trogon viridis_Green-backed Trogon,scientific
+77,Violaceous Trogon,Trogon ramonianus_Amazonian Trogon,alias
+78,Black-throated Trogon,Trogon rufus_Black-throated Trogon,common
+79,Blue-crowned Trogon,Trogon curucui_Blue-crowned Trogon,common
+80,Collared Trogon,Trogon collaris_Collared Trogon,common
+81,Black-tailed Trogon,Trogon melanurus_Black-tailed Trogon,common
+82,Pavonine Quetzal,Pharomachrus pavoninus_Pavonine Quetzal,common
+83,Black-throated Brilliant,,none
+84,Napo Sabrewing,,none
+85,Brown Violetear,Colibri delphinae_Brown Violetear,common
+86,Reddish Hermit,Phaethornis ruber_Reddish Hermit,common
+87,Black-throated Hermit,Phaethornis atrimentalis_Black-throated Hermit,common
+88,Long-billed Starthroat,Heliomaster longirostris_Long-billed Starthroat,common
+89,WIre-crested Thorntail,,none
+90,Black-eared Fairy,Heliothryx auritus_Black-eared Fairy,common
+91,Blue-tufted Starthroat (Heliomaster furcifer),,none
+92,Fiery Topaz,Topaza pyra_Fiery Topaz,common
+93,White-necked Jacobin,Florisuga mellivora_White-necked Jacobin,common
+94,Buff-tailed Sicklebill,,none
+95,Great-billed Hermit,Phaethornis malaris_Great-billed Hermit,common
+96,Olive-spotted Hummingbird,Talaphorus chlorocercus_Olive-spotted Hummingbird,common
+97,Straight-billed Hermit,Phaethornis bourcieri_Straight-billed Hermit,common
+98,Rufous-breasted Hermit,Glaucis hirsutus_Rufous-breasted Hermit,common
+99,White-bearded Hermit,Phaethornis hispidus_White-bearded Hermit,common
+100,Pale-tailed Barbthroat,Threnetes leucurus_Pale-tailed Barbthroat,common
+101,Amazilia_lactea,Chionomesa lactea_Sapphire-spangled Emerald,alias
+102,Spangled Coquette,,none
+103,Rufous-crested Coquette,,none
+104,Festive Coquette,,none
+105,Black-bellied Thorntail,,none
+106,Purple-throated Woodstar,,none
+107,Gray-breasted Sabrewing,Campylopterus largipennis_Gray-breasted Sabrewing,common
+108,Glittering-throated Emerald,Chionomesa fimbriata_Glittering-throated Emerald,common
+109,Black-throated Mango,Anthracothorax nigricollis_Black-throated Mango,common
+110,Gould's Jewelfront,,none
+112,Many-spotted Hummingbird,,none
+113,Golden-tailed Sapphire,Chrysuronia oenone_Golden-tailed Sapphire,common
+114,Rufous-throated Sapphire,Hylocharis sapphirina_Rufous-throated Sapphire,common
+115,White-chinned Sapphire,Chlorestes cyanus_White-chinned Sapphire,common
+116,Blue-tailed Emerald,Chlorostilbon mellisugus_Blue-tailed Emerald,common
+117,Magpie Tanager,Cissopis leverianus_Magpie Tanager,common
+118,Bay-headed Tanager,Tangara gyrola_Bay-headed Tanager,common
+119,Gray-headed Tanager,Eucometis penicillata_Gray-headed Tanager,common
+120,Scarlet-browed Tanager,Heterospingus xanthopygius_Scarlet-browed Tanager,common
+121,Flame-crested Tanager,Loriotus cristatus_Flame-crested Tanager,common
+122,Fulvous-crested Tanager,Tachyphonus surinamus_Fulvous-crested Tanager,common
+123,Swallow Tanager,Tersina viridis_Swallow Tanager,common
+124,Opal-crowned Tanager,,none
+125,Turquoise Tanager,Tangara mexicana_Turquoise Tanager,common
+126,Masked Tanager,Stilpnia nigrocincta_Masked Tanager,common
+127,Opal-rumped Tanager,Tangara velia_Opal-rumped Tanager,common
+128,Yellow-bellied Tanager,,none
+129,Paradise Tanager,Tangara chilensis_Paradise Tanager,common
+130,Palm Tanager,Thraupis palmarum_Palm Tanager,common
+131,Blue-gray Tanager,Thraupis episcopus_Blue-gray Tanager,common
+132,Silver-beaked Tanager,Ramphocelus carbo_Silver-beaked Tanager,common
+133,Masked Crimson Tanager,Ramphocelus nigrogularis_Masked Crimson Tanager,common
+134,Orange-backed Troupial,Icterus croconotus_Orange-backed Troupial,common
+135,Red-capped Cardinal,Paroaria gularis_Red-capped Cardinal,common
+136,Violaceous Jay,Cyanocorax violaceus_Violaceous Jay,common
+137,Gilded Barbet,Capito auratus_Gilded Barbet,common
+138,Five-colored Barbet,Capito quinticolor_Five-colored Barbet,common
+139,Lemon-throated Barbet,Eubucco richardsoni_Lemon-throated Barbet,common
+140,Yellow Warbler,Setophaga petechia_Yellow Warbler,common
+141,Blackpoll Warbler,Setophaga striata_Blackpoll Warbler,common
+142,Cerulean Warbler,Setophaga cerulea_Cerulean Warbler,common
+143,Mourning Warbler,Geothlypis philadelphia_Mourning Warbler,common
+144,Giant Cowbird,Molothrus oryzivorus_Giant Cowbird,common
+145,Smooth-billed Ani,Crotophaga ani_Smooth-billed Ani,common
+146,Greater Ani,Crotophaga major_Greater Ani,common
+147,Black-capped Donacobius,Donacobius atricapilla_Black-capped Donacobius,common
+148,Squirrel Cuckoo,Piaya cayana_Squirrel Cuckoo,common
+149,Gray-capped Cuckoo,,none
+150,Yellow-billed Cuckoo,Coccyzus americanus_Yellow-billed Cuckoo,common
+151,Black-bellied Cuckoo,Piaya melanogaster_Black-bellied Cuckoo,common
+152,Rufous-vented Ground-Cuckoo,Neomorphus geoffroyi_Rufous-vented Ground-Cuckoo,common
+153,Caqueta Seedeater,Sporophila murallae_Caqueta Seedeater,common
+154,Lined Seedeater,Sporophila lineola_Lined Seedeater,common
+155,Lesson's Seedeater,Sporophila bouvronides_Lesson's Seedeater,common
+156,Black-and-white Seedeater,Sporophila luctuosa_Black-and-white Seedeater,common
+157,Lesser Seed-Finch,Sporophila angolensis_Chestnut-bellied Seed-Finch,alias
+158,Chestnut-bellied Seedeater,Sporophila castaneiventris_Chestnut-bellied Seedeater,common
+159,Blue Grosbeak,Passerina caerulea_Blue Grosbeak,common
+160,Black-Billed Seed-Finch,Sporophila atrirostris_Black-billed Seed-Finch,common
+161,Large-billed Seed-Finch,Sporophila crassirostris_Large-billed Seed-Finch,common
+162,Slate-colored Seedeater,Sporophila schistacea_Slate-colored Seedeater,common
+163,Yellow-Bellied Seedeater,Sporophila nigricollis_Yellow-bellied Seedeater,common
+164,Black-backed Grosbeak,Pheucticus aureoventris_Black-backed Grosbeak,common
+165,Yellow-shouldered Grosbeak,Parkerthraustes humeralis_Yellow-shouldered Grosbeak,common
+166,Slate-colored Grosbeak,Saltator grossus_Slate-colored Grosbeak,common
+167,Orange-billed Sparrow,Arremon aurantiirostris_Orange-billed Sparrow,common
+168,Yellow-browed Sparrow,Ammodramus aurifrons_Yellow-browed Sparrow,common
+169,Blue-black Grassquit,Volatinia jacarina_Blue-black Grassquit,common
+170,Yellow-faced Grassquit,Tiaris olivaceus_Yellow-faced Grassquit,common
+171,Bobolink,Dolichonyx oryzivorus_Bobolink,common
+172,Red-breasted Blackbird,Leistes militaris_Red-breasted Meadowlark,alias
+173,Chestnut-vented Conebill,Conirostrum speciosum_Chestnut-vented Conebill,common
+174,Grayish Saltator,Saltator coerulescens_Blue-gray Saltator,alias
+175,Buff-throated Saltator,Saltator maximus_Buff-throated Saltator,common
+176,Ruddy Pigeon,Patagioenas subvinacea_Ruddy Pigeon,common
+177,Plumbeous Pigeon,Patagioenas plumbea_Plumbeous Pigeon,common
+178,Pale-vented Pigeon,Patagioenas cayennensis_Pale-vented Pigeon,common
+179,White-tipped Dove,Leptotila verreauxi_White-tipped Dove,common
+180,Blue Ground-Dove,Claravis pretiosa_Blue Ground Dove,common
+181,Ruddy Quail-Dove,Geotrygon montana_Ruddy Quail-Dove,common
+182,Sapphire Quail-Dove,,none
+183,Black-tailed Titya,Tityra cayana_Black-tailed Tityra,scientific
+184,Masked Tityra,Tityra semifasciata_Masked Tityra,common
+185,Blue-crowned Trogon,Trogon curucui_Blue-crowned Trogon,common
+186,White-chested Puffbird,Malacoptila fusca_White-chested Puffbird,common
+187,Collared Puffbird,Bucco capensis_Collared Puffbird,common
+188,Lanceolated Monklet,Micromonacha lanceolata_Lanceolated Monklet,common
+189,White-necked Puffbird,Notharchus hyperrhynchus_White-necked Puffbird,common
+190,Yellow-billed Nunbird,Monasa flavirostris_Yellow-billed Nunbird,common
+191,Black-fronted Nunbird,Monasa nigrifrons_Black-fronted Nunbird,common
+192,Swallow-winged Puffbird,Chelidoptera tenebrosa_Swallow-winged Puffbird,common
+193,Rufous Motmot,Baryphthengus martii_Rufous Motmot,common
+194,Broad-billed Motmot,Electron platyrhynchum_Broad-billed Motmot,common
+195,Blue-crowned Motmot,Momotus momota_Amazonian Motmot,scientific
+196,Eastern Wood-Pewee,Contopus virens_Eastern Wood-Pewee,common
+197,White-lored Tyrannulet,Ornithion inerme_White-lored Tyrannulet,common
+198,Olive-sided Flycatcher,Contopus cooperi_Olive-sided Flycatcher,common
+199,Eastern Sirystes,Sirystes sibilator_Sibilant Sirystes,scientific
+200,Crowned Slaty-Flycatcher,Empidonomus aurantioatrocristatus_Crowned Slaty Flycatcher,common
+201,Amazonian Scrub-Flycatcher,Sublegatus obscurior_Amazonian Scrub-Flycatcher,common
+202,White-Fronted Tyrannulet,,none
+203,Sooty-Headed Tyrannulet,Phyllomyias griseiceps_Sooty-headed Tyrannulet,common
+204,Olive-Sided Flycatcher,Contopus cooperi_Olive-sided Flycatcher,common
+205,Yellow-crowned Tyrannulet,Tyrannulus elatus_Yellow-crowned Tyrannulet,common
+206,Slender-footed Tyrannulet,Zimmerius gracilipes_Slender-footed Tyrannulet,common
+207,White-chested Puffbird,Malacoptila fusca_White-chested Puffbird,common
+208,Golden-Faced Tyrannulet,Zimmerius chrysops_Golden-faced Tyrannulet,common
+209,Yellow-browed Tody-Flycatcher,Todirostrum chrysocrotaphum_Yellow-browed Tody-Flycatcher,common
+211,Black-fronted Nunbird,Monasa nigrifrons_Black-fronted Nunbird,common
+212,White-fronted Nunbird,Monasa morphoeus_White-fronted Nunbird,common
+213,Fuscous Flycatcher,Cnemotriccus fuscatus_Fuscous Flycatcher,common
+214,Ruddy-tailed Flycatcher,Terenotriccus erythrurus_Ruddy-tailed Flycatcher,common
+215,Bran-colored Flycatcher,Myiophobus fasciatus_Bran-colored Flycatcher,common
+216,Dusky-capped Flycatcher,Myiarchus tuberculifer_Dusky-capped Flycatcher,common
+217,Sepia-capped Flycatcher,Leptopogon amaurocephalus_Sepia-capped Flycatcher,common
+218,Dusky-chested Flycatcher,Myiozetetes luteiventris_Dusky-chested Flycatcher,common
+219,Gray-capped Flycatcher,Myiozetetes granadensis_Gray-capped Flycatcher,common
+220,Sulphury Flycatcher,Tyrannopsis sulphurea_Sulphury Flycatcher,common
+221,Black-tailed Flycatcher,Myiobius atricaudus_Black-tailed Flycatcher,common
+222,Whiskered Flycatcher,Myiobius barbatus_Whiskered Flycatcher,common
+223,Tropical Kingbird,Tyrannus melancholicus_Tropical Kingbird,common
+224,Lesser Kiskadee,Pitangus lictor_Lesser Kiskadee,common
+225,Yellow-throated Flycatcher,Conopias parvus_Yellow-throated Flycatcher,common
+226,Social Flycatcher,Myiozetetes similis_Social Flycatcher,common
+227,Variegated Flycatcher,Empidonomus varius_Variegated Flycatcher,common
+228,Piratic Flycatcher,Legatus leucophaius_Piratic Flycatcher,common
+229,Sulphur-bellied Flycatcher,Myiodynastes luteiventris_Sulphur-bellied Flycatcher,common
+230,Streaked Flycatcher,Myiodynastes maculatus_Streaked Flycatcher,common
+231,Fork-tailed Flycatcher,Tyrannus savana_Fork-tailed Flycatcher,common
+232,Amazonian Royal-Flycatcher,Onychorhynchus coronatus_Royal Flycatcher,scientific
+233,Lafresnaye's Piculet,Picumnus lafresnayi_Lafresnaye's Piculet,common
+234,Plain-breasted Piculet,,none
+235,Little Woodpecker,Dryobates passerinus_Little Woodpecker,common
+236,Golden-olive Woodpecker,Colaptes rubiginosus_Golden-olive Woodpecker,common
+237,Yellow-vented Woodpecker,Dryobates dignus_Yellow-vented Woodpecker,common
+238,White-throated Woodpecker,Piculus leucolaemus_White-throated Woodpecker,common
+239,Red-stained Woodpecker,Dryobates affinis_Red-stained Woodpecker,common
+240,Yellow-throated Woodpecker,Piculus flavigula_Yellow-throated Woodpecker,common
+241,Yellow-tufted Woodpecker,Melanerpes cruentatus_Yellow-tufted Woodpecker,common
+242,Scale-breasted Woodpecker,Celeus grammicus_Scale-breasted Woodpecker,common
+243,Rufous-headed Woodpecker,Celeus spectabilis_Rufous-headed Woodpecker,common
+244,Chestnut Woodpecker,Celeus elegans_Chestnut Woodpecker,common
+245,Cream-colored Woodpecker,Celeus flavus_Cream-colored Woodpecker,common
+246,Ringed Woodpecker,Celeus torquatus_Ringed Woodpecker,common
+247,Powerful Woodpecker,Campephilus pollens_Powerful Woodpecker,common
+248,Crimson-crested Woodpecker,Campephilus melanoleucos_Crimson-crested Woodpecker,common
+249,Lineated Woodpecker,Dryocopus lineatus_Lineated Woodpecker,common
+250,Red-necked Woodpecker,Campephilus rubricollis_Red-necked Woodpecker,common
+251,Blackish Nightjar,Nyctipolus nigrescens_Blackish Nightjar,common
+252,Short-tailed Nighthawk,Lurocalis semitorquatus_Short-tailed Nighthawk,common
+253,Ocellated Poorwill,Nyctiphrynus ocellatus_Ocellated Poorwill,common
+254,Pauraque,Nyctidromus albicollis_Common Pauraque,alias
+255,Nacunda Nighthawk,Chordeiles nacunda_Nacunda Nighthawk,common
+256,Ladder-tailed Nightjar,Hydropsalis climacocerca_Ladder-tailed Nightjar,common
+257,Sand-colored Nighthawk,,none
+258,Common Nighthawk,Chordeiles minor_Common Nighthawk,common
+259,Striped Owl,Asio clamator_Striped Owl,common
+260,Crested Owl,Lophostrix cristata_Crested Owl,common
+261,Tropical Screech-Owl,Megascops choliba_Tropical Screech-Owl,common
+262,Tawny-bellied Screech-Owl,Megascops watsonii_Tawny-bellied Screech-Owl,common
+263,Spectacled Owl,Pulsatrix perspicillata_Spectacled Owl,common
+264,Mottled Owl,Ciccaba virgata_Mottled Owl,common
+265,Ferruginous Pygmy-Owl,Glaucidium brasilianum_Ferruginous Pygmy-Owl,common
+266,Black-banded Owl,Ciccaba huhula_Black-banded Owl,common
+267,Great Potoo,Nyctibius grandis_Great Potoo,common
+268,Common Potoo,Nyctibius griseus_Common Potoo,common
+269,Long-tailed Potoo,Nyctibius aethereus_Long-tailed Potoo,common
+270,Harpy Eagle,Harpia harpyja_Harpy Eagle,common
+271,Crested Eagle,Morphnus guianensis_Crested Eagle,common
+272,Ornate Hawk-Eagle,Spizaetus ornatus_Ornate Hawk-Eagle,common
+273,Gray-bellied Hawk,Accipiter poliogaster_Gray-bellied Hawk,common
+274,Black Hawk-Eagle,Spizaetus tyrannus_Black Hawk-Eagle,common
+275,Great Black-Hawk,Buteogallus urubitinga_Great Black Hawk,common
+276,Slate-colored Hawk,Buteogallus schistaceus_Slate-colored Hawk,common
+277,Black Caracara,Daptrius ater_Black Caracara,common
+278,Red-throated Caracara,Ibycter americanus_Red-throated Caracara,common
+279,Osprey,Pandion haliaetus_Osprey,common
+280,Crane Hawk,Geranospiza caerulescens_Crane Hawk,common
+281,Plumbeous Kite,Ictinia plumbea_Plumbeous Kite,common
+282,Swallow-tailed Kite,Elanoides forficatus_Swallow-tailed Kite,common
+283,Slender-billed Kite,Helicolestes hamatus_Slender-billed Kite,common
+284,Hook-billed Kite,Chondrohierax uncinatus_Hook-billed Kite,common
+285,Black-and-white Hawk-Eagle,Spizaetus melanoleucus_Black-and-white Hawk-Eagle,common
+286,Gray-headed Kite,Leptodon cayanensis_Gray-headed Kite,common
+287,Black-faced Hawk,Leucopternis melanops_Black-faced Hawk,common
+288,White Hawk,Pseudastur albicollis_White Hawk,common
+289,Short-tailed Hawk,Buteo brachyurus_Short-tailed Hawk,common
+290,Bat Falcon,Falco rufigularis_Bat Falcon,common
+291,Bicolored Hawk,Accipiter bicolor_Bicolored Hawk,common
+292,Roadside Hawk,Rupornis magnirostris_Roadside Hawk,common
+293,Double-toothed Kite,Harpagus bidentatus_Double-toothed Kite,common
+294,Tiny Hawk,Accipiter superciliosus_Tiny Hawk,common
+295,Collared Forest-Falcon,Micrastur semitorquatus_Collared Forest-Falcon,common
+296,Buckley's Forest-Falcon,Micrastur buckleyi_Buckley's Forest-Falcon,common
+297,Barred Forest-Falcon,Micrastur ruficollis_Barred Forest-Falcon,common
+298,Lined Forest-Falcon,Micrastur gilvicollis_Lined Forest-Falcon,common
+299,Slaty-backed Forest-Falcon,Micrastur mirandollei_Slaty-backed Forest-Falcon,common
+300,Laughing Falcon,Herpetotheres cachinnans_Laughing Falcon,common
+302,Turkey Vulture,Cathartes aura_Turkey Vulture,common
+304,Black Vulture,Coragyps atratus_Black Vulture,common
+305,White-banded Swallow,Atticora fasciata_White-banded Swallow,common
+306,White-winged Swallow,Tachycineta albiventer_White-winged Swallow,common
+307,Chimney Swift,Chaetura pelagica_Chimney Swift,common
+308,Pale-rumped Swift,,none
+309,White-chinned Swift,,none
+310,White-chested Swift,,none
+311,Gray-rumped Swift,Chaetura cinereiventris_Gray-rumped Swift,common
+312,Chapman's Swift,Chaetura chapmani_Chapman's Swift,common
+313,Chestnut-collared Swift,Streptoprocne rutila_Chestnut-collared Swift,common
+314,White-collared Swift,Streptoprocne zonaris_White-collared Swift,common
+315,Lesser Swallow-tailed Swift,,none
+316,Neotropical Palm-Swift,Tachornis squamata_Fork-tailed Palm-Swift,alias
+317,Black-crowned Night-Heron,Nycticorax nycticorax_Black-crowned Night-Heron,common
+318,Capped Heron,,none
+319,Cocoi Heron,Ardea cocoi_Cocoi Heron,common
+320,Great Egret,Ardea alba_Great Egret,common
+321,Snowy Egret,Egretta thula_Snowy Egret,common
+322,Cattle Egret,Bubulcus ibis_Cattle Egret,common
+323,Striated Heron,Butorides striata_Striated Heron,common
+324,Least Bittern,Ixobrychus exilis_Least Bittern,common
+325,Rufescent Tiger-Heron,Tigrisoma lineatum_Rufescent Tiger-Heron,common
+326,Zigzag Heron,Zebrilus undulatus_Zigzag Heron,common
+327,Agami Heron,,none
+328,Little Blue Heron,Egretta caerulea_Little Blue Heron,common
+329,Boat-billed Heron,Cochlearius cochlearius_Boat-billed Heron,common
+330,Roseate Spoonbill,Platalea ajaja_Roseate Spoonbill,common
+331,Wood Stork,Mycteria americana_Wood Stork,common
+332,Jabiru,Jabiru mycteria_Jabiru,common
+333,Green Ibis,Mesembrinibis cayennensis_Green Ibis,common
+334,Limpkin,Aramus guarauna_Limpkin,common
+335,Muscovy Duck,Cairina moschata_Muscovy Duck,common
+336,Orinoco Goose,Oressochen jubatus_Orinoco Goose,common
+337,Blue-winged Teal,Spatula discors_Blue-winged Teal,common
+338,Least Grebe,Tachybaptus dominicus_Least Grebe,common
+339,Black-bellied Whistling-Duck,Dendrocygna autumnalis_Black-bellied Whistling-Duck,common
+340,Sungrebe,Heliornis fulica_Sungrebe,common
+341,Silvery Grebe,Podiceps occipitalis_Silvery Grebe,common
+342,Pied-billed Grebe,Podilymbus podiceps_Pied-billed Grebe,common
+343,Anhinga,Anhinga anhinga_Anhinga,common
+344,Neotropical Cormorant,Nannopterum brasilianum_Neotropic Cormorant,alias
+345,Sunbittern,Eurypyga helias_Sunbittern,common
+346,Large-billed Tern,Phaetusa simplex_Large-billed Tern,common
+347,Ringed Kingfisher,Megaceryle torquata_Ringed Kingfisher,common
+348,Amazon Kingfisher,Chloroceryle amazona_Amazon Kingfisher,common
+349,Green Kingfisher,Chloroceryle americana_Green Kingfisher,common
+350,Green-and-rufous Kingfisher,Chloroceryle inda_Green-and-rufous Kingfisher,common
+351,Collared Plover,Charadrius collaris_Collared Plover,common
+352,Pied Plover,Vanellus cayanus_Pied Lapwing,alias
+353,Pectoral Sandpiper,Calidris melanotos_Pectoral Sandpiper,common
+354,Solitary Sandpiper,Tringa solitaria_Solitary Sandpiper,common
+355,Black-and-white Antbird,Myrmochanes hemileucus_Black-and-white Antbird,common
+356,Greater Yellowlegs,Tringa melanoleuca_Greater Yellowlegs,common
+357,Least Sandpiper,Calidris minutilla_Least Sandpiper,common
+358,Sanderling,Calidris alba_Sanderling,common
+359,Spotted Sandpiper,Actitis macularius_Spotted Sandpiper,common
+360,Wandering Tattler,Tringa incana_Wandering Tattler,common
+361,Upland Sandpiper,Bartramia longicauda_Upland Sandpiper,common
+362,Southern Lapwing,Vanellus chilensis_Southern Lapwing,common
+363,Azure Gallinule,Porphyrio flavirostris_Azure Gallinule,common
+364,Purple Gallinule,Porphyrio martinica_Purple Gallinule,common
+365,Wattled Jacana,Jacana jacana_Wattled Jacana,common
+366,Chestnut-headed Crake,Anurolimnas castaneiceps_Chestnut-headed Crake,common
+367,Uniform Crake,Amaurolimnas concolor_Uniform Crake,common
+368,Black-banded Crake,Anurolimnas fasciatus_Black-banded Crake,common
+369,Gray-breasted Crake,Laterallus exilis_Gray-breasted Crake,common
+370,Gray-necked Wood-Rail,Aramides cajaneus_Gray-cowled Wood-Rail,alias
+371,Red-winged Wood-Rail,,none
+372,Buff-throated Woodcreeper,Xiphorhynchus guttatus_Buff-throated Woodcreeper,common
+373,Curve-billed Scythebill,Campylorhamphus procurvoides_Curve-billed Scythebill,common
+374,Black-tailed Leaftosser,Sclerurus caudacutus_Black-tailed Leaftosser,common
+375,Scaly-throated Leaftosser,Sclerurus guatemalensis_Scaly-throated Leaftosser,common
+376,Red-billed Scythebill,Campylorhamphus trochilirostris_Red-billed Scythebill,common
+377,Wedge-billed Woodcreeper,Glyphorynchus spirurus_Wedge-billed Woodcreeper,common
+378,Slender-billed Xenops,Xenops tenuirostris_Slender-billed Xenops,common
+379,Plain Xenops,Xenops minutus_Plain Xenops,common
+380,Ruddy Foliage-Gleaner,Clibanornis rubiginosus_Ruddy Foliage-gleaner,common
+381,Ruddy Spinetail,Synallaxis rutilans_Ruddy Spinetail,common
+382,Buff-throated Foliage-gleaner,Automolus ochrolaemus_Buff-throated Foliage-gleaner,common
+383,Rufous-Rumped Foliage-Gleaner,Philydor erythrocercum_Rufous-rumped Foliage-gleaner,common
+384,Chestnut-winged Foliage-gleaner,Dendroma erythroptera_Chestnut-winged Foliage-gleaner,common
+385,Rufous-Tailed Foliage-Gleaner,Anabacerthia ruficaudata_Rufous-tailed Foliage-gleaner,common
+386,Rufous-tailed Xenops,Microxenops milleri_Rufous-tailed Xenops,common
+387,Speckled Spinetail,Cranioleuca gutturata_Speckled Spinetail,common
+388,Plain Softail,Thripophaga fusciceps_Plain Softtail,scientific
+389,Parker's Spinetail,Cranioleuca vulpecula_Parker's Spinetail,common
+390,Olive-backed Foliage-gleaner,Automolus infuscatus_Olive-backed Foliage-gleaner,common
+391,Chestnut-winged Hookbill,Ancistrops strigilatus_Chestnut-winged Hookbill,common
+392,Bamboo Foliage-Gleaner (Dusky-c,Anabazenops dorsalis_Dusky-cheeked Foliage-gleaner,alias
+393,Russet Antshrike,Thamnistes anabatinus_Russet Antshrike,common
+394,Cinnamon-rumped Foliage-gleaner,Philydor pyrrhodes_Cinnamon-rumped Foliage-gleaner,common
+395,Dusky Spinetail,Synallaxis moesta_Dusky Spinetail,common
+396,Plain-crowned Spinetail,Synallaxis gujanensis_Plain-crowned Spinetail,common
+397,White-bellied Spinetail,Mazaria propinqua_White-bellied Spinetail,common
+398,Eastern Woodhaunter,Automolus subulatus_Striped Woodhaunter,alias
+399,Dark-breasted Spinetail,Synallaxis albigularis_Dark-breasted Spinetail,common
+400,Thrush-like Wren,Campylorhynchus turdinus_Thrush-like Wren,common
+401,Rusty-belted Tapaculo,Liosceles thoracicus_Rusty-belted Tapaculo,common
+402,White-breasted Wood-Wren,Henicorhina leucosticta_White-breasted Wood-Wren,common
+403,Striated Antthrush,Chamaeza nobilis_Striated Antthrush,common
+404,Plain-winged Antshrike,Thamnophilus schistaceus_Plain-winged Antshrike,common
+405,Cinereous Antshrike,Thamnomanes caesius_Cinereous Antshrike,common
+406,Dusky-throated Antshrike,Thamnomanes ardesiacus_Dusky-throated Antshrike,common
+407,White-shouldered Antshrike,Thamnophilus aethiops_White-shouldered Antshrike,common
+408,Gray Antbird,Cercomacra cinerascens_Gray Antbird,common
+409,Black-throated Antbird,Myrmophylax atrothorax_Black-throated Antbird,common
+410,Silvered Antbird,Sclateria naevia_Silvered Antbird,common
+411,White-flanked Antwren,Myrmotherula axillaris_White-flanked Antwren,common
+412,Black-chinned Antbird,Hypocnemoides melanopogon_Black-chinned Antbird,common
+413,Warbling Antbird,Hypocnemis peruviana_Peruvian Warbling-Antbird,alias
+414,Spot-backed Antbird (varzea),Hylophylax naevius_Spot-backed Antbird,scientific
+415,Ornate Antwren,Epinecrophylla ornata_Ornate Stipplethroat,scientific
+416,Scale-backed Antbird,Willisornis poecilinotus_Common Scale-backed Antbird,alias
+417,Black Antbird,Cercomacroides serva_Black Antbird,common
+418,Blackish Antbird,Cercomacroides nigrescens_Blackish Antbird,common
+419,Black-faced Antbird,Myrmoborus myotherinus_Black-faced Antbird,common
+420,Lunulated Antbird,Oneillornis lunulatus_Lunulated Antbird,common
+421,Black-headed Antthrush,Formicarius nigricapillus_Black-headed Antthrush,common
+422,Sooty Antbird,Hafferia fortis_Sooty Antbird,common
+423,Plumbeous Antbird,Myrmelastes hyperythrus_Plumbeous Antbird,common
+424,Rufous-capped Antthrush,Formicarius colma_Rufous-capped Antthrush,common
+425,Hairy-crested Antbird,Rhegmatorhina melanosticta_Hairy-crested Antbird,common
+426,Bicolored Antbird,Gymnopithys bicolor_Bicolored Antbird,common
+427,Cocha Antshrike,Thamnophilus praecox_Cocha Antshrike,common
+428,White-shouldered Antbird,Akletos melanoceps_White-shouldered Antbird,common
+429,Great Antshrike,Taraba major_Great Antshrike,common
+430,Castelnau's Antshrike,Thamnophilus cryptoleucus_Castelnau's Antshrike,common
+431,Giant Antpitta,Grallaria gigantea_Giant Antpitta,common
+432,White-bellied Antpitta,Grallaria hypoleuca_White-bellied Antpitta,common
+433,Barred Antshrike,Thamnophilus doliatus_Barred Antshrike,common
+434,Fasciated Antshrike,Cymbilaimus lineatus_Fasciated Antshrike,common
+435,Undulated Antshrike,Frederickena unduliger_Undulated Antshrike,common
+436,White-plumed Antbird,Pithys albifrons_White-plumed Antbird,common
+437,White-browed Antbird,Myrmoborus leucophrys_White-browed Antbird,common
+438,Zimmer's Antbird - Northern Chestnut-tailed Antbird,Sciaphylax castanea_Zimmer's Antbird,alias
+439,Yellow-browed Antbird,Hypocnemis hypoxantha_Yellow-browed Antbird,common
+440,Pygmy Antwren,Myrmotherula brachyura_Pygmy Antwren,common
+441,Rufous-tailed Antwren,Epinecrophylla erythrura_Rufous-tailed Stipplethroat,scientific
+442,Alder Flycatcher,Empidonax alnorum_Alder Flycatcher,common
+443,Amazonian Barred-Woodcreeper,Dendrocolaptes certhia_Amazonian Barred-Woodcreeper,common
+444,Amazonian Streaked-Antwren,Myrmotherula multostriata_Amazonian Streaked-Antwren,common
+445,Andean Laniisoma,,none
+446,Ash-throated Gnateater,Conopophaga peruviana_Ash-throated Gnateater,common
+447,Ash-winged Antwren,Euchrepomis spodioptila_Ash-winged Antwren,common
+448,Baltimore Oriole,Icterus galbula_Baltimore Oriole,common
+449,Banded Antbird,Dichrozona cincta_Banded Antbird,common
+450,Band-tailed Oropendola,Cacicus latirostris_Band-tailed Cacique,alias
+451,Bananaquit,Coereba flaveola_Bananaquit,common
+452,Barn Swallow,Hirundo rustica_Barn Swallow,common
+453,Bicolored Conebill,Conirostrum bicolor_Bicolored Conebill,common
+454,Black Bushbird,Neoctantes niger_Black Bushbird,common
+455,Black-and-white Antbird,Myrmochanes hemileucus_Black-and-white Antbird,common
+456,Black-and-white Tody-Tyrant,Poecilotriccus capitalis_Black-and-white Tody-Flycatcher,alias
+457,Black-banded Woodcreeper,Dendrocolaptes picumnus_Black-banded Woodcreeper,common
+458,Black-capped Becard,Pachyramphus marginatus_Black-capped Becard,common
+459,Black-faced Antthrush,Formicarius analis_Black-faced Antthrush,common
+460,Black-faced Dacnis,Dacnis lineata_Black-faced Dacnis,common
+461,Black-spotted Bare-eye,Phlegopsis nigromaculata_Black-spotted Bare-eye,common
+462,Blue Dacnis,Dacnis cayana_Blue Dacnis,common
+463,Blue-and-white Swallow,Pygochelidon cyanoleuca_Blue-and-white Swallow,common
+464,Blue-black Grosbeak,Cyanoloxia rothschildii_Amazonian Grosbeak,alias
+465,Blue-naped Chlorophonia,Chlorophonia cyanea_Blue-naped Chlorophonia,common
+466,Bright-rumped Attila,Attila spadiceus_Bright-rumped Attila,common
+467,Brown Nunlet,Nonnula brunnea_Brown Nunlet,common
+468,Brown-chested Martin,Progne tapera_Brown-chested Martin,common
+469,Brownish Twistwing,Cnipodectes subbrunneus_Brownish Twistwing,common
+470,Brown-rumped Foliage-gleaner,Automolus melanopezus_Brown-rumped Foliage-gleaner,common
+471,Buff-breasted Wren,Cantorchilus leucotis_Buff-breasted Wren,common
+472,Buff-rumped Warbler,Myiothlypis fulvicauda_Buff-rumped Warbler,common
+473,Canada Warbler,Cardellina canadensis_Canada Warbler,common
+474,Chestnut-belted Gnateater,Conopophaga aurita_Chestnut-belted Gnateater,common
+475,Chestnut-capped Puffbird,Bucco macrodactylus_Chestnut-capped Puffbird,common
+476,Chestnut-crowned Becard,Pachyramphus castaneus_Chestnut-crowned Becard,common
+477,Chestnut-crowned Foliage-gleaner,Automolus rufipileatus_Chestnut-crowned Foliage-gleaner,common
+478,Chestnut-shouldered Antwren,Euchrepomis humeralis_Chestnut-shouldered Antwren,common
+479,Cinereous Mourner,Laniocera hypopyrra_Cinereous Mourner,common
+480,Cinnamon Attila,Attila cinnamomeus_Cinnamon Attila,common
+481,Cinnamon Neopipo,Neopipo cinnamomea_Cinnamon Manakin-Tyrant,alias
+482,Cinnamon-thraoted Woodcreeper,Dendrexetastes rufigula_Cinnamon-throated Woodcreeper,alias
+483,Citron-bellied Attila,Attila citriniventris_Citron-bellied Attila,common
+484,Cliff Swallow,Petrochelidon pyrrhonota_Cliff Swallow,common
+485,Coraya Wren,Pheugopedius coraya_Coraya Wren,common
+486,Crowned Slaty Flycatcher,Empidonomus aurantioatrocristatus_Crowned Slaty Flycatcher,common
+487,Dark-billed Cuckoo,Coccyzus melacoryphus_Dark-billed Cuckoo,common
+488,Southern Nightingale-Wren,Microcerculus marginatus_Scaly-breasted Wren,alias
+489,Dot-winged Antwren,Microrhopias quixensis_Dot-winged Antwren,common
+490,Double-banded Pygmy-Tyrant,Lophotriccus vitiosus_Double-banded Pygmy-Tyrant,common
+491,Drab Water-Tyrant,Ochthornis littoralis_Drab Water Tyrant,common
+492,Dugand's Antwren,Herpsilochmus dugandi_Dugand's Antwren,common
+493,Dusky-capped Greenlet,Pachysylvia hypoxantha_Dusky-capped Greenlet,common
+494,Ecuadorian Cacique,,none
+495,Elegant Woodcreeper,Xiphorhynchus elegans_Elegant Woodcreeper,common
+496,Forest Elaenia,Myiopagis gaimardii_Forest Elaenia,common
+497,Fulvous Shrike-Tanager,Lanio fulvus_Fulvous Shrike-Tanager,common
+498,Golden-green Woodpecker,Piculus chrysochloros_Golden-green Woodpecker,common
+499,Golden-crowned Spadebill,Platyrinchus coronatus_Golden-crowned Spadebill,common
+500,Golden-winged Tody-Flycatcher,Poecilotriccus calopterus_Golden-winged Tody-Flycatcher,common
+501,Gray Antwren,Myrmotherula menetriesii_Gray Antwren,common
+502,Gray Elaenia,Myiopagis caniceps_Gray Elaenia,common
+503,Gray Tinamou,Tinamus tao_Gray Tinamou,common
+504,Gray-breasted Martin,Progne chalybea_Gray-breasted Martin,common
+505,Gray-crowned Flatbill,Tolmomyias poliocephalus_Gray-crowned Flycatcher,alias
+506,Grayish Mourner,Rhytipterna simplex_Grayish Mourner,common
+507,Great Crested Flycatcher,Myiarchus crinitus_Great Crested Flycatcher,common
+508,Gray-cheeked Thrush,Catharus minimus_Gray-cheeked Thrush,common
+509,Guira Tanager,Hemithraupis guira_Guira Tanager,common
+510,Hauxwell's Thrush,Turdus hauxwelli_Hauxwell's Thrush,common
+512,House Wren,Troglodytes aedon_House Wren,common
+513,Large Elaenia,Elaenia spectabilis_Large Elaenia,common
+514,Lemon-chested Greenlet,Hylophilus thoracicus_Lemon-chested Greenlet,common
+515,Lesser Hornero,Furnarius minor_Lesser Hornero,common
+516,Lesser Wagtail-Tyrant,Stigmatura napensis_Lesser Wagtail-Tyrant,common
+517,Lineated Woodcreeper,Lepidocolaptes duidae_Duida Woodcreeper,alias
+519,Long-billed Gnatwren,Ramphocaenus melanurus_Long-billed Gnatwren,common
+520,Long-billed Woodcreeper,Nasica longirostris_Long-billed Woodcreeper,common
+521,Long-tailed Tyrant,Colonia colonus_Long-tailed Tyrant,common
+522,Long-tailed Woodcreeper,Deconychura longicauda_Long-tailed Woodcreeper,common
+523,Long-winged Antwren,Myrmotherula longipennis_Long-winged Antwren,common
+525,Mottle-backed Elaenia,Elaenia gigas_Mottle-backed Elaenia,common
+526,Moustached Antwren,Myrmotherula ignota_Moustached Antwren,common
+527,Musician Wren,Cyphorhinus arada_Musician Wren,common
+528,Ocellated Woodcreeper,Xiphorhynchus ocellatus_Ocellated Woodcreeper,common
+529,Ochre-striped Antpitta,Grallaria dignissima_Ochre-striped Antpitta,common
+530,Olivaceous Flatbill,Rhynchocyclus olivaceus_Olivaceous Flatbill,common
+531,Olivaceous Greenlet,Hylophilus olivaceus_Olivaceous Greenlet,common
+532,Olivaceous Woodcreeper,Sittasomus griseicapillus_Olivaceous Woodcreeper,common
+533,Olive-faced Flatbill,,none
+534,Orange-bellied Euphonia,Euphonia xanthogaster_Orange-bellied Euphonia,common
+535,Orange-breasted Falcon,Falco deiroleucus_Orange-breasted Falcon,common
+536,Orange-crested Manakin,Heterocercus aurantiivertex_Orange-crowned Manakin,alias
+537,Orange-fronted Plushcrown,Metopothrix aurantiaca_Orange-fronted Plushcrown,common
+538,Orange-headed Tanager,Thlypopsis sordida_Orange-headed Tanager,common
+539,Oriole Blackbird,Gymnomystax mexicanus_Oriole Blackbird,common
+540,Pale-eyed Blackbird,Agelasticus xanthophthalmus_Pale-eyed Blackbird,common
+541,Pied Puffbird,Notharchus tectus_Pied Puffbird,common
+543,Pink-throated Becard,Pachyramphus minor_Pink-throated Becard,common
+544,Plain-brown Woodcreeper,Dendrocincla fuliginosa_Plain-brown Woodcreeper,common
+545,Plain-throated Antwren,Isleria hauxwelli_Plain-throated Antwren,common
+546,Plum-throated Cotinga,,none
+547,Point-tailed Palmcreeper,Berlepschia rikeri_Point-tailed Palmcreeper,common
+548,Purple-throated Cotinga,,none
+549,Red-capped Manakin,Ceratopipra mentalis_Red-capped Manakin,common
+550,Red-crowned Ant-Tanager,Habia rubica_Red-crowned Ant-Tanager,common
+551,Reddish-winged Bare-eye,Phlegopsis erythroptera_Reddish-winged Bare-eye,common
+552,Red-eyed Vireo,Vireo olivaceus_Red-eyed Vireo,common
+553,Rio Suno Antwren,,none
+554,River Tyrannulet,Serpophaga hypoleuca_River Tyrannulet,common
+555,Riverside Tyrant,Knipolegus orenocensis_Riverside Tyrant,common
+556,Rufous-bellied Euphonia,Euphonia rufiventris_Rufous-bellied Euphonia,common
+558,Rufous-sided Crake,Laterallus melanophaius_Rufous-sided Crake,common
+559,Rufous-tailed Flatbill,Ramphotrigon ruficauda_Rufous-tailed Flatbill,common
+560,Rusty-fronted Tody-Flycatcher,Poecilotriccus latirostris_Rusty-fronted Tody-Flycatcher,common
+561,Sand Martin,Riparia riparia_Bank Swallow,alias
+562,Scaled Antpitta,Grallaria guatimalensis_Scaled Antpitta,common
+563,Scarlet Tanager,Piranga olivacea_Scarlet Tanager,common
+564,Scarlet-crowned Barbet,Capito aurovirens_Scarlet-crowned Barbet,common
+565,Shiny Cowbird,Molothrus bonariensis_Shiny Cowbird,common
+566,Short-crested Flycatcher,Myiarchus ferox_Short-crested Flycatcher,common
+567,Short-tailed Pygmy-Tyrant,Myiornis ecaudatus_Short-tailed Pygmy-Tyrant,common
+568,Slaty-capped Shrike-Vireo,Vireolanius leucotis_Slaty-capped Shrike-Vireo,common
+569,Small-billed Elaenia,Elaenia parvirostris_Small-billed Elaenia,common
+570,Southern Beardless-Tyrannulet,Camptostoma obsoletum_Southern Beardless-Tyrannulet,common
+571,Southern Martin,Progne elegans_Southern Martin,common
+572,Southern Nightingale-Wren,Microcerculus marginatus_Scaly-breasted Wren,alias
+573,Southern Rough-winged Swallow,Stelgidopteryx ruficollis_Southern Rough-winged Swallow,common
+574,Spot-breasted Woodpecker,Colaptes punctigula_Spot-breasted Woodpecker,common
+575,Spotted Tody-Flycatcher,Todirostrum maculatum_Spotted Tody-Flycatcher,common
+576,Spot-throated Woodcreeper,Certhiasomus stictolaemus_Spot-throated Woodcreeper,common
+577,Spot-winged Antbird,Myrmelastes leucostigma_Spot-winged Antbird,common
+578,Stipple-throated Antwren,Epinecrophylla haematonota_Rufous-backed Stipplethroat,alias
+579,Straight-billed Woodcreeper,Dendroplex picus_Straight-billed Woodcreeper,common
+580,Striolated Puffbird,Nystalus obamai_Western Striolated-Puffbird,alias
+581,Striped Woodcreeper,Xiphorhynchus obsoletus_Striped Woodcreeper,common
+582,Strong-billed Woodcreeper,Xiphocolaptes promeropirhynchus_Strong-billed Woodcreeper,common
+583,Summer Tanager,Piranga rubra_Summer Tanager,common
+584,Swainson's Flycatcher,Myiarchus swainsoni_Swainson's Flycatcher,common
+585,Swainson's Thrush,Catharus ustulatus_Swainson's Thrush,common
+586,Tawny-crowned Greenlet,Tunchiornis ochraceiceps_Tawny-crowned Greenlet,common
+587,Tawny-faced Gnatwren,Microbates cinereiventris_Tawny-faced Gnatwren,common
+588,Thick-billed Euphonia,Euphonia laniirostris_Thick-billed Euphonia,common
+590,Tropical Gnatcatcher,Polioptila plumbea_Tropical Gnatcatcher,common
+591,Varzea Schiffornis,Schiffornis major_Varzea Schiffornis,common
+592,Velvet-fronted Grackle,Lampropsar tanagrinus_Velvet-fronted Grackle,common
+593,White-fronted Nunbird,Monasa morphoeus_White-fronted Nunbird,common
+594,White-bellied Dacnis,,none
+595,White-browed Purpletuft,Iodopleura isabellae_White-browed Purpletuft,common
+596,White-chinned Woodcreeper,Dendrocincla merula_White-chinned Woodcreeper,common
+597,White-crested Spadebill,Platyrinchus platyrhynchos_White-crested Spadebill,common
+598,White-eyed Attila,Attila bolivianus_Dull-capped Attila,alias
+599,White-eyed Tody-Tyrant,Hemitriccus zosterops_White-eyed Tody-Tyrant,common
+600,White-headed Marsh-Tyrant,Arundinicola leucocephala_White-headed Marsh Tyrant,common
+601,White-lined Tanager,Tachyphonus rufus_White-lined Tanager,common
+602,White-lored Antpitta,Myrmothera fulviventris_White-lored Antpitta,common
+603,White-lored Euphonia,Euphonia chrysopasta_Golden-bellied Euphonia,alias
+604,White-necked Thrush,Turdus albicollis_White-necked Thrush,common
+605,White-shouldered Tanager,Loriotus luctuosus_White-shouldered Tanager,common
+606,White-thighed Swallow,Atticora tibialis_White-thighed Swallow,common
+607,White-throated Kingbird,Tyrannus albogularis_White-throated Kingbird,common
+608,White-winged Becard,Pachyramphus polychopterus_White-winged Becard,common
+609,Wing-banded Antbird,Myrmornis torquata_Wing-banded Antbird,common
+610,Wing-banded Wren,Microcerculus bambla_Wing-banded Wren,common
+611,Wing-barred Piprites,Piprites chloris_Wing-barred Piprites,common
+612,Yasuni Antwren,,none
+613,Yellow Tyrannulet,Capsiempis flaveola_Yellow Tyrannulet,common
+614,Yellow-backed Tanager,Hemithraupis flavicollis_Yellow-backed Tanager,common
+615,Yellow-bellied Dacnis,Dacnis flaviventer_Yellow-bellied Dacnis,common
+616,Yellow-crowned Elaenia,Myiopagis flavivertex_Yellow-crowned Elaenia,common
+617,Yellow-green Vireo,Vireo flavoviridis_Yellow-green Vireo,common
+618,Zimmer's Flatbill,Tolmomyias assimilis_Yellow-margined Flycatcher,alias

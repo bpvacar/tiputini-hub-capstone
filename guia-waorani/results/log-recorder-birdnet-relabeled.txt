@@ -1,0 +1,79 @@
+split=recorder selection=birdnet curated=all: 21 focal species, 20 with guide files; guide segments 2,459
+  without guide: ['Thamnophilus murinus']
+  Ceratopipra erythrocephala   guide  6  k=0 +guide 0.64  k=8 local 0.89 +guide 0.89 +guide± 0.95  (2 s)
+  Chiroxiphia pareola          guide  9  k=0 +guide 0.94  k=8 local 0.80 +guide 0.84 +guide± 0.93  (2 s)
+  Crypturellus variegatus      guide  3  k=0 +guide 0.97  k=8 local 1.00 +guide 1.00 +guide± 1.00  (4 s)
+  Cyanoloxia rothschildii      guide  5  k=0 +guide 0.83  k=8 local 1.00 +guide 0.98 +guide± 0.99  (6 s)
+  Daptrius ater                guide  6  k=0 +guide 0.94  k=8 local 0.97 +guide 0.97 +guide± 0.99  (7 s)
+  Dendrocolaptes certhia       guide  8  k=0 +guide 0.84  k=8 local 0.87 +guide 0.89 +guide± 0.95  (10 s)
+  Dendrocolaptes picumnus      guide  5  k=0 +guide 0.88  k=8 local 0.89 +guide 0.88 +guide± 0.93  (11 s)
+  Geotrygon montana            guide  3  k=0 +guide 0.53  k=8 local 0.80 +guide 0.80 +guide± 0.85  (12 s)
+  Glyphorynchus spirurus       guide  7  k=0 +guide 0.88  k=8 local 0.89 +guide 0.89 +guide± 0.95  (13 s)
+  Hafferia fortis              guide  5  k=0 +guide 0.69  k=8 local 0.78 +guide 0.80 +guide± 0.82  (15 s)
+  Ibycter americanus           guide  7  k=0 +guide 0.96  k=8 local 1.00 +guide 1.00 +guide± 1.00  (16 s)
+  Legatus leucophaius          guide  7  k=0 +guide 0.53  k=8 local 0.74 +guide 0.70 +guide± 0.81  (18 s)
+  Melanerpes cruentatus        guide  4  k=0 +guide 0.95  k=8 local 1.00 +guide 1.00 +guide± 0.99  (20 s)
+  Micrastur gilvicollis        guide  5  k=0 +guide 0.89  k=8 local 0.85 +guide 0.85 +guide± 0.89  (20 s)
+  Myrmoborus myotherinus       guide 10  k=0 +guide 0.36  k=8 local 0.48 +guide 0.51 +guide± 0.54  (21 s)
+  Nyctibius grandis            guide  4  k=0 +guide 1.00  k=8 local 1.00 +guide 1.00 +guide± 1.00  (22 s)
+  Patagioenas subvinacea       guide 10  k=0 +guide 1.00  k=8 local 1.00 +guide 1.00 +guide± 1.00  (23 s)
+  Pteroglossus pluricinctus    guide  4  k=0 +guide 1.00  k=8 local 0.99 +guide 0.99 +guide± 1.00  (25 s)
+  Thamnophilus schistaceus     guide  6  k=0 +guide 0.94  k=8 local 0.87 +guide 0.92 +guide± 0.94  (27 s)
+  Willisornis poecilinotus     guide  6  k=0 +guide 0.85  k=8 local 0.97 +guide 0.98 +guide± 0.97  (28 s)
+reproduces learning_curve.py: max |AP diff| = 1.11e-16 over 800 rows
+
+factory BirdNET on these 20 species: macro AP 0.963
+variant  +guide  +guide±  local
+k                              
+0         0.831    0.906    NaN
+1         0.850    0.902  0.793
+2         0.866    0.912  0.825
+4         0.880    0.916  0.862
+8         0.895    0.924  0.890
+paired AP difference vs local (species better/worse): {
+ "+guide": {
+  "1": {
+   "mean": 0.0574827003640617,
+   "better": 15,
+   "worse": 4
+  },
+  "2": {
+   "mean": 0.04121238840776382,
+   "better": 16,
+   "worse": 2
+  },
+  "4": {
+   "mean": 0.01726015109854093,
+   "better": 14,
+   "worse": 3
+  },
+  "8": {
+   "mean": 0.005045659412917766,
+   "better": 10,
+   "worse": 8
+  }
+ },
+ "+guide\u00b1": {
+  "1": {
+   "mean": 0.10932728408165208,
+   "better": 18,
+   "worse": 1
+  },
+  "2": {
+   "mean": 0.08725539613474373,
+   "better": 17,
+   "worse": 1
+  },
+  "4": {
+   "mean": 0.05418908764169648,
+   "better": 15,
+   "worse": 2
+  },
+  "8": {
+   "mean": 0.03449177077894325,
+   "better": 14,
+   "worse": 3
+  }
+ }
+}
+-> /Users/benjaminvaca/USFQ/tesis/guia-waorani/results/curve-recorder-birdnet-curated-all-birdnet-name-relabeled  (28 s)

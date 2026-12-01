@@ -1,0 +1,50 @@
+Labels loaded.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+Labels loaded.
+load_species_list_model
+/Users/benjaminvaca/USFQ/tesis/birdnet-amazon-pilot/.venv/lib/python3.11/site-packages/tensorflow/lite/python/interpreter.py:457: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+    TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+    
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+Meta model loaded.
+  100/3,158 files  2,863 windows  18 ms/window  ETA 26 min
+  200/3,158 files  6,651 windows  18 ms/window  ETA 29 min
+  300/3,158 files  8,984 windows  18 ms/window  ETA 25 min
+/Users/benjaminvaca/USFQ/tesis/guia-waorani/src/embed_guide.py:97: UserWarning: PySoundFile failed. Trying audioread instead.
+  y, _ = librosa.load(str(Path(args.audio) / name), sr=SR, mono=True,
+/Users/benjaminvaca/USFQ/tesis/birdnet-amazon-pilot/.venv/lib/python3.11/site-packages/librosa/core/audio.py:184: FutureWarning: librosa.core.audio.__audioread_load
+	Deprecated as of librosa version 0.10.0.
+	It will be removed in librosa version 1.0.
+  y, sr_native = __audioread_load(path, offset, duration, dtype)
+  400/3,158 files  12,018 windows  18 ms/window  ETA 24 min
+  500/3,158 files  15,596 windows  18 ms/window  ETA 24 min
+  600/3,158 files  20,050 windows  18 ms/window  ETA 25 min
+  700/3,158 files  24,293 windows  18 ms/window  ETA 25 min
+  800/3,158 files  27,329 windows  18 ms/window  ETA 24 min
+  900/3,158 files  29,866 windows  18 ms/window  ETA 22 min
+  1,000/3,158 files  32,125 windows  18 ms/window  ETA 20 min
+  1,100/3,158 files  34,341 windows  18 ms/window  ETA 19 min
+  1,200/3,158 files  36,589 windows  18 ms/window  ETA 18 min
+  1,300/3,158 files  38,609 windows  18 ms/window  ETA 16 min
+  1,400/3,158 files  40,533 windows  18 ms/window  ETA 15 min
+  1,500/3,158 files  43,596 windows  18 ms/window  ETA 14 min
+  1,600/3,158 files  47,851 windows  18 ms/window  ETA 14 min
+  1,700/3,158 files  52,627 windows  18 ms/window  ETA 13 min
+  1,800/3,158 files  57,267 windows  18 ms/window  ETA 13 min
+  1,900/3,158 files  61,770 windows  17 ms/window  ETA 12 min
+  2,000/3,158 files  64,437 windows  18 ms/window  ETA 11 min
+  2,100/3,158 files  66,767 windows  18 ms/window  ETA 10 min
+  2,200/3,158 files  69,255 windows  18 ms/window  ETA 9 min
+  2,300/3,158 files  71,779 windows  18 ms/window  ETA 8 min
+  2,400/3,158 files  73,901 windows  18 ms/window  ETA 7 min
+  2,500/3,158 files  76,416 windows  18 ms/window  ETA 6 min
+  2,600/3,158 files  78,502 windows  18 ms/window  ETA 5 min
+  2,700/3,158 files  80,769 windows  18 ms/window  ETA 4 min
+  2,800/3,158 files  83,203 windows  18 ms/window  ETA 3 min
+  2,900/3,158 files  85,382 windows  18 ms/window  ETA 2 min
+  3,000/3,158 files  88,853 windows  18 ms/window  ETA 1 min
+  3,100/3,158 files  92,372 windows  18 ms/window  ETA 1 min
+  3,158/3,158 files  94,082 windows  18 ms/window  ETA 0 min
+-> /Users/benjaminvaca/USFQ/tesis/guia-waorani/results/embeddings.npz: 3,158 files, 94,082 windows, 27.5 h, 1656 s; 0 failed

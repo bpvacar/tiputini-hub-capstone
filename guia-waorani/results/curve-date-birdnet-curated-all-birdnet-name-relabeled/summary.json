@@ -1,0 +1,200 @@
+{
+  "split": "date",
+  "selection": "birdnet",
+  "ks": [
+    0,
+    1,
+    2,
+    4,
+    8
+  ],
+  "seeds": 10,
+  "n_species": 47,
+  "species": [
+    "Amazona farinosa",
+    "Attila spadiceus",
+    "Automolus infuscatus",
+    "Campephilus melanoleucos",
+    "Ceratopipra erythrocephala",
+    "Chiroxiphia pareola",
+    "Cnipodectes subbrunneus",
+    "Crypturellus bartletti",
+    "Crypturellus cinereus",
+    "Crypturellus variegatus",
+    "Cyanocorax violaceus",
+    "Cyanoloxia rothschildii",
+    "Daptrius ater",
+    "Dendrexetastes rufigula",
+    "Dendrocolaptes certhia",
+    "Dendrocolaptes picumnus",
+    "Geotrygon montana",
+    "Glyphorynchus spirurus",
+    "Hafferia fortis",
+    "Herpsilochmus dugandi",
+    "Ibycter americanus",
+    "Isleria hauxwelli",
+    "Legatus leucophaius",
+    "Lepidocolaptes duidae",
+    "Lophostrix cristata",
+    "Lophotriccus vitiosus",
+    "Machaeropterus striolatus",
+    "Megascops watsonii",
+    "Melanerpes cruentatus",
+    "Micrastur gilvicollis",
+    "Monasa morphoeus",
+    "Myrmelastes leucostigma",
+    "Myrmoborus myotherinus",
+    "Notharchus hyperrhynchus",
+    "Nyctibius grandis",
+    "Patagioenas plumbea",
+    "Patagioenas subvinacea",
+    "Piaya cayana",
+    "Platyrinchus coronatus",
+    "Pyrilia barrabandi",
+    "Querula purpurata",
+    "Thamnophilus schistaceus",
+    "Tinamus major",
+    "Tyranneutes stolzmanni",
+    "Tyrannulus elatus",
+    "Willisornis poecilinotus",
+    "Xiphorhynchus elegans"
+  ],
+  "excluded_no_guide": [
+    "Myrmothera campanisona",
+    "Thamnophilus murinus"
+  ],
+  "birdnet_macro_ap": 0.9422476203759381,
+  "curve": [
+    {
+      "variant": "+guide",
+      "k": 0,
+      "macro_ap": 0.800718047101821,
+      "sd": 0.0
+    },
+    {
+      "variant": "+guide",
+      "k": 1,
+      "macro_ap": 0.8610180279221377,
+      "sd": 0.01015180711640143
+    },
+    {
+      "variant": "+guide",
+      "k": 2,
+      "macro_ap": 0.8834368957031149,
+      "sd": 0.007813107082923293
+    },
+    {
+      "variant": "+guide",
+      "k": 4,
+      "macro_ap": 0.9145314894994808,
+      "sd": 0.006955494496393931
+    },
+    {
+      "variant": "+guide",
+      "k": 8,
+      "macro_ap": 0.9348337751792799,
+      "sd": 0.0029464188243722303
+    },
+    {
+      "variant": "+guide\u00b1",
+      "k": 0,
+      "macro_ap": 0.9010907108112796,
+      "sd": 0.0
+    },
+    {
+      "variant": "+guide\u00b1",
+      "k": 1,
+      "macro_ap": 0.9108258080250689,
+      "sd": 0.004785917118167727
+    },
+    {
+      "variant": "+guide\u00b1",
+      "k": 2,
+      "macro_ap": 0.9211517868627468,
+      "sd": 0.0036777337603005823
+    },
+    {
+      "variant": "+guide\u00b1",
+      "k": 4,
+      "macro_ap": 0.9309792675993525,
+      "sd": 0.003501663743324267
+    },
+    {
+      "variant": "+guide\u00b1",
+      "k": 8,
+      "macro_ap": 0.9424101220767115,
+      "sd": 0.002519009529094312
+    },
+    {
+      "variant": "local",
+      "k": 1,
+      "macro_ap": 0.7727758522500693,
+      "sd": 0.021363187471107426
+    },
+    {
+      "variant": "local",
+      "k": 2,
+      "macro_ap": 0.8428648880413911,
+      "sd": 0.009774256287744873
+    },
+    {
+      "variant": "local",
+      "k": 4,
+      "macro_ap": 0.9025138753201304,
+      "sd": 0.010494793035478045
+    },
+    {
+      "variant": "local",
+      "k": 8,
+      "macro_ap": 0.9310646730339954,
+      "sd": 0.003422445477598341
+    }
+  ],
+  "paired_vs_local": {
+    "+guide": {
+      "1": {
+        "mean": 0.08824217567206848,
+        "better": 44,
+        "worse": 3
+      },
+      "2": {
+        "mean": 0.040572007661723794,
+        "better": 36,
+        "worse": 11
+      },
+      "4": {
+        "mean": 0.012017614179350433,
+        "better": 34,
+        "worse": 13
+      },
+      "8": {
+        "mean": 0.0037691021452845815,
+        "better": 28,
+        "worse": 13
+      }
+    },
+    "+guide\u00b1": {
+      "1": {
+        "mean": 0.13804995577499968,
+        "better": 46,
+        "worse": 1
+      },
+      "2": {
+        "mean": 0.07828689882135564,
+        "better": 42,
+        "worse": 5
+      },
+      "4": {
+        "mean": 0.02846539227922209,
+        "better": 34,
+        "worse": 12
+      },
+      "8": {
+        "mean": 0.011345449042716052,
+        "better": 30,
+        "worse": 12
+      }
+    }
+  },
+  "reproduction_max_abs_diff": 1.1102230246251565e-16
+}
