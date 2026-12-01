@@ -23,11 +23,16 @@ test on them.
 
 ## Pipeline
 
+`make curves` reruns the two curves the report cites (curated guide, relabels, both
+hold-outs; ~3 min). It needs `results/embeddings.npz` (`make embed`, from `audio/`) and
+the NatureCube export in `../naturecube-benchmark/data/`; neither is versioned.
+`make curves-raw` reruns the uncurated curves. The step by step:
+
 ```bash
 PY=../birdnet-amazon-pilot/.venv/bin/python
 python3 src/parse_listing.py folder.html manifest.csv   # saved embeddedfolderview page
 python3 src/download.py manifest.csv audio/
-python3 src/map_birdnet.py "<vault>/fuentes/assets/Guia Waorani - inventario por especie.csv" \
+python3 src/map_birdnet.py data/guide_inventory.csv \
     ../birdnet-amazon-pilot/.venv/lib/python3.11/site-packages/birdnetlib/models/analyzer/BirdNET_GLOBAL_6K_V2.4_Labels.txt \
     mapping.csv
 $PY src/embed_guide.py                                   # results/embeddings.npz
@@ -138,3 +143,12 @@ the `name` rule skips those files.
 With `--curated all --rules name birdnet --tag relabeled`, +guide± reaches 0.942 at k=8
 under the date hold-out (47 species), the same as factory BirdNET. Under the recorder
 hold-out it reaches 0.924, against BirdNET's 0.963.
+
+## Rerun on 30 Nov 2026
+
+`make curves` reproduces the report's curated curves exactly (no diff). The uncurated
+curves (`curve-{recorder,date}-birdnet`) were rerun on the relabeled embeddings, so they
+differ from the table above by at most 0.012: +guide± at k=0 is 0.891 by recorder (was
+0.889) and 0.897 by date (was 0.892), with 47 species by date. The conclusion does not
+change: without any curation, the guide alone matches 8 local positives by recorder
+(0.891 vs 0.890) and sits between 2 and 4 by date (0.843 and 0.903).
