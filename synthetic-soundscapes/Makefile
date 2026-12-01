@@ -7,12 +7,12 @@ PY ?= ../birdnet-amazon-pilot/.venv/bin/python
 help:
 	@grep -E '^[a-z-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "};{printf "  \033[36m%-12s\033[0m %s\n",$$1,$$2}'
 
-all: synthetic evaluate figures ## everything, ~45 min on the Mac
+all: synthetic evaluate figures ## everything, ~25 min on the Mac
 
-synthetic: ## render the synthetic clips and score them with BirdNET (~30 min)
+synthetic: ## render the synthetic clips and score them with BirdNET (~20 min)
 	$(PY) src/make_synthetic.py
 
-evaluate: ## AP curves, the P* = 0.9 comparison rule and the indicator
+evaluate: ## AP curves, the P* = 0.9 rule and the indicator by noise and by k (~2 min)
 	$(PY) src/evaluate.py
 
 figures: ## figures for the report

@@ -3,6 +3,8 @@
 
     results/figures/degradation.pdf   macro AP vs SNR, plus the other conditions
     results/figures/indicator.pdf     richness and activity error vs SNR
+    results/figures/indicator_by_k.pdf  activity error vs annotation level k (A6), with
+                                      the recording-bootstrap 95 % interval
     results/figures/spectrograms.png  one call under several conditions, with a photo of
                                       the species (assets/, CC BY, see assets/CREDITS.md)
 
@@ -33,14 +35,16 @@ TEXT = {
                rich="Riqueza observada / real", act="Actividad vocal estimada / real",
                overlap2="2 especies", overlap3="3 especies", lowpass4k="Pasa-bajos 4 kHz",
                lowpass2k="Pasa-bajos 2 kHz", crop="Recorte 2.5 s", clean="Sin ruido",
-               other_sp="Con otra especie"),
+               other_sp="Con otra especie", k_axis="Positivos anotados por especie ($k$)",
+               minus15="Ruido a $-15$ dB", local="Local", local_aug="Local + augmentation"),
     "en": dict(birdnet="Factory BirdNET", noise="no\nnoise",
                snr_axis="SNR of the call against forest noise (dB)",
                ap="Macro average precision", plus5="With noise at +5 dB",
                rich="Observed / true richness", act="Estimated / true vocal activity",
                overlap2="2 species", overlap3="3 species", lowpass4k="Low-pass 4 kHz",
                lowpass2k="Low-pass 2 kHz", crop="Crop 2.5 s", clean="No noise",
-               other_sp="With another species"),
+               other_sp="With another species", k_axis="Annotated positives per species ($k$)",
+               minus15="Noise at $-15$ dB", local="Local", local_aug="Local + augmentation"),
 }
 T = dict(TEXT["es"])
 STYLE = {"birdnet": ("BirdNET de fábrica", "#b5452c", "s--"),
@@ -108,6 +112,33 @@ def main() -> None:
     fig.tight_layout()
     fig.savefig(OUT / f"indicator{sfx}.pdf")
     fig.savefig(OUT / f"indicator{sfx}.png", dpi=200)
+
+    byk = pd.read_csv(EV / "indicator_by_k.csv")
+    fig, axs_k = plt.subplots(1, 2, figsize=(7.2, 2.4), sharey=True)
+    for a, (c, title) in zip(axs_k, [("clean", T["clean"]), ("snr-15", T["minus15"])]):
+        d = byk[byk["condition"] == c]
+        bn = d[d["model"] == "birdnet"].iloc[0]
+        a.axhline(bn["activity_ratio"], color=STYLE["birdnet"][1], ls="--", lw=1,
+                  label=T["birdnet"])
+        a.axhspan(bn["activity_ratio_lo"], bn["activity_ratio_hi"], color=STYLE["birdnet"][1],
+                  alpha=0.1, lw=0)
+        for m, lab in (("local", T["local"]), ("local+aug", T["local_aug"])):
+            dm = d[d["model"] == m].sort_values("k")
+            _, col, fmt = STYLE[m]
+            a.plot(dm["k"], dm["activity_ratio"], fmt, color=col, ms=4, label=lab)
+            a.fill_between(dm["k"], dm["activity_ratio_lo"], dm["activity_ratio_hi"],
+                           color=col, alpha=0.15, lw=0)
+        a.axhline(1, color="k", lw=0.8)
+        a.set_xscale("log", base=2)
+        a.set_xticks([1, 2, 4, 8], ["1", "2", "4", "8"])
+        a.set_xlabel(T["k_axis"])
+        a.set_title(title, fontsize=8)
+        a.set_ylim(0, 1.1)
+    axs_k[0].set_ylabel(T["act"])
+    axs_k[1].legend(fontsize=7, loc="upper left")
+    fig.tight_layout()
+    fig.savefig(OUT / f"indicator_by_k{sfx}.pdf")
+    fig.savefig(OUT / f"indicator_by_k{sfx}.png", dpi=200)
 
     import soundfile as sf
     from scipy.signal import spectrogram

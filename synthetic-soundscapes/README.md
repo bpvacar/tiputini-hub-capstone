@@ -37,7 +37,7 @@ make all          # ~25 min on an M-series Mac
 | Step | Script | Output |
 |---|---|---|
 | Synthetic clips + BirdNET | `src/make_synthetic.py` | `results/synthetic/`: recipes (`*.csv`), scores for the 21 focal species and 1024-d embeddings (`*.npz`), example WAVs |
-| Evaluation | `src/evaluate.py` | `results/eval/`: AP per condition and k, the P* = 0.9 rule with bootstrap CIs, the indicator |
+| Evaluation | `src/evaluate.py` | `results/eval/`: AP per condition and k, the P* = 0.9 rule with bootstrap CIs, the indicator by noise (`indicator_summary.csv`) and by annotation level k = 1, 2, 4, 8 (`indicator_by_k.csv`, A6) |
 | Figures | `src/figures.py` | `results/figures/` |
 
 Sets in `results/synthetic/`:
@@ -94,6 +94,14 @@ Macro AP over 21 focal species, k = 8, mean over 10 seeds:
   augmentation: 0.0003 to 0.079 by clip, -0.006 to 0.081 by WAV).
 - Augmentation is worth most at small k: at k = 1 it lifts the local model from
   0.755 to 0.828 without added noise.
+- Indicator by annotation level (`indicator_by_k.csv`, Fig. `indicator_by_k`): the
+  local model's estimated / true activity rises from 0.46 (k = 1) to 0.83 (k = 8)
+  without added noise, against 0.88 for BirdNET; at -15 dB from 0.10 to 0.30
+  (BirdNET 0.31), and with augmentation from 0.27 to 0.44. The 95 % interval
+  bootstraps the recordings of each synthetic deployment (source WAV of a synthetic
+  clip, LIFEPLAN recording of a background clip), with the same draws for every
+  model, k and seed. Richness is not bootstrapped ("detected at least once" breaks
+  the bootstrap); its spread across the draws of positives is reported instead.
 - Indicator: estimated activity / true activity equals recall / precision for
   every species and deployment. With thresholds fixed on validation, precision
   stays near 0.9 and recall falls with the noise: BirdNET's estimated vocal

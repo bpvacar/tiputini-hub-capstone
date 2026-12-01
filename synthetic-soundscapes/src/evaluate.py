@@ -206,9 +206,8 @@ def main() -> None:
     print(f"part 1 done ({time.time() - t0:.0f} s)", flush=True)
 
     # ---- Part 2: thresholds at P* on validation, recall/precision on test -----
-    def part2(sp, seed):
+    def part2(sp, seed, k=k_max):
         j = focal.index(sp)
-        k = k_max
         out = {}
         for f in elig[sp]:
             rng = np.random.default_rng(seed * 1000 + k)
@@ -260,7 +259,7 @@ def main() -> None:
                 sc_f[v] = fit(sc.transform(Xd), yd).predict_proba(sc.transform(E_pool[te]))[:, 1]
             out[f] = {"thr": thr, "pred": {m_: sc_f[m_] >= thr[m_] for m_ in sc_f},
                       "rows": np.flatnonzero(te)}
-        return sp, seed, out
+        return sp, seed, k, out
 
     jobs2 = [(sp, s) for sp in focal_eval for s in range(args.rule_seeds)]
     print(f"part 2: {len(jobs2)} jobs", flush=True)
@@ -270,7 +269,7 @@ def main() -> None:
     # prediction matrix per seed: rows of the pool x focal species (NaN = not evaluated)
     P = {(m, s): np.full((len(pool), len(focal)), np.nan) for m in models
          for s in range(args.rule_seeds)}
-    for sp, seed, out in res2:
+    for sp, seed, _, out in res2:
         j = focal.index(sp)
         for f, o in out.items():
             thr_rows.append({"species": sp, "seed": seed, "fold": f, **{f"thr_{m}": o["thr"][m] for m in models}})
@@ -367,6 +366,79 @@ def main() -> None:
     ind = pd.DataFrame(ind_rows)
     ind.to_csv(OUT / "indicator_raw.csv", index=False)
 
+    # ---- Part 4: the indicator according to the annotation level --------------
+    # Part 2 again for every k < k_max (same seeds, same validation design), then the
+    # indicator of Part 3 per k. Interval: bootstrap of recordings within each synthetic
+    # deployment. Unit = the source WAV of a synthetic clip's first source, or the LIFEPLAN
+    # recording of a background clip; the same draws are shared by every model, k and seed
+    # of a (condition, deployment), so the comparisons between them are paired.
+    other_k = [k for k in args.ks if k != k_max]
+    jobs4 = [(sp, s, k) for k in other_k for sp in focal_eval for s in range(args.rule_seeds)]
+    print(f"part 4: {len(jobs4)} jobs", flush=True)
+    res4 = Parallel(n_jobs=args.jobs, backend="threading")(delayed(part2)(*j) for j in jobs4)
+    PK = {}
+    for sp, seed, k, out in list(res2) + list(res4):
+        j = focal.index(sp)
+        for f, o in out.items():
+            for m in models:
+                key = (m, k if m != "birdnet" else 0, seed)
+                if key not in PK:
+                    PK[key] = np.full((len(pool), len(focal)), np.nan)
+                PK[key][o["rows"], j] = o["pred"][m]
+    noise_rec = noise["noise_path"].astype(str).to_numpy()
+    unit = np.array([wav_arr[s[0]] for s in src_lists[:len(test)]]
+                    + [f"noise:{r}" for r in noise_rec], dtype=object)
+    keys = sorted(PK, key=lambda x: (x[0], x[1], x[2]))
+    rng4 = np.random.default_rng(2)
+    stats = {}          # (condition, model, k) -> per-draw arrays, seeds averaged
+    for c in conditions:
+        acc = {}
+        for f in folds:
+            sps = [sp for sp in focal_eval if f in elig[sp]]
+            if not sps:
+                continue
+            js = [focal.index(sp) for sp in sps]
+            rows = np.flatnonzero((pool_fold == f) & ((pool_cond == c) | is_bg))
+            units, cid = np.unique(unit[rows], return_inverse=True)
+            W = np.vstack([np.ones(len(units)),
+                           rng4.multinomial(len(units), np.full(len(units), 1 / len(units)),
+                                            size=args.boot)])          # row 0 = point estimate
+            R = W[:, cid]                                               # draws x rows
+            y = Y_pool[np.ix_(rows, js)].astype(float)
+            a_true = (R @ y) / R.sum(1, keepdims=True)
+            for m, k, s in keys:
+                pr = PK[(m, k, s)][np.ix_(rows, js)].astype(float)
+                a_hat = (R @ pr) / R.sum(1, keepdims=True)
+                with np.errstate(divide="ignore", invalid="ignore"):
+                    ratio = np.where(a_true > 0, a_hat / a_true, np.nan)
+                st = np.stack([np.nanmedian(ratio, axis=1), (a_hat > 0).sum(1),
+                               (a_true > 0).sum(1)], axis=1)            # draws x 3
+                a = acc.setdefault((m, k), {}).setdefault(s, [])
+                a.append(st)
+        for (m, k), per_seed in acc.items():
+            # per seed: ratio = mean over deployments, richness = sum over deployments.
+            # Only the activity ratio is bootstrapped. Richness ("detected at least once")
+            # is a max-type statistic: a resample drops the few recordings of a rare
+            # species, so its bootstrap interval sits below the estimate; its spread is
+            # reported across the draws of positives (seeds) instead.
+            vs = np.stack([np.stack([np.mean([x[:, 0] for x in d], 0),
+                                     np.sum([x[:, 1] for x in d], 0),
+                                     np.sum([x[:, 2] for x in d], 0)], 1)
+                           for d in per_seed.values()])                 # seeds x draws x 3
+            v = vs.mean(axis=0)
+            v_rich = vs[:, 0, 1]                                        # point estimate per seed
+            stats[(c, m, k)] = (v, v_rich)
+    by_k = []
+    for (c, m, k), (v, v_rich) in stats.items():
+        lo, hi = np.percentile(v[1:], [2.5, 97.5], axis=0)
+        by_k.append({"condition": c, "model": m, "k": k,
+                     "activity_ratio": v[0, 0], "activity_ratio_lo": lo[0], "activity_ratio_hi": hi[0],
+                     "richness_hat": v[0, 1], "richness_hat_min": v_rich.min(),
+                     "richness_hat_max": v_rich.max(), "richness_true": v[0, 2]})
+    by_k = pd.DataFrame(by_k).sort_values(["condition", "model", "k"])
+    by_k.to_csv(OUT / "indicator_by_k.csv", index=False)
+    print(f"part 4 done ({time.time() - t0:.0f} s)", flush=True)
+
     # ---- summaries ----------------------------------------------------------
     ap_macro = (ap_df.groupby(["condition", "model", "k", "seed"])["ap"].mean()
                 .groupby(["condition", "model", "k"]).agg(["mean", "std"]).reset_index())
@@ -403,6 +475,8 @@ def main() -> None:
     print("\nmacro AP (k = 8 for local models):\n", k8.round(3))
     print("\nrule (P* = 0.9 on validation):\n", rule_macro.round(3).to_string(index=False))
     print("\nindicator:\n", ind_sum.round(3).to_string(index=False))
+    print("\nindicator by k (no added noise and -15 dB):\n",
+          by_k[by_k["condition"].isin(["clean", "snr-15"])].round(3).to_string(index=False))
     print(f"-> {OUT}  ({time.time() - t0:.0f} s)")
 
 
