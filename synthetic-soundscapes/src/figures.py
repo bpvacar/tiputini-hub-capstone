@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Figures for the report, from results/eval/ and results/synthetic/examples/.
 
-    results/figures/degradation.pdf   macro AP vs SNR, plus the other conditions
+    results/figures/degradation.pdf   macro AP vs SNR, plus the other conditions (with the
+                                      fine-tuned BirdNET of finetune_eval.py)
     results/figures/indicator.pdf     richness and activity error vs SNR
     results/figures/indicator_by_k.pdf  activity error vs annotation level k (A6), with
                                       the recording-bootstrap 95 % interval
@@ -36,7 +37,8 @@ TEXT = {
                overlap2="2 especies", overlap3="3 especies", lowpass4k="Pasa-bajos 4 kHz",
                lowpass2k="Pasa-bajos 2 kHz", crop="Recorte 2.5 s", clean="Sin ruido",
                other_sp="Con otra especie", k_axis="Positivos anotados por especie ($k$)",
-               minus15="Ruido a $-15$ dB", local="Local", local_aug="Local + augmentation"),
+               minus15="Ruido a $-15$ dB", local="Local", local_aug="Local + augmentation",
+               ft="BirdNET + última capa reentrenada, k = 8"),
     "en": dict(birdnet="Factory BirdNET", noise="no\nnoise",
                snr_axis="SNR of the call against forest noise (dB)",
                ap="Macro average precision", plus5="With noise at +5 dB",
@@ -44,7 +46,8 @@ TEXT = {
                overlap2="2 species", overlap3="3 species", lowpass4k="Low-pass 4 kHz",
                lowpass2k="Low-pass 2 kHz", crop="Crop 2.5 s", clean="No noise",
                other_sp="With another species", k_axis="Annotated positives per species ($k$)",
-               minus15="Noise at $-15$ dB", local="Local", local_aug="Local + augmentation"),
+               minus15="Noise at $-15$ dB", local="Local", local_aug="Local + augmentation",
+               ft="BirdNET + fine-tuned last layer, k = 8"),
 }
 T = dict(TEXT["es"])
 STYLE = {"birdnet": ("BirdNET de fábrica", "#b5452c", "s--"),
@@ -52,6 +55,9 @@ STYLE = {"birdnet": ("BirdNET de fábrica", "#b5452c", "s--"),
          "local+aug": ("Local + augmentation, k = 8", "#5a9e4b", "^-")}
 SNR = [("clean", None), ("snr+10", 10), ("snr+5", 5), ("snr+0", 0), ("snr-5", -5),
        ("snr-10", -10), ("snr-15", -15)]
+# BirdNET with its last layer fine-tuned on the local clips (finetune_eval.py): only in the
+# degradation figure; the rule and the indicator were not recomputed for it
+FT_STYLE = ("#6b4c9a", "D-")
 OTHER_KEYS = ["overlap2", "overlap3", "lowpass4k", "lowpass2k", "crop"]
 
 
@@ -66,13 +72,16 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({"font.size": 8, "axes.grid": True, "grid.alpha": 0.3})
     ap = pd.read_csv(EV / "ap_macro.csv")
+    ft = pd.read_csv(EV / "ap_macro_ft.csv")
+    ap = pd.concat([ap, ft[ft["k"] == 8].assign(k=8)])
     ap = ap[ap["k"].isin([0, 8])].set_index(["condition", "model"])
+    models = list(STYLE.items()) + [("birdnet-ft", (T["ft"],) + FT_STYLE)]
 
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.2, 2.7), gridspec_kw={"width_ratios": [1.3, 1]})
     xs = [s if s is not None else 20 for _, s in SNR]
-    for m, (lab, col, fmt) in STYLE.items():
+    for m, (lab, col, fmt) in models:
         y = [ap.loc[(c, m), "mean"] for c, _ in SNR]
-        a1.plot(xs, y, fmt, color=col, label=lab, ms=4)
+        a1.plot(xs, y, fmt, color=col, label=lab, ms=4 if m != "birdnet-ft" else 3.5)
         if m != "birdnet":
             sd = np.array([ap.loc[(c, m), "std"] for c, _ in SNR])
             a1.fill_between(xs, np.array(y) - sd, np.array(y) + sd, color=col, alpha=0.15, lw=0)
@@ -82,10 +91,10 @@ def main() -> None:
     a1.set_ylabel(T["ap"])
     a1.set_ylim(0, 1)
     a1.legend(fontsize=7, loc="lower left")
-    w = 0.27
-    for i, (m, (lab, col, _)) in enumerate(STYLE.items()):
+    w = 0.2
+    for i, (m, (lab, col, _)) in enumerate(models):
         y = [ap.loc[(c, m), "mean"] for c, _ in OTHER]
-        a2.bar(np.arange(len(OTHER)) + (i - 1) * w, y, w, color=col, label=lab)
+        a2.bar(np.arange(len(OTHER)) + (i - 1.5) * w, y, w, color=col, label=lab)
     a2.set_xticks(np.arange(len(OTHER)), [l for _, l in OTHER], rotation=30, ha="right")
     a2.set_ylim(0, 1)
     a2.set_title(T["plus5"], fontsize=8)
