@@ -108,6 +108,22 @@ Macro AP over 21 focal species, k = 8, mean over 10 seeds:
   activity drops from 0.85 of the true value at +10 dB to 0.31 at −15 dB, with
   the same birds.
 
+## BirdNET's last layer fine-tuned (8 Dec 2026)
+
+`src/window_embeddings.py` re-renders the `test` and `noise` sets from the same seed
+and stores per-window embeddings (`*_windows.npz`, ~14 min; checks: stored scores
+reproduce exactly, window means match the stored embeddings to float16).
+`src/finetune_eval.py` (~15 s) adds `birdnet-ft`, BirdNET's own last-layer row
+fine-tuned on the same k clean positives as `local` (see
+`../naturecube-benchmark/src/warm_head.py`), to `results/eval/ap_macro_ft.csv`. At
+k = 0 it reproduces factory BirdNET (macro AP within 2e-5).
+
+At k = 8 it tracks factory BirdNET a little below in mild conditions (0.945 vs 0.961
+without added noise) and edges above it under heavy degradation (−15 dB: 0.701 vs
+0.693; three species overlapping: 0.698 vs 0.680; low-pass 2 kHz: 0.733 vs 0.702),
+always above `local` and `local+aug`. Only Part 1 (average precision); the P* rule and
+the indicator were not recomputed for it.
+
 ## Known limitations
 
 - Signals are Perch detections confirmed by humans: clear calls, one label per

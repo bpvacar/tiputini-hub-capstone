@@ -1,0 +1,184 @@
+{
+  "split": "recorder",
+  "C": 0.01,
+  "ks": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "seeds": 10,
+  "n_focal": 21,
+  "focal": [
+    "Ceratopipra erythrocephala",
+    "Chiroxiphia pareola",
+    "Crypturellus variegatus",
+    "Cyanoloxia rothschildii",
+    "Daptrius ater",
+    "Dendrocolaptes certhia",
+    "Dendrocolaptes picumnus",
+    "Geotrygon montana",
+    "Glyphorynchus spirurus",
+    "Hafferia fortis",
+    "Ibycter americanus",
+    "Legatus leucophaius",
+    "Melanerpes cruentatus",
+    "Micrastur gilvicollis",
+    "Myrmoborus myotherinus",
+    "Nyctibius grandis",
+    "Patagioenas subvinacea",
+    "Pteroglossus pluricinctus",
+    "Thamnophilus murinus",
+    "Thamnophilus schistaceus",
+    "Willisornis poecilinotus"
+  ],
+  "local_reproduction_max_diff": 1.1102230246251565e-16,
+  "k0_vs_factory_max_diff": 2.220446049250313e-16,
+  "curve": [
+    {
+      "model": "birdnet",
+      "k": 0,
+      "macro_ap": 0.9648673079565322,
+      "sd_ap": 0.0
+    },
+    {
+      "model": "birdnet-ft",
+      "k": 0,
+      "macro_ap": 0.9648673079565322,
+      "sd_ap": 0.0
+    },
+    {
+      "model": "birdnet-ft",
+      "k": 1,
+      "macro_ap": 0.9585406640838349,
+      "sd_ap": 0.0035808421103818494
+    },
+    {
+      "model": "birdnet-ft",
+      "k": 2,
+      "macro_ap": 0.9608675993267,
+      "sd_ap": 0.004636607616500292
+    },
+    {
+      "model": "birdnet-ft",
+      "k": 4,
+      "macro_ap": 0.9625788779567899,
+      "sd_ap": 0.004013585316119435
+    },
+    {
+      "model": "birdnet-ft",
+      "k": 8,
+      "macro_ap": 0.9607289157182228,
+      "sd_ap": 0.004679109176370243
+    },
+    {
+      "model": "birdnet-ft-mean",
+      "k": 0,
+      "macro_ap": 0.9321915445019877,
+      "sd_ap": 0.0
+    },
+    {
+      "model": "birdnet-ft-mean",
+      "k": 1,
+      "macro_ap": 0.9256809340425874,
+      "sd_ap": 0.0036257536658405322
+    },
+    {
+      "model": "birdnet-ft-mean",
+      "k": 2,
+      "macro_ap": 0.9288936767907566,
+      "sd_ap": 0.00508535739666401
+    },
+    {
+      "model": "birdnet-ft-mean",
+      "k": 4,
+      "macro_ap": 0.9348976529312768,
+      "sd_ap": 0.005817014690019254
+    },
+    {
+      "model": "birdnet-ft-mean",
+      "k": 8,
+      "macro_ap": 0.9373966823574846,
+      "sd_ap": 0.0045211457825654255
+    },
+    {
+      "model": "local",
+      "k": 1,
+      "macro_ap": 0.7940672275273848,
+      "sd_ap": 0.023428922753629202
+    },
+    {
+      "model": "local",
+      "k": 2,
+      "macro_ap": 0.8298351263172542,
+      "sd_ap": 0.02711458102305316
+    },
+    {
+      "model": "local",
+      "k": 4,
+      "macro_ap": 0.8670080309028311,
+      "sd_ap": 0.018334359659286138
+    },
+    {
+      "model": "local",
+      "k": 8,
+      "macro_ap": 0.8950397554223153,
+      "sd_ap": 0.010718144874818798
+    },
+    {
+      "model": "scratch-raw",
+      "k": 1,
+      "macro_ap": 0.602409987073491,
+      "sd_ap": 0.025481570584425538
+    },
+    {
+      "model": "scratch-raw",
+      "k": 2,
+      "macro_ap": 0.7632128543341191,
+      "sd_ap": 0.035189385713917117
+    },
+    {
+      "model": "scratch-raw",
+      "k": 4,
+      "macro_ap": 0.8578299731269574,
+      "sd_ap": 0.023709152818414948
+    },
+    {
+      "model": "scratch-raw",
+      "k": 8,
+      "macro_ap": 0.9071383578237098,
+      "sd_ap": 0.00777964325093742
+    }
+  ],
+  "paired": {
+    "1": {
+      "ft_minus_local": 0.1645,
+      "ft_better": 20,
+      "ft_worse": 0,
+      "ft_beats_birdnet": 3,
+      "ft_below_birdnet": 10
+    },
+    "2": {
+      "ft_minus_local": 0.131,
+      "ft_better": 19,
+      "ft_worse": 0,
+      "ft_beats_birdnet": 4,
+      "ft_below_birdnet": 8
+    },
+    "4": {
+      "ft_minus_local": 0.0956,
+      "ft_better": 17,
+      "ft_worse": 1,
+      "ft_beats_birdnet": 7,
+      "ft_below_birdnet": 4
+    },
+    "8": {
+      "ft_minus_local": 0.0657,
+      "ft_better": 15,
+      "ft_worse": 2,
+      "ft_beats_birdnet": 6,
+      "ft_below_birdnet": 5
+    }
+  },
+  "seconds": 12.3
+}

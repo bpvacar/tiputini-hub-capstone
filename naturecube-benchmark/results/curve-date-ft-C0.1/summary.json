@@ -1,0 +1,212 @@
+{
+  "split": "date",
+  "C": 0.1,
+  "ks": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "seeds": 10,
+  "n_focal": 49,
+  "focal": [
+    "Amazona farinosa",
+    "Attila spadiceus",
+    "Automolus infuscatus",
+    "Campephilus melanoleucos",
+    "Ceratopipra erythrocephala",
+    "Chiroxiphia pareola",
+    "Cnipodectes subbrunneus",
+    "Crypturellus bartletti",
+    "Crypturellus cinereus",
+    "Crypturellus variegatus",
+    "Cyanocorax violaceus",
+    "Cyanoloxia rothschildii",
+    "Daptrius ater",
+    "Dendrexetastes rufigula",
+    "Dendrocolaptes certhia",
+    "Dendrocolaptes picumnus",
+    "Geotrygon montana",
+    "Glyphorynchus spirurus",
+    "Hafferia fortis",
+    "Herpsilochmus dugandi",
+    "Ibycter americanus",
+    "Isleria hauxwelli",
+    "Legatus leucophaius",
+    "Lepidocolaptes duidae",
+    "Lophostrix cristata",
+    "Lophotriccus vitiosus",
+    "Machaeropterus striolatus",
+    "Megascops watsonii",
+    "Melanerpes cruentatus",
+    "Micrastur gilvicollis",
+    "Monasa morphoeus",
+    "Myrmelastes leucostigma",
+    "Myrmoborus myotherinus",
+    "Myrmothera campanisona",
+    "Notharchus hyperrhynchus",
+    "Nyctibius grandis",
+    "Patagioenas plumbea",
+    "Patagioenas subvinacea",
+    "Piaya cayana",
+    "Platyrinchus coronatus",
+    "Pyrilia barrabandi",
+    "Querula purpurata",
+    "Thamnophilus murinus",
+    "Thamnophilus schistaceus",
+    "Tinamus major",
+    "Tyranneutes stolzmanni",
+    "Tyrannulus elatus",
+    "Willisornis poecilinotus",
+    "Xiphorhynchus elegans"
+  ],
+  "local_reproduction_max_diff": 1.1102230246251565e-16,
+  "k0_vs_factory_max_diff": 0.001353846153846039,
+  "curve": [
+    {
+      "model": "birdnet",
+      "k": 0,
+      "macro_ap": 0.9431604388224872,
+      "sd_ap": 0.0
+    },
+    {
+      "model": "birdnet-ft",
+      "k": 0,
+      "macro_ap": 0.943188068335831,
+      "sd_ap": 0.0
+    },
+    {
+      "model": "birdnet-ft",
+      "k": 1,
+      "macro_ap": 0.9458777094104931,
+      "sd_ap": 0.0033866428901813145
+    },
+    {
+      "model": "birdnet-ft",
+      "k": 2,
+      "macro_ap": 0.9507867601254926,
+      "sd_ap": 0.0030249490605115336
+    },
+    {
+      "model": "birdnet-ft",
+      "k": 4,
+      "macro_ap": 0.9571634363983312,
+      "sd_ap": 0.002361246598615776
+    },
+    {
+      "model": "birdnet-ft",
+      "k": 8,
+      "macro_ap": 0.9653619103766191,
+      "sd_ap": 0.001368635146182844
+    },
+    {
+      "model": "birdnet-ft-mean",
+      "k": 0,
+      "macro_ap": 0.9103709492106139,
+      "sd_ap": 0.0
+    },
+    {
+      "model": "birdnet-ft-mean",
+      "k": 1,
+      "macro_ap": 0.9159545364598811,
+      "sd_ap": 0.004526597712381493
+    },
+    {
+      "model": "birdnet-ft-mean",
+      "k": 2,
+      "macro_ap": 0.9228594809915635,
+      "sd_ap": 0.004224952331164372
+    },
+    {
+      "model": "birdnet-ft-mean",
+      "k": 4,
+      "macro_ap": 0.9359318875742781,
+      "sd_ap": 0.0035626477197998256
+    },
+    {
+      "model": "birdnet-ft-mean",
+      "k": 8,
+      "macro_ap": 0.9458463823612728,
+      "sd_ap": 0.0016481479830546023
+    },
+    {
+      "model": "local",
+      "k": 1,
+      "macro_ap": 0.7718150351508724,
+      "sd_ap": 0.021693301609461587
+    },
+    {
+      "model": "local",
+      "k": 2,
+      "macro_ap": 0.8453615773022776,
+      "sd_ap": 0.009441133613653585
+    },
+    {
+      "model": "local",
+      "k": 4,
+      "macro_ap": 0.90446240540412,
+      "sd_ap": 0.010310409877593277
+    },
+    {
+      "model": "local",
+      "k": 8,
+      "macro_ap": 0.9324210050347638,
+      "sd_ap": 0.0036250753882279174
+    },
+    {
+      "model": "scratch-raw",
+      "k": 1,
+      "macro_ap": 0.6369284536732879,
+      "sd_ap": 0.021459117522862475
+    },
+    {
+      "model": "scratch-raw",
+      "k": 2,
+      "macro_ap": 0.8153798234168648,
+      "sd_ap": 0.012439431131825288
+    },
+    {
+      "model": "scratch-raw",
+      "k": 4,
+      "macro_ap": 0.9099806345774238,
+      "sd_ap": 0.007551018392586485
+    },
+    {
+      "model": "scratch-raw",
+      "k": 8,
+      "macro_ap": 0.9487661229007166,
+      "sd_ap": 0.00245267502975201
+    }
+  ],
+  "paired": {
+    "1": {
+      "ft_minus_local": 0.1741,
+      "ft_better": 49,
+      "ft_worse": 0,
+      "ft_beats_birdnet": 19,
+      "ft_below_birdnet": 18
+    },
+    "2": {
+      "ft_minus_local": 0.1054,
+      "ft_better": 47,
+      "ft_worse": 2,
+      "ft_beats_birdnet": 21,
+      "ft_below_birdnet": 13
+    },
+    "4": {
+      "ft_minus_local": 0.0527,
+      "ft_better": 41,
+      "ft_worse": 5,
+      "ft_beats_birdnet": 26,
+      "ft_below_birdnet": 10
+    },
+    "8": {
+      "ft_minus_local": 0.0329,
+      "ft_better": 34,
+      "ft_worse": 5,
+      "ft_beats_birdnet": 29,
+      "ft_below_birdnet": 2
+    }
+  },
+  "seconds": 36.3
+}

@@ -92,6 +92,27 @@ high score. The local model on Perch embeddings beats factory BirdNET at k = 8 b
 recorder (10/21 species) and at k = 2 by date, but a fair comparison needs the
 independent test set.
 
+## BirdNET's last layer fine-tuned (8 Dec 2026)
+
+Transfer learning proper: `src/warm_head.py` extracts BirdNET's output layer
+(`CLASS_DENSE_LAYER`, 6522 x 1024 on the 1024-d `GLOBAL_AVG_POOL`; checked against the
+model's own logits, max error 2.6e-5) and fine-tunes the species' row on the same k
+positives and negatives as the local model: `1/2 ||w - w0||^2 + C * balanced log-loss`,
+C = 1 fixed beforehand. Trained on the clip embedding, scored like factory BirdNET (max
+logit over the three windows), so k = 0 is factory BirdNET exactly.
+`src/finetune_curve.py --split {recorder,date} [--C c]` -> `results/curve-<split>-ft*/`
+(~20 s; it also re-checks that the local model reproduces to 1e-16).
+
+| Macro AP | k = 1 | k = 2 | k = 4 | k = 8 | Factory |
+|---|---|---|---|---|---|
+| Recorder, fine-tuned | 0.944 | 0.949 | 0.952 | 0.950 | 0.965 |
+| Date, fine-tuned | 0.941 | 0.948 | 0.956 | **0.965** | 0.943 |
+
+Above the local model at every k (+0.15 at k = 1 by recorder). By date it beats factory
+BirdNET from k = 4; with a recorder held out it stays 0.01-0.02 below. Same picture
+for C = 0.01, 0.1 and 10. Part of the gap to the local model is pooling (window max vs
+mean): `birdnet-ft-mean` and `scratch-raw` in `raw.csv` separate the two effects.
+
 ## Known issues
 
 - None of the 21 focal species has a Perch rejection, so the 131 rejections are
