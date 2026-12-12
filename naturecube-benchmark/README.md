@@ -101,7 +101,9 @@ positives and negatives as the local model: `1/2 ||w - w0||^2 + C * balanced log
 C = 1 fixed beforehand. Trained on the clip embedding, scored like factory BirdNET (max
 logit over the three windows), so k = 0 is factory BirdNET exactly.
 `src/finetune_curve.py --split {recorder,date} [--C c]` -> `results/curve-<split>-ft*/`
-(~20 s; it also re-checks that the local model reproduces to 1e-16).
+(~20 s by recorder, ~45 s by date; it also re-checks that the local model reproduces to
+1e-16). `make finetune` runs both splits with C = 1 and the C = 0.01, 0.1, 10 sensitivity
+(~4 min).
 
 | Macro AP | k = 1 | k = 2 | k = 4 | k = 8 | Factory |
 |---|---|---|---|---|---|
@@ -109,9 +111,18 @@ logit over the three windows), so k = 0 is factory BirdNET exactly.
 | Date, fine-tuned | 0.941 | 0.948 | 0.956 | **0.965** | 0.943 |
 
 Above the local model at every k (+0.15 at k = 1 by recorder). By date it beats factory
-BirdNET from k = 4; with a recorder held out it stays 0.01-0.02 below. Same picture
+BirdNET on average from k = 2 (0.948 vs 0.943); with a recorder held out it stays 0.01-0.02 below. Same picture
 for C = 0.01, 0.1 and 10. Part of the gap to the local model is pooling (window max vs
 mean): `birdnet-ft-mean` and `scratch-raw` in `raw.csv` separate the two effects.
+
+## BirdNET's confusions (11 Dec 2026)
+
+`make confusions` (`src/confusions.py`) compares BirdNET's top species for each verified clip
+(max over windows) with the species the Sound Forest Lab verified: they differ in 178 of the
+1,322 clips (13.5%), mostly between species of the same genus or with similar songs
+(*Lophostrix cristata* as *Nothocrax urumutum*, 13 clips; *Crypturellus variegatus* as
+*Tinamus major*, 6) and a few taxonomy synonyms (*Rufirallus* / *Anurolimnas castaneiceps*).
+Pairs in `results/confusions.csv`.
 
 ## Known issues
 

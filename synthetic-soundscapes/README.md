@@ -124,6 +124,18 @@ without added noise) and edges above it under heavy degradation (−15 dB: 0.701
 always above `local` and `local+aug`. Only Part 1 (average precision); the P* rule and
 the indicator were not recomputed for it.
 
+## Noise throughout the day (11 Dec 2026)
+
+`make noise-by-hour` (`src/noise_by_hour.py`, seconds) measures the full-band RMS level of the
+576 one-minute clips of the E1 sample, the same RMS that sets the SNR here, and summarizes it
+by **local** hour (LIFEPLAN file names are UTC; Ecuador is UTC-5). Over 5 Oct 2022 the median
+of the four recorders spans 15.5 dB: quietest at 06:00, loudest at 18:00, when the dusk insect
+chorus begins, and 8 to 13 dB above the minimum all night. For a bird that sings the same all
+day at +10 dB in the quietest hour, interpolating `indicator_by_k.csv` between SNR steps gives
+an estimated/true activity of 0.85 at 06:00 and 0.67 at 18:00 for factory BirdNET (0.38 and
+0.21 for the local model with k = 1): a daily cycle made by noise alone. Outputs in
+`results/noise/` (`noise_by_clip.csv`, `activity_by_hour.csv`).
+
 ## Known limitations
 
 - Signals are Perch detections confirmed by humans: clear calls, one label per

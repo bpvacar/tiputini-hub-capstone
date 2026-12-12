@@ -9,7 +9,7 @@ REPORT := --curated all --rules name birdnet --tag relabeled
 help:
 	@grep -E '^[a-z-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "};{printf "  \033[36m%-11s\033[0m %s\n",$$1,$$2}'
 
-all: curves ## the curves the report cites (~1 min; needs results/embeddings.npz and the NatureCube export)
+all: curves ## the curves the report cites (~2 min; needs results/embeddings.npz and the NatureCube export)
 
 mapping: ## guide numbers -> BirdNET V2.4 labels (mapping.csv)
 	python3 src/map_birdnet.py data/guide_inventory.csv $(LABELS) mapping.csv
