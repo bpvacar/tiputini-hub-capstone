@@ -23,11 +23,11 @@ frame: ## marco de muestreo + lista de descarga piloto
 clean: ## borra las salidas derivadas (no toca el CSV de entrada)
 	rm -rf out/*.parquet out/*.sqlite out/*.geojson out/*.csv out/READINESS.md out/birdnet .cache
 
-demo: ## out/demo/index.html — mapa, especies por sitio e indicador, Fig. 9 (python3 -m http.server -d out/demo)
+demo: ## out/demo/index.html — mapa, especies por sitio e indicador, Figs. 9 y 10 (python3 -m http.server -d out/demo)
 	$(PY) pipeline/hub_demo.py
 
 table: ## out/birdnet/table_by_band.csv — Table VI of the final document (detections by time of day, 576 clips)
 	$(PY) pipeline/table_by_band.py
 
-screenshot: ## out/demo/hub_demo.png — Fig. 9 of the final document (Playwright + headless Chromium; after make demo)
+screenshot: ## out/demo/hub_demo_{sites,indicator}.png — Figs. 9 and 10 of the final document (Playwright + headless Chromium; after make demo)
 	$(PY) pipeline/demo_screenshot.py

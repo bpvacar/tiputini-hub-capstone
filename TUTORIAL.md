@@ -81,8 +81,8 @@ Run the folders in this order: later ones read the outputs of earlier ones.
 cd tiputini-hub
 make normalize observations frame   # inventory -> out/hub.sqlite (schema v0.2, Table X) + sample frame; ~1 min
 make table                    # BirdNET detections of the sample by time of day (Table VI)
-make demo                     # out/demo/index.html: map, species lists, partial indicator (Fig. 9)
-make screenshot               # out/demo/hub_demo.png, the figure itself (needs Chromium)
+make demo                     # out/demo/index.html: map, species lists, partial indicator (Figs. 9-10)
+make screenshot               # out/demo/hub_demo_sites.png and hub_demo_indicator.png, the figures (needs Chromium)
 cd ..
 ```
 
@@ -177,7 +177,7 @@ Numbering is the same in the Spanish and English versions of the document.
 | Fig. 8, noise throughout the day | `synthetic-soundscapes`: `make noise-by-hour` | `synthetic-soundscapes/results/noise/activity_by_hour.csv` |
 | BirdNET's confusions (Section VIII-B) | `naturecube-benchmark`: `make confusions` | `naturecube-benchmark/results/confusions.csv` |
 | Table X, ingestion schema | `tiputini-hub`: `make normalize observations` | `tiputini-hub/schema/hub.sql`, `schema/ingest_contract.md`, `out/hub.sqlite` |
-| Fig. 9, HUB demonstration | `tiputini-hub`: `make demo`, `make screenshot` | `tiputini-hub/out/demo/` |
+| Figs. 9 and 10, HUB demonstration | `tiputini-hub`: `make demo`, `make screenshot` | `tiputini-hub/out/demo/` |
 | The 70 works of the literature review | — | [`docs/literature.md`](docs/literature.md) |
 
 The code of the HUB's audio labeler and its event detector (Section IV-C) is in
