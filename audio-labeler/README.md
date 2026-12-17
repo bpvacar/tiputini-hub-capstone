@@ -16,10 +16,14 @@ with the audio; it does not run on its own from this repository.
 | `docker/` | Image and pinned requirements of the labeler |
 
 The figures quoted in the document (6,059 events covering 44% of NatureCube's 4.1 h; 247 of
-the 251 vocabulary species in BirdNET) are the totals of `meta.json` and `species.json` of the
-index of project 14, built on the server with
+the 251 vocabulary species in BirdNET) come from the index of project 14, built on the server on
+5 December 2026 with
 
     docker compose --profile audio run --rm audio-index --project 14
 
-That index sits with the audio, which is not redistributed, so it is not in this repository.
+[`index-p14/`](index-p14/) versions its light outputs: `meta.json` (totals and detector
+parameters), `species.json`, `files.csv` (one row per clip) and `segments.csv` (every window and
+event). The embeddings and scores (38 MB) and the audio stay on the server.
+`tests/test_labeler_index.py` (`make test` at the root) recomputes the figures from these files.
+
 No credentials are stored here: the labeler uses the Label Studio session of whoever opens it.

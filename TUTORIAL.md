@@ -182,7 +182,8 @@ Numbering is the same in the Spanish and English versions of the document.
 
 The code of the HUB's audio labeler and its event detector (Section IV-C) is in
 [`audio-labeler/`](audio-labeler/README.md). It runs next to Label Studio on a USFQ server, with
-the audio; its index, which gives the figures of Section IV-C, stays there with the audio.
+the audio; the light outputs of its index, which give the figures of Section IV-C, are in
+`audio-labeler/index-p14/`.
 
 ## Automated tests
 
@@ -197,6 +198,8 @@ estimated / true vocal activity = recall / precision on every row of
 `synthetic-soundscapes/results/eval/indicator_raw.csv`; the LIFEPLAN decoding (432 B header, XOR
 0x55, and the key detection) on synthetic bytes; and that no recording falls on both sides of a
 fold, by recorder or by date.
+[`tests/test_labeler_index.py`](tests/test_labeler_index.py) recomputes the labeler's figures
+(hours, events, event coverage, species in BirdNET) from its versioned index.
 
 ## Delivered version
 
