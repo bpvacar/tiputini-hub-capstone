@@ -180,5 +180,24 @@ Numbering is the same in the Spanish and English versions of the document.
 | Fig. 9, HUB demonstration | `tiputini-hub`: `make demo`, `make screenshot` | `tiputini-hub/out/demo/` |
 | The 70 works of the literature review | — | [`docs/literature.md`](docs/literature.md) |
 
-The audio labeler of the HUB (Section IV-C) runs on Label Studio on a USFQ server and is not
-part of this repository.
+The code of the HUB's audio labeler and its event detector (Section IV-C) is in
+[`audio-labeler/`](audio-labeler/README.md). It runs next to Label Studio on a USFQ server, with
+the audio; its index, which gives the figures of Section IV-C, stays there with the audio.
+
+## Automated tests
+
+From the root, with the environment of step 1:
+
+```bash
+make test      # pytest, under a second
+```
+
+[`tests/test_invariants.py`](tests/test_invariants.py) checks three invariants: the identity
+estimated / true vocal activity = recall / precision on every row of
+`synthetic-soundscapes/results/eval/indicator_raw.csv`; the LIFEPLAN decoding (432 B header, XOR
+0x55, and the key detection) on synthetic bytes; and that no recording falls on both sides of a
+fold, by recorder or by date.
+
+## Delivered version
+
+The version delivered with the final document is the tag `final`.

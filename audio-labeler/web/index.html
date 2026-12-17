@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio labeler · HUB</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>🐦</text></svg>">
+<link rel="stylesheet" href="hub.css">
+<link rel="stylesheet" href="audio.css">
+</head>
+<body>
+<section id="login" class="login" hidden>
+  <div class="loginCard">
+    <span class="wordmark">HUB</span>
+    <h1>Audio labeler</h1>
+    <p>Confirmed segments are recorded in Label Studio under the name of whoever
+       confirms them, so the labeler uses your Label Studio sign-in.</p>
+    <a id="loginLink" class="btn" href="/user/login/?next=/hub/audio/">Sign in to Label Studio</a>
+    <p class="help">You will come back here after signing in.</p>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <header class="topbar">
+    <a class="wordmark" href="/hub/audio/">HUB<span>Audio labeler</span></a>
+    <label class="spacePick" title="The labeler works on the audio projects of this space">Space
+      <select id="space"></select></label>
+    <label class="spacePick" id="projectPick" hidden>Project <select id="project"></select></label>
+    <span class="spacer"></span>
+    <span id="effort" class="effort" title="Your active time and decisions in this project"></span>
+    <button id="refresh" class="link" title="Re-read the annotations recorded in Label Studio">Refresh</button>
+    <a class="link" href="/hub/" title="Camera trap species search">Photos</a>
+    <a class="link" href="/hub/team/" title="Your level, batch and spaces">My batch</a>
+    <a class="link" href="/projects/" target="_blank" rel="noopener">Label Studio ↗</a>
+    <span id="user" class="user"></span>
+  </header>
+
+  <div class="body" id="body">
+    <aside class="sidebar">
+      <input id="speciesFilter" type="search" placeholder="Find a species"
+             aria-label="Find a species" autocomplete="off">
+      <ol id="speciesList" class="species"></ol>
+    </aside>
+
+    <main>
+      <header class="taxon">
+        <p id="indexInfo" class="eyebrow"></p>
+        <h1><span id="taxonCommon">Pick a species</span> <i id="taxonSci" class="scientific"></i></h1>
+        <p id="queryStatus" class="tally" aria-live="polite"></p>
+      </header>
+      <form id="searchForm" class="filters" onsubmit="return false">
+        <div class="sources" role="radiogroup" aria-label="Where the candidates come from">
+          <label><input type="radio" name="source" value="birdnet" checked><span>BirdNET score</span></label>
+          <label><input type="radio" name="source" value="similar"><span>Similar to confirmed</span></label>
+          <label><input type="radio" name="source" value="predictions"><span>Model predictions</span></label>
+          <label><input type="radio" name="source" value="events"><span>Detected events</span></label>
+        </div>
+        <select id="identified" title="Which segments to show">
+          <option value="no">Unidentified</option>
+          <option value="yes">Already identified</option>
+          <option value="all">All</option>
+        </select>
+        <label class="check" title="Play each segment when the cursor reaches it">
+          <input id="autoplay" type="checkbox" checked> autoplay</label>
+      </form>
+
+      <div id="grid" class="grid audioGrid" tabindex="0" aria-label="Segments found"></div>
+      <p id="empty" class="empty">Its segments appear here: a spectrogram and a play button
+        each. Listen, then confirm or reject.</p>
+    </main>
+
+    <aside id="panel" class="panel" hidden aria-label="Segment details">
+      <div class="panelBar">
+        <span id="panelTitle" class="panelTitle"></span>
+        <span class="spacer"></span>
+        <button id="panelClose" class="plain" title="Close (Esc)">Close</button>
+      </div>
+      <div class="panelBody">
+        <figure class="view" id="view">
+          <div class="viewFrame">
+            <img id="viewImage" alt="Spectrogram of the recording around the segment, with the detector's score below">
+            <div id="viewMarks" class="viewMarks"></div>
+          </div>
+          <figcaption id="viewCaption" class="mono"></figcaption>
+        </figure>
+        <dl id="panelData" class="facts"></dl>
+        <div id="panelTop"></div>
+        <p id="panelLink" class="mono"></p>
+      </div>
+      <div class="panelActions">
+        <button id="panelPlay" class="plain" title="Play (P)">▶ Play</button>
+        <span class="spacer"></span>
+        <button id="panelConfirm" class="confirm">Confirm</button>
+        <button id="panelReject" class="reject">Reject</button>
+      </div>
+    </aside>
+  </div>
+
+  <div id="actions" class="actions" hidden>
+    <span id="selectionCount"></span>
+    <button id="accept" class="confirm">Confirm as <span id="acceptName"></span></button>
+    <button id="reject" class="reject">Reject for this species</button>
+    <button id="clear" class="plain">Clear selection</button>
+    <span class="spacer"></span>
+    <span class="shortcuts muted"><kbd>P</kbd> play · <kbd>Space</kbd> select · <kbd>A</kbd> confirm ·
+      <kbd>R</kbd> reject · <kbd>L</kbd> cutoff line, <kbd>Enter</kbd> twice to confirm above it ·
+      <kbd>Z</kbd> or right-click: recording</span>
+  </div>
+</div>
+
+<audio id="player" preload="none"></audio>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

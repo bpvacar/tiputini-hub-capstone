@@ -1,0 +1,84 @@
+/* The audio labeler: the species search's stylesheet (hub.css) plus what sound needs.
+   A card is a spectrogram, wider than tall, with a play button. The detector's event
+   is drawn on it the way MegaDetector's box is drawn on a photo: in Morpho-blue-free
+   cyan, since blue already means "selected". */
+
+:root {
+  --cell: 250px;
+  --event: #5fd3f3;    /* the event detector's box */
+  --playhead: #ffffff;
+}
+
+.audioGrid .cell { aspect-ratio: 12 / 5; }
+.audioGrid .cell img { object-fit: fill; image-rendering: auto; }
+.audioGrid .cell:hover img { transform: none; }
+.cell .sim { opacity: 1; }
+.cell .when {
+  position: absolute; right: 6px; top: 6px;
+  font: 600 11px/1 var(--sans); font-variant-numeric: tabular-nums;
+  color: #fff; background: rgba(10, 14, 11, .58); padding: 4px 7px; border-radius: 999px;
+}
+.cell[aria-pressed="true"] .when { right: 34px; }
+.cell .play {
+  position: absolute; left: 6px; bottom: 6px; z-index: 2;
+  width: 30px; height: 30px; padding: 0; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(10, 14, 11, .72); border: 1px solid rgba(255, 255, 255, .35); color: #fff;
+  font-size: 12px; line-height: 1;
+}
+.cell .play:hover { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.cell.playing .play { background: var(--leaf); border-color: var(--leaf); }
+.cell .eventBox {
+  position: absolute; border: 2px solid var(--event); border-radius: 3px; pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .35);
+}
+.cell .segSpan {           /* the segment inside the PAD context */
+  position: absolute; top: 0; bottom: 0; pointer-events: none;
+  border-left: 1px dashed rgba(255, 255, 255, .55); border-right: 1px dashed rgba(255, 255, 255, .55);
+}
+.playhead {
+  position: absolute; top: 0; bottom: 0; width: 2px; background: var(--playhead);
+  box-shadow: 0 0 6px rgba(255, 255, 255, .8); pointer-events: none; z-index: 1;
+}
+.cell .identifiedName { left: 42px; border-radius: 0; }
+
+/* Source picker: four candidate sources, one at a time, so their yields compare. */
+.sources { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; flex-wrap: wrap; }
+.sources label { position: relative; }
+.sources input { position: absolute; opacity: 0; pointer-events: none; }
+.sources span {
+  display: block; padding: 5px 12px; border-radius: 999px; cursor: pointer;
+  font-weight: 600; font-size: 13px; color: var(--moss);
+}
+.sources input:checked + span { background: var(--canopy); color: var(--surface); }
+.sources input:focus-visible + span { outline: 2px solid var(--morpho); outline-offset: 1px; }
+
+.effort { font-size: 12px; color: var(--moss); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.effort b { color: var(--ink); font-weight: 700; }
+
+.species .count .pred { color: var(--moss); font-weight: 400; }
+.species .count .done { color: var(--leaf); }
+.species .nobirdnet { color: var(--achiote); }
+
+/* -------------------------------------------------------------- panel view */
+.view { margin: 0; display: grid; gap: 6px; }
+.viewFrame { position: relative; border-radius: 10px; overflow: hidden; background: var(--photo); }
+.viewFrame img { width: 100%; display: block; }
+.viewMarks { position: absolute; inset: 0; }
+.viewMarks .ev {
+  position: absolute; border: 2px solid var(--event); border-radius: 3px; cursor: pointer;
+  background: none; padding: 0;
+}
+.viewMarks .ev:hover { background: rgba(95, 211, 243, .18); }
+.viewMarks .ev.current { border-color: #fff; border-style: dashed; }
+.viewMarks .bar { position: absolute; height: 6px; border-radius: 2px; pointer-events: none; }
+.viewMarks .bar.human { background: var(--leaf); top: 3px; }
+.viewMarks .bar.model { background: #f0a24b; top: 12px; }
+.viewMarks .seg { position: absolute; top: 0; border: 2px dashed #fff; border-radius: 3px; pointer-events: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font: 12px/1.5 var(--sans); color: var(--moss); }
+.legend i { display: inline-block; width: 14px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+
+.topList { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; font-size: 13px; }
+.topList li { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+.topList .s { font-variant-numeric: tabular-nums; color: var(--moss); }
+#panelTop h3 { font-size: 13px; font-weight: 600; color: var(--moss); margin: 0 0 8px; }

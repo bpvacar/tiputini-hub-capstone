@@ -30,6 +30,8 @@ seaborn==0.13.2
 soundfile==0.14.0
 tensorflow==2.20.0
 tqdm==4.70.0
+# `make test` at the repository root
+pytest==9.2.0
 
 # Alternativas oficiales de BirdNET, por si se necesitan mas adelante:
 #   birdnet-analyzer==2.4.0   # paquete oficial de Cornell; embeddings via perch-hoplite

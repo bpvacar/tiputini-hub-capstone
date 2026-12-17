@@ -1,4 +1,5 @@
-pandas>=2.2
-pyarrow>=15
-# optional: make screenshot (Fig. 7); then `python -m playwright install chromium-headless-shell`
-playwright>=1.65
+# Pinned to the versions of birdnet-amazon-pilot/.venv, which every Makefile uses (PY).
+pandas==3.0.5
+pyarrow==26.0.1
+# optional: make screenshot (Fig. 9); then `python -m playwright install chromium-headless-shell`
+playwright==1.65.2

@@ -1,0 +1,19 @@
+# Full lock (pip freeze) of the audio image: numpy, scipy and soundfile (libsndfile 1.2:
+# wav, flac, ogg, mp3) for the event detector and the spectrograms, ai-edge-litert for
+# BirdNET's TFLite model, pillow, and psycopg (Label Studio's database, read-only).
+# How to regenerate it: see docker/audio.Dockerfile.
+ai-edge-litert==2.4.1
+backports.strenum==1.2.8
+cffi==2.1.1
+flatbuffers==25.12.19
+ml_dtypes==0.7.0
+numpy==2.5.5
+pillow==13.0.0
+protobuf==7.36.2
+psycopg==3.3.9
+psycopg-binary==3.3.9
+pycparser==3.12
+scipy==1.18.1
+soundfile==0.14.0
+tqdm==4.70.1
+typing_extensions==4.16.0

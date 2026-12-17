@@ -10,6 +10,9 @@
 !/naturecube-benchmark/
 !/synthetic-soundscapes/
 !/guia-waorani/
+!/audio-labeler/
+!/tests/
+!/Makefile
 
 .venv/
 __pycache__/
